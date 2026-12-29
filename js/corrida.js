@@ -28,7 +28,7 @@ function trilhaDe(k) {
     : `<path d="M0 330L90 210l60 60 100-130 110 90v390H0z" fill="#a2426f" opacity=".6"/><path d="M0 400q90-130 190-150t170-90v460H0z" fill="#8a2f60"/><path d="M0 500q130-120 220-110t140-60v290H0z" fill="#6d2452"/><path d="M0 590q160-70 360-90v120H0z" fill="#431036"/>`;
   return `<div class="trk t${k}"><svg viewBox="0 0 ${w} ${alt}" aria-hidden="true"><circle class="clarao" cx="${p[6][0] - (g ? 40 : 40)}" cy="${p[6][1] - (g ? 60 : 50)}" r="${g ? 128 : 80}" fill="#ffd98f"/>${g ? nuvem(640, 150, 1, '#ffd9d0') + nuvem(820, 90, .7, '#ffd9d0', 900) : nuvem(70, 130, .7, '#ffd9d0')}${fundo}<path d="${cv}" fill="none" stroke="#c98458" stroke-width="${g ? 34 : 25}" stroke-linecap="round"/><path d="${cv}" fill="none" stroke="#f6cd98" stroke-width="${g ? 25 : 18}" stroke-linecap="round"/><path d="${cv}" fill="none" stroke="#c98458" stroke-width="3" stroke-dasharray="9 11"/>
 ${p.map((q, i) => desPlanta(i, q[0] + (i ? (g ? 6 : 4) : 0), q[1] - (g ? 10 : 8), s[i])).join('')}</svg>
-${p.map((q, i) => `<p class="mrc${i <= at ? ' on' : ''}${i === at ? ' at' : ''}" style="left:${q[0] / w * 100}%;top:${(q[1] + (g ? 22 : 15)) / alt * 100}%"><b>${TITULOS[i][1].split(' ')[0]}</b>${TITULOS[i][0]}</p>`).join('')}${pessoas}</div>`;
+${p.map((q, i) => `<p class="mrc${i <= at ? ' on' : ''}${i === at ? ' at' : ''}" style="left:${q[0] / w * 100}%;top:${(q[1] + (g ? 22 : 15)) / alt * 100}%"><b>${TITULOS[i][1].split(' ')[0]}</b>${TITULOS[i][0].toLocaleString('pt-BR')}</p>`).join('')}${pessoas}</div>`;
 }
 const corrida = () => trilhaDe('g') + trilhaDe('m');
 

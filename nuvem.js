@@ -52,7 +52,7 @@
     try {
       const d = await troca(N.fb.getDoc(ref('config/dona')));
       if (!d.exists()) { if (d.metadata.fromCache) throw { code: 'unavailable' }; return vai('primeira'); }
-      N.dona = d.data().uid === u.uid;
+      N.donaUid = d.data().uid; N.dona = N.donaUid === u.uid;
       const m = await troca(N.fb.getDoc(ref('membros/' + u.uid)));
       if (m.exists()) return abre();
       if (m.metadata.fromCache) throw { code: 'unavailable' };
@@ -70,7 +70,7 @@
     ls.por('bv-membro', N.eu.uid); ls.por('bv-email', N.eu.email || ''); ls.por('bv-convite', '');
     const fb = N.fb; if (N.dona) try { const c = await troca(fb.getDoc(ref('config/convite'))); N.codigo = c.exists() ? c.data().codigo : ''; if (!c.exists()) { N.codigo = novoCodigo(); await troca(fb.setDoc(ref('config/convite'), { codigo: N.codigo })); } } catch (e) { console.error(e); }
     let primeira; const veio = new Promise(r => { primeira = r; });
-    fb.onSnapshot(fb.collection(N.bd, 'membros'), q => { N.membros = Object.fromEntries(q.docs.map(d => [d.id, d.data()])); primeira(); if (!q.metadata.fromCache && !N.membros[N.eu.uid]) return void sai(); nomear().then(n => n && G.mudou('pontos')); }, async () => { primeira(); try { const m = await troca(fb.getDoc(ref('membros/' + N.eu.uid))); if (!m.exists() && !m.metadata.fromCache) sai(); } catch { /* sem internet: segue com a cópia daqui */ } });
+    fb.onSnapshot(fb.collection(N.bd, 'membros'), q => { const antes = JSON.stringify(N.membros); N.membros = Object.fromEntries(q.docs.map(d => [d.id, d.data()])); primeira(); if (!q.metadata.fromCache && !N.membros[N.eu.uid]) return void sai(); const outro = antes !== JSON.stringify(N.membros); nomear().then(n => (n || outro) && G.pronto && G.mudou('pontos')); }, async () => { primeira(); try { const m = await troca(fb.getDoc(ref('membros/' + N.eu.uid))); if (!m.exists() && !m.metadata.fromCache) sai(); } catch { /* sem internet: segue com a cópia daqui */ } });
     await Promise.race([veio, new Promise(r => setTimeout(r, 4000))]);
     $n('#entrada')?.remove(); document.body.classList.remove('fora'); entrou();
   }
@@ -83,7 +83,7 @@
     esqueci: async () => { const em = val('n-em'); if (!em) return vai('entrar', 'Escreva seu e-mail acima e toque de novo.'); try { await N.fb.sendPasswordResetEmail(N.auth, em); vai('entrar', 'Se esse e-mail tiver conta, chega um link para trocar a senha.', true); } catch (e) { erro(e); } },
     entra: async () => { N.indo = true; try { await N.fb.signInWithEmailAndPassword(N.auth, val('n-em'), document.getElementById('n-se').value); } catch (e) { erro(e); } },
     cria: async () => { N.indo = true; N.nome = val('n-no'); N.aceitou = true; try { const r = await N.fb.createUserWithEmailAndPassword(N.auth, val('n-em'), document.getElementById('n-se').value); await N.fb.updateProfile(r.user, { displayName: N.nome }).catch(() => {}); } catch (e) { erro(e); } },
-    funda: async () => { const nome = val('n-no'); N.indo = true; try { await troca(N.fb.setDoc(ref('config/dona'), { uid: N.eu.uid, ts: Date.now() })); N.dona = true; await junta(nome); } catch (e) { if (e?.code === 'permission_denied') return verifica(N.eu); erro(e); } },
+    funda: async () => { const nome = val('n-no'); N.indo = true; try { await troca(N.fb.setDoc(ref('config/dona'), { uid: N.eu.uid, ts: Date.now() })); N.dona = true; N.donaUid = N.eu.uid; await junta(nome); } catch (e) { if (e?.code === 'permission_denied') return verifica(N.eu); erro(e); } },
     junta: async () => { N.indo = true; await junta(val('n-no'), val('n-co').toUpperCase()); },
   };
   document.addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (!b) return; e.preventDefault(); const [k, ...a] = b.dataset.n.split(':'); FAZ[k]?.(...a); });
@@ -92,7 +92,7 @@
   // ---------- o que o app usa em Acessos e no tocador ----------
   window.BV_WEB = {
     link: () => LINK + (N.codigo ? `?convite=${N.codigo}` : ''),
-    codigo: () => N.codigo, dona: () => N.dona, email: () => N.eu?.email || '', nome: () => N.membros[N.eu?.uid]?.nome || N.nome, donaId: () => N.dona ? N.eu.uid : '',
+    codigo: () => N.codigo, dona: () => N.dona, email: () => N.eu?.email || '', nome: () => N.membros[N.eu?.uid]?.nome || N.nome, membros: () => Object.fromEntries(Object.entries(N.membros).map(([u, m]) => [u, { nome: m.nome, adm: u === N.donaUid }])),
     trocaCodigo: async () => { const c = novoCodigo(); await troca(N.fb.setDoc(ref('config/convite'), { codigo: c })); N.codigo = c; },
     trocaNome: async nome => { await troca(N.fb.updateDoc(ref('membros/' + N.eu.uid), { nome })); N.membros[N.eu.uid] = { ...N.membros[N.eu.uid], nome }; await nomear(); },
     tiraPessoa: async u => { for (const c of ['pontos', 'mural', 'louvor', 'notas', 'amens', 'membros']) await troca(N.fb.deleteDoc(ref(`${c}/${u}`))); },

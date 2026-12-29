@@ -32,8 +32,9 @@ const TELAS = {
 <figure class="pd vdia">${arte('ler')}<figcaption>Versículo do dia</figcaption><blockquote${t.length > 170 ? ' class="lg"' : ''}>${h(t)}</blockquote><b>${h(nomeRef(r))}<span>Almeida</span></b><div class="ac"><button data-a="contexto:${r}">Ler no capítulo</button><button data-a="promural:${r}">Compartilhar</button><button data-a="copiar:${r}">Copiar</button></div></figure>
 <button class="pd tj" data-a="ir:ler">${ic('ler')}<span>${lidos ? 'Continue lendo' : 'Comece a ler'}</span><b>${h(l.n)} ${P.ondeC}</b><span>${lidosDe(l)} de ${l.cap} ${l.cap > 1 ? 'capítulos' : 'capítulo'}</span><i style="--p:${lidosDe(l) / l.cap * 100}%"></i></button>
 <button class="pd tj" data-a="${jogou ? 'ir:ranking' : 'jogo:dia'}">${ic('jogar')}<span>Desafio de hoje</span><b>${jogou ? `${P.diaPts} pontos` : '5 perguntas'}</b><span>${jogou ? 'Feito. Veja o ranking' : 'As mesmas para todos'}</span><i style="--p:${jogou ? 100 : 0}%"></i></button>
-<dl class="pd num">${[['Dias seguidos', seq], ['Capítulos lidos', lidos], ['Níveis vencidos', `${nv}/10`], ['Pontos', P.xp]].map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div><div class="ros">${rosacea()}</div><p class="dica">Toque em um livro para ler. O vidro dele acende conforme você lê os capítulos.</p></div></section>
+<dl class="pd num">${[['Dias seguidos', seq], ['Capítulos lidos', lidos], ['Níveis vencidos', nv], ['Pontos', P.xp]].map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div><div class="ros">${rosacea()}</div><p class="dica">Toque em um livro para ler. O vidro dele acende conforme você lê os capítulos.</p></div></section>
 <section class="cx mi" id="mi" aria-label="Últimas do mural">${muralInicio()}</section>
+<section class="cx gp" id="gp" aria-label="Quem está no grupo">${faixaGrupo()}</section>
 <div class="cx st" style="padding-block:0 60px;gap:26px">${atalhos()}</div>`;
   },
 
@@ -97,7 +98,7 @@ ${mlEntrada()}<h2 style="margin-bottom:12px">Outros jogos</h2><div class="g3 jg"
 ${podio(ls, nome)}
 ${ls.length ? `<ol class="rk">${ls.map((x, i) => `<li class="${x.u === meu ? 'eu2' : ''}" style="--p:${x.v / ls[0].v * 100}%"><span>${i + 1}º</span>${avatarSVG(x.p.av || 'noe')}<div>${nome(x)}<small>${titulo(+x.p.xp || 0)[1]}, nível ${+x.p.nivel || 0} da jornada${x.p.seq > 1 ? `, ${+x.p.seq} dias seguidos` : ''}</small><i class="bp"></i></div><span>${x.v}</span></li>`).join('')}</ol>` : `<div class="vz st" style="justify-items:center"><p>Ninguém pontuou ${k === 'dia' ? 'hoje' : k === 'sem' ? 'nesta semana' : 'ainda'}. A primeira posição está livre.</p><button class="b v" data-a="jogo:dia">Fazer o desafio de hoje</button></div>`}
 ${comparacao()}
-<section class="card st" style="margin-top:24px"><h2>Como os pontos funcionam</h2><p>Cada pergunta nova vale de 10 a 50 pontos, conforme o nível, com bônus por acertos seguidos. As perguntas do topo de Jogar valem o mesmo, sem o bônus. Repetir uma pergunta já acertada vale 2. O devocional vale 10, e escrever sua resposta soma mais 10. O desafio de hoje vale 20 por acerto e só pode ser feito uma vez. O ranking da semana recomeça na segunda-feira.</p><p class="mute">Títulos: ${TITULOS.map(t => `${t[1]} (${t[0]})`).join(', ')}.</p></section>`;
+<section class="card st" style="margin-top:24px"><h2>Como os pontos funcionam</h2><p>Cada pergunta nova vale de 10 a 50 pontos, conforme o nível, com bônus por acertos seguidos. As perguntas do topo de Jogar valem o mesmo, sem o bônus. Repetir uma pergunta já acertada vale 2. O devocional vale 10, e escrever sua resposta soma mais 10. O desafio de hoje vale 20 por acerto e só pode ser feito uma vez. O ranking da semana recomeça na segunda-feira.</p><p class="mute">Títulos: ${TITULOS.map(t => `${t[1]} (${t[0].toLocaleString("pt-BR")})`).join(', ')}.</p></section>`;
   },
 
   async louvor() {
@@ -198,7 +199,7 @@ ${v.length ? `<div class="mu n${v.length}">${v.map(cartaoMural).join('')}</div>`
 // no início só o mural é refeito, para a rosácea não piscar a cada mensagem do grupo
 function redesenha() {
   const e = U.aba === 'inicio' && $('#mi'); if (!e) return desenhar();
-  const f = e.contains(document.activeElement) ? document.activeElement.dataset.a : ''; e.innerHTML = muralInicio(); for (const k of ['ranking', 'louvor', 'mural']) { const c = $('.aba .c-' + k); if (c) c.innerHTML = CENA[k](); } if (f) $$('[data-a]', e).find(b => b.dataset.a === f)?.focus({ preventScroll: true });
+  const f = e.contains(document.activeElement) ? document.activeElement.dataset.a : ''; e.innerHTML = muralInicio(); { const g = $('#gp'); if (g) { const r = $('.gpl', g).scrollLeft; g.innerHTML = faixaGrupo(); $('.gpl', g).scrollLeft = r; } } for (const k of ['ranking', 'louvor', 'mural']) { const c = $('.aba .c-' + k); if (c) c.innerHTML = CENA[k](); } if (f) $$('[data-a]', e).find(b => b.dataset.a === f)?.focus({ preventScroll: true });
 }
 
 async function telaPartida() {
@@ -314,7 +315,7 @@ async function poeLouvor(m) { if (!podeGrupo()) return avisar(estadoGrupo()); aw
 const TOM_AP = ['#0f6b7a', '#c2255f', '#6a4bc0', '#c65a2e', '#a4508b'];
 const A = {
   compara: u => { if (u !== euId()) U.cmp = u; const c = $('#cmp'); if (c) { c.outerHTML = comparacao(); $('#cmp').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } },
-  ...REP, ...ACE, ...DVA, ...MLA,
+  ...REP, ...ACE, ...GRP, ...DVA, ...MLA,
   plvai: d => plVai(+d, 1), plsug: () => { const e = $('#i-mus') || $('#i-procura') || $('.sp1'); e.scrollIntoView({ block: 'center' }); e.focus?.({ preventScroll: true }); },
   es: d => esVai(ES.i + +d, 1), esvai: i => esVai(+i, 1), esabre: () => A.livro(esLivro().c), espara: () => { ES.para = !ES.para; const b = $('#es-p'); b.setAttribute('aria-label', ES.para ? 'Continuar' : 'Pausar'); $('path', b).setAttribute('d', ES.para ? 'M8 5l11 7-11 7z' : 'M8 5v14M16 5v14'); if (!ES.para) { b.blur(); ES.ate = Date.now() + 1200; } },
   escreve: t => { U.mt = t; desenhar().then(() => { const f = $('[data-f=mural]'); f?.scrollIntoView({ behavior: 'smooth', block: 'center' }); (f && $('#i-mref,#i-mmus,#i-mtxt', f))?.focus({ preventScroll: true }); }); },

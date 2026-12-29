@@ -1,6 +1,6 @@
 // Jogos: jornada com níveis, desafio do dia, personagens, versículos, ordem, memória e revisão.
 const NIVEIS = ['Éden', 'Arca', 'Egito', 'Sinai', 'Jordão', 'Jerusalém', 'Babilônia', 'Belém', 'Damasco', 'Patmos'];
-const TITULOS = [[0, 'Semente'], [150, 'Broto'], [400, 'Ramo'], [900, 'Videira'], [1800, 'Figueira'], [3500, 'Oliveira'], [6000, 'Cedro do Líbano']];
+const TITULOS = [[0, 'Semente'], [1000, 'Broto'], [3000, 'Ramo'], [8000, 'Videira'], [20000, 'Figueira'], [45000, 'Oliveira'], [100000, 'Cedro do Líbano']];
 const titulo = xp => TITULOS.filter(t => xp >= t[0]).at(-1);
 const sorte = (s = Math.random() * 2 ** 32) => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const mistura = (a, r = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

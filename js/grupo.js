@@ -1,0 +1,25 @@
+// Quem está no grupo: todas as pessoas, com ou sem pontos, no início e em Acessos. Todo mundo vê a mesma lista.
+function turma() {
+  const m = WEB?.membros?.() || {}, ids = new Set([...Object.keys(G.pontos).filter(u => G.pontos[u] && typeof G.pontos[u] === 'object' && (!WEB || m[u] || u === G.uid)), ...Object.keys(m), euId()]);
+  return [...ids].map(u => { const eu = u === euId(), p = eu ? meusPontos() : G.pontos[u] || {}; return { u, eu, p, xp: +p.xp || 0, n: m[u]?.nome || nomeDe(u) || (eu ? 'Você' : 'Alguém do grupo'), adm: !!m[u]?.adm }; }).sort((a, b) => b.xp - a.xp || a.n.localeCompare(b.n, 'pt-BR'));
+}
+const nivelDe = p => Math.max(0, Math.floor(+p.nivel || 0));
+const visto = p => { const d = diaBR(p.ult); return d ? 'Entrou ' + (/\d{2}\//.test(d) ? 'em ' : '') + d : 'Ainda não começou'; };
+const barraca = (x, y, s, c1, c2, d) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0-120L-96 0H96z" fill="${c1}"/><path d="M0-120L96 0H40z" fill="${c2}"/><path d="M0-86L-30 0H30z" fill="#3a1020"/><path class="clarao" style="--d:${d}ms" d="M0-70L-20 0H20z" fill="#ffd98a"/><path d="M0-120v-26" stroke="#5a2030" stroke-width="5"/><path class="folhas" style="--d:${d}ms" d="M0-146q16-8 30 2t28 0v20q-14 8-28 0t-30-2z" fill="#c2255f"/></g>`;
+const fogueira = `<g transform="translate(600 262)"><circle class="clarao" r="86" cy="-26" fill="#ffd98a" opacity=".55"/><path class="folhas" d="M0-84q34 34 22 64a24 24 0 01-46-2q-4-24 12-32 0-18 12-30z" fill="#f0762f"/><path class="folhas" style="--d:500ms" d="M0-48q17 18 10 36a12 12 0 01-22-1q-2-12 6-17 0-8 6-18z" fill="#ffd56b"/><path d="M-42 6L40-10M-40-10L42 6" stroke="#6b3320" stroke-width="13" stroke-linecap="round"/></g>`;
+const acampamento = () => `<svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle class="clarao" cx="600" cy="190" r="130" fill="#ffe3a0" opacity=".85"/>${estrela(120, 52, 9, 0)}${estrela(330, 34, 7, 600)}${estrela(880, 44, 9, 1100)}${estrela(1090, 70, 8, 300)}<path d="M0 230q170-110 380-40t420-20 400 10v230H0z" fill="#c2506a" opacity=".55"/><path d="M0 262q300-60 620-14t580-22v180H0z" fill="#d9745a"/>${barraca(200, 278, 1, '#eda873', '#c97a50', 0)}${barraca(368, 262, .72, '#f0c48a', '#d59a62', 700)}${barraca(850, 262, .76, '#f0c48a', '#d59a62', 400)}${barraca(1010, 282, 1.04, '#eda873', '#c97a50', 900)}${palmeira(66, 292, 1.05)}${palmeira(1142, 296, 1.1)}${fogueira}<path d="M0 276q600-24 1200 0v130H0z" fill="#f2b67c"/><path d="M0 330q400-20 1200 6v70H0z" fill="#f7c892"/></svg>`;
+
+function faixaGrupo() {
+  const ls = turma(), n = ls.length;
+  return `<div class="gpc">${acampamento()}<div class="gpt"><h2>Quem está no grupo</h2><p>${n === 1 ? 'Só você por enquanto.' : `${n} pessoas.`} ${n > 1 ? 'Toque em uma para ver como ela está indo.' : 'Quem aceitar o convite aparece aqui.'}</p></div><ul class="gpl">${ls.map((x, i) => `<li style="--d:${Math.min(i, 9) * 130}ms"><button data-a="pessoa:${h(x.u)}">${avatarSVG(x.p.av || 'noe', false)}<b>${h(x.eu ? 'Você' : x.n.split(' ')[0])}</b><span>${x.xp} ${x.xp === 1 ? 'ponto' : 'pontos'}</span></button></li>`).join('')}</ul></div>`;
+}
+function listaGrupo() {
+  const ls = turma();
+  return `<section class="card acp" id="grupo"><h2>Quem está no grupo <small>${ls.length} ${ls.length === 1 ? 'pessoa' : 'pessoas'}</small></h2><ul>${ls.map(({ u, eu, p, xp, n, adm }) => { const nv = nivelDe(p); return `<li>${avatarSVG(p.av || 'noe', false)}<div><b>${h(n)}${eu && n !== 'Você' ? ' (você)' : ''}${adm ? '<em>Administra o grupo</em>' : ''}</b><span>${titulo(xp)[1]}, ${xp} pontos</span></div><div class="acb"><i style="--p:${nv ? (nv - 1) % 10 * 10 + 10 : 0}%"></i><span>${nv === 1 ? '1 nível' : `${nv} níveis`}, etapa ${etapaDe(nv + 1)}${p.lidos ? `, ${+p.lidos} ${+p.lidos === 1 ? 'capítulo' : 'capítulos'}` : ''}${p.bic ? `, ${+p.bic} ${+p.bic === 1 ? 'bichinho' : 'bichinhos'}` : ''}</span></div><span class="acu">${visto(p)}${WEB?.dona() && !eu ? `<button class="lk" data-a="foragente:${h(u)}">Tirar do grupo</button>` : ''}</span></li>`; }).join('')}</ul></section>`;
+}
+const GRP = {
+  pessoa: u => { const x = turma().find(y => y.u === u); if (!x) return; const nv = nivelDe(x.p), l = [[x.xp, 'pontos'], [nv, nv === 1 ? 'nível concluído' : 'níveis concluídos'], [+x.p.lidos || 0, 'capítulos lidos'], [+x.p.bic || 0, 'bichinhos']];
+    abrirDlg('pessoa', `<div class="row sp"><h2>${h(x.n)}</h2>${fecha}</div><div class="pss">${avatarSVG(x.p.av || 'noe', false)}<p><b>${titulo(x.xp)[1]}</b>${x.adm ? 'Administra o grupo. ' : ''}${visto(x.p)}.</p></div><dl class="acn">${l.map(n => `<div><dd>${n[0]}</dd><dt>${n[1]}</dt></div>`).join('')}</dl><div class="row" style="margin-top:18px">${x.eu || !G.pontos[x.u] ? '' : `<button class="b v" data-a="pessoacmp:${h(x.u)}">Comparar com você</button>`}<button class="b s" data-a="vergrupo">Ver todo o grupo</button></div>`); },
+  pessoacmp: async u => { dlg.close(); U.cmp = u; await ir('ranking'); setTimeout(() => $('#cmp')?.scrollIntoView({ block: 'center' }), 500); },
+  vergrupo: async () => { dlg.close(); await ir('acessos'); setTimeout(() => $('#grupo')?.scrollIntoView({ block: 'start' }), 500); },
+};
