@@ -25,7 +25,7 @@ function rpPainel() {
   const k = RP.m; if (!k) return ''; const [n, r] = MOMENTO[k], ls = rpDo(k), p = podeGrupo();
   return `<div class="mc"><section><h3>${n}: escolhas do grupo</h3>${ls.length ? `<ol>${ls.map((m, i) => { const eu = !!G.amens[G.uid]?.ids?.[m.id]; return `<li${i ? '' : ' class="um"'}><div>${i ? '' : '<i>No repertório</i>'}<b>${h(m.t)}</b><span>${h(m.a || '')}${m.a ? ', ' : ''}por ${h(quem(m.u).nick)}</span></div>${p ? `<button class="vt" data-a="amem:${h(m.id)}" aria-pressed="${eu}" aria-label="${eu ? 'Tirar meu voto de' : 'Votar em'} ${h(m.t)}">${eu ? '♥' : '♡'} ${m.n}</button>` : ''}<button class="b s" data-a="tocar:louvor:${h(m.id)}">Ouvir</button>${m.u === G.uid || G.edita ? `<button class="x" data-a="tira:louvor:${h(m.u)}:${h(m.id)}" aria-label="Tirar ${h(m.t)}">✕</button>` : ''}</li>`; }).join('')}</ol><p class="rmsg">A mais votada fica no repertório.</p>` : '<p class="rvaz">Ninguém escolheu ainda. Ponha a primeira.</p>'}
 <blockquote>${h(RP.v)}</blockquote><div class="row">${botRef(r)}</div></section>
-<section><h3>Pôr uma música</h3><label>${WEB ? 'Cole o link ou escreva o nome' : 'Escreva o nome ou o artista'}<input id="i-rep" type="search" autocomplete="off" maxlength="120" value="${h(RP.q)}" placeholder="${WEB ? 'https://open.spotify.com/track/…' : 'Qualquer louvor do Spotify'}"></label><div class="rst"><b>${RP.q ? 'Resultado' : WEB ? '' : 'Sugestões'}</b>${WEB ? '' : '<button class="lk" data-a="rptroca">Trocar sugestões</button>'}</div><div id="rsug" aria-live="polite">${rpSug()}</div></section></div>`;
+<section><h3>Pôr uma música</h3><label>${WEB ? 'Cole o link ou escreva o nome' : 'Escreva o nome ou o artista'}<input id="i-rep" type="search" autocomplete="off" maxlength="120" value="${h(RP.q)}" placeholder="${WEB ? 'Link do YouTube ou do Spotify' : 'Qualquer louvor do Spotify'}"></label><div class="rst"><b>${RP.q ? 'Resultado' : WEB ? '' : 'Sugestões'}</b>${WEB ? '' : '<button class="lk" data-a="rptroca">Trocar sugestões</button>'}</div><div id="rsug" aria-live="polite">${rpSug()}</div></section></div>`;
 }
 const rpPintaSug = () => { const e = $('#rsug'); if (e) { e.innerHTML = rpSug(); const b = $('.rst b'); if (b) b.textContent = RP.q ? 'Resultado' : WEB ? '' : 'Sugestões'; } };
 function rpPinta() { const a = $('.ins'), b = $('#mom'); if (a) a.innerHTML = rpTopo(); if (b) b.innerHTML = rpPainel(); }
@@ -44,7 +44,7 @@ async function rpSorteia() {
   rpPintaSug();
 }
 async function rpBusca(q) {
-  const vez = ++RP.vez; RP.q = q; RP.ls = null; RP.msg = 'Procurando no Spotify…'; rpPintaSug();
+  const vez = ++RP.vez; RP.q = q; RP.ls = null; RP.msg = WEB ? 'Abrindo o link…' : 'Procurando no Spotify…'; rpPintaSug();
   try { const r = (await procurarMusicas(q)).slice(0, 5); if (vez !== RP.vez) return; RP.ls = r; RP.msg = r.length ? '' : 'Não achei no Spotify.'; }
   catch (x) { if (vez !== RP.vez) return; RP.ls = []; RP.msg = !window.claude || x?.code === 'sem' ? WEB ? erroSp({ code: 'sem' }) : 'Nesta visualização não dá para procurar no Spotify.' : erroSp(x); }
   rpPintaSug();

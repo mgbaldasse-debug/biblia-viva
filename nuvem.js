@@ -104,7 +104,8 @@
       for (const c of [`data/users/${u}/progresso`, 'pontos/' + u, 'mural/' + u, 'louvor/' + u, 'notas/' + u, 'amens/' + u, 'membros/' + u]) await troca(fb.deleteDoc(ref(c)));
       await fb.deleteUser(N.eu); ['bv-prog', 'bv-notas', 'bv-dono', 'bv-membro', 'bv-email', 'bv-raros'].forEach(k => ls.por(k, '')); location.reload();
     },
-    faixa: async q => { // link colado: o próprio Spotify devolve o nome da música
+    faixa: async q => { // link colado: o próprio site da música devolve o nome dela
+      const y = ytId(q.trim()); if (y) { const url = 'https://www.youtube.com/watch?v=' + y; let d = {}; try { d = await (await fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(url))).json(); } catch { /* fica o nome genérico */ } return [{ t: String(d.title || 'Louvor no YouTube').slice(0, 120), a: String(d.author_name || '').slice(0, 80), url, uri: '' }]; }
       const m = q.match(/open\.spotify\.com\/(?:intl-[\w-]+\/)?track\/([A-Za-z0-9]{10,40})/); if (!m) throw { code: 'sem' };
       const url = 'https://open.spotify.com/track/' + m[1]; let t = 'Música do Spotify'; try { t = (await (await fetch('https://open.spotify.com/oembed?url=' + encodeURIComponent(url))).json()).title || t; } catch { /* fica o nome genérico */ }
       return [{ t: String(t).slice(0, 120), a: '', url, uri: 'spotify:track:' + m[1] }];

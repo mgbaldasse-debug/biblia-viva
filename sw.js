@@ -1,5 +1,5 @@
 // abre rápido e funciona com internet fraca; sempre tenta a versão nova primeiro no código
-const V='biblia-viva-14085eb18a';
+const V='biblia-viva-52e660fb6f';
 const ARQ=["./", "css/app.css", "firebase.js", "icon-192.png", "index.html", "js/acessos.js", "js/app.js", "js/avatares.js", "js/bichos.js", "js/bichos2.js", "js/busca.js", "js/cenas.js", "js/corrida.js", "js/dados.js", "js/desliza.js", "js/devocionais.js", "js/devocional.js", "js/estante.js", "js/etapas.js", "js/figuras.js", "js/grupo.js", "js/jogos.js", "js/jornada.js", "js/levar.js", "js/milagres.js", "js/palco.js", "js/panorama.js", "js/recados.js", "js/repertorio.js", "js/vitral.js", "manifest.webmanifest", "nuvem.css", "nuvem.js", "data/livros.json", "data/jogos.json", "data/pessoas.json"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(ARQ)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('biblia-viva-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
