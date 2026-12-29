@@ -76,8 +76,19 @@ const Bichos = (() => {
       agenda(45000 + Math.random() * 45000);
     }, ms);
   }
+  // soltura avulsa pedida pelo grupo: o bicho passa logo ao abrir, fora do intervalo. Se escapar, volta até 3 vezes; depois vale o intervalo normal
+  const SOLTO = { id: 'camelo', k: 'camelo-2912', ate: Date.UTC(2026, 11, 30, 4) };
+  function solta() {
+    let n = guarda.ler('bv-solto', {})[SOLTO.k] || 0, antes = 0;
+    const t = setInterval(() => {
+      if (n >= 3 || Date.now() > SOLTO.ate) return clearInterval(t);
+      if (!ligado || ocupado || document.hidden || document.body.dataset.jogo === '1' || document.querySelector('#entrada,dialog[open]') || Date.now() - antes < 40000) return;
+      antes = Date.now(); n++; guarda.por('bv-solto', { [SOLTO.k]: n }); passar(SOLTO.id);
+      palco.querySelector('.bicho.b-' + SOLTO.id)?.addEventListener('click', () => { n = 3; guarda.por('bv-solto', { [SOLTO.k]: 3 }); });
+    }, 5000);
+  }
   return {
-    iniciar(el, cb) { palco = el; aoTocar = cb; agenda(12000); },
+    iniciar(el, cb) { palco = el; aoTocar = cb; agenda(12000); solta(); },
     ligar(v) { ligado = v; if (!v && palco) palco.querySelectorAll('.bicho').forEach(e => e.getAnimations().forEach(a => a.cancel())); },
     passar,
   };
