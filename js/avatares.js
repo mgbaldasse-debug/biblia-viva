@@ -1,10 +1,12 @@
 // Avatares: personagens bíblicos desenhados em SVG a partir de uma lista de traços.
-const PELE = ['#8d5a3b', '#a9704a', '#c68a5e', '#70432b', '#d9a173'];
+const PELE = ['#f0c4a0', '#f4cdab', '#f7d6ba', '#edbd97', '#f9dcc4'];
+// cada pessoa pode trocar o tom no perfil; fica guardado junto do personagem, como em "ester~2"
+const TOM_PELE = [['Claro', ''], ['Médio', '#dba679'], ['Moreno', '#a9704a'], ['Escuro', '#70432b']];
 const AVATARES = [
   // id, nome, referência, pele, cabelo, barba (0 a 3), cabeça, cor da roupa, cor do adorno, objeto
   ['noe', 'Noé', 'GEN 6:9', 1, '#efe9df', 3, 'capuz', '#1d3fd6', '#1d3fd6', 'pomba'],
   ['abraao', 'Abraão', 'GEN 12:1', 2, '#d9d2c7', 3, 'turbante', '#8a5a16', '#f2c230', 'cajado'],
-  ['sara', 'Sara', 'GEN 21:6', 2, '#4a2b1b', 0, 'veu', '#e0213f', '#f7c9b5', ''],
+  ['sara', 'Sara', 'GEN 21:6', 2, '#4a2b1b', 0, 'veu', '#e0213f', '#e8883f', ''],
   ['jose', 'José', 'GEN 37:3', 1, '#23150f', 0, 'faixa', '#e0213f', '#f2c230', 'listras'],
   ['moises', 'Moisés', 'EXO 3:10', 0, '#cfc7ba', 3, 'capuz', '#a3172e', '#a3172e', 'tabuas'],
   ['miria', 'Miriã', 'EXO 15:20', 0, '#1d120d', 0, 'veu', '#0c8f86', '#0c8f86', 'pandeiro'],
@@ -50,7 +52,7 @@ const OBJ = {
 const FUNDO = ['#ffd45c', '#8fd3ff', '#ffb3a7', '#c9b1ff', '#a6e3b0'];
 
 function avatarSVG(id, rotulo = true) {
-  const i = Math.max(0, AVATARES.findIndex(a => a.id === id)), a = AVATARES[i];
+  const [quem1, tom] = String(id || '').split('~'), i = Math.max(0, AVATARES.findIndex(a => a.id === quem1)), a = { ...AVATARES[i] }; a.pele = TOM_PELE[tom]?.[1] || a.pele;
   const claro = a.roupa === '#ffffff' || a.roupa === '#f4ead5';
   const cab = {
     capuz: `<path d="M23 78Q17 18 50 16t27 62l-9-6q4-40-18-41T32 72z" fill="${a.adorno}"/><path d="M68 72q4-40-18-41" fill="none" stroke="#0003" stroke-width="3"/>`,
