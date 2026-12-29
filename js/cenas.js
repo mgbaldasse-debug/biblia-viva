@@ -67,9 +67,9 @@ const CENA = {
 const cena = (k, alt) => `<div class="cena c-${alt || k}"${k === 'jogar' || k === 'tempo' || k === 'estudar' || alt ? '' : ' aria-hidden="true"'}>${CENA[alt || k]()}</div>`;
 
 function atalhos() {
-  const nm = itensDe('mural').length, nl = itensDe('louvor').length;
+  const nm = itensDe('mural').length;
   return `<nav class="abas" aria-label="Abas do app">${dvInicio()}${[
     ['apostolos', 'Apóstolos', 'As histórias dos doze'], ['ranking', 'Ranking', 'Pontos do grupo'],
-    ['louvor', 'Louvor', nl ? `${nl} ${nl > 1 ? 'músicas' : 'música'} do grupo` : 'A playlist do grupo'], ['mural', 'Mural', nm ? `${nm} ${nm > 1 ? 'mensagens' : 'mensagem'} do grupo` : 'Compartilhe com todos'],
+    ['mural', 'Mural', nm ? `${nm} ${nm > 1 ? 'mensagens' : 'mensagem'} do grupo` : 'Compartilhe com todos'],
   ].map(x => `<article class="aba a-${x[0]}" style="--f:${COR_ABA[x[0]][0]};--t:${COR_ABA[x[0]][1]}"><a href="#${x[0]}"><b>${x[1]}</b><span>${h(x[2])}</span></a>${cena(x[0])}</article>`).join('')}</nav>`;
 }

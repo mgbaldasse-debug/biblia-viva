@@ -8,7 +8,7 @@ const I = {
   sol: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', lua: 'M20 14A8 8 0 0110 4a8 8 0 1010 10z', x: 'M5 5l14 14M19 5L5 19',
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
-const ABAS = [['inicio', 'Home'], ['devocional', 'Devocional'], ['ler', 'Ler'], ['estudar', 'Estudar'], ['tempo', 'Tempo'], ['apostolos', 'Apóstolos'], ['jogar', 'Jogar'], ['ranking', 'Ranking'], ['louvor', 'Louvor'], ['mural', 'Mural'], ['acessos', 'Acessos']];
+const ABAS = [['inicio', 'Home'], ['devocional', 'Devocional'], ['ler', 'Ler'], ['estudar', 'Estudar'], ['tempo', 'Tempo'], ['apostolos', 'Apóstolos'], ['jogar', 'Jogar'], ['ranking', 'Ranking'], ['mural', 'Mural'], ['acessos', 'Acessos']];
 const CORG = VIDRO;
 const TONS = ['#ff4b8b', '#8a5cf2', '#ff7d68', '#7080f5', '#c552dd', '#f7b765'];
 const U = { aba: 'inicio', sel: [], livro: null, filtro: '', tempo: 'personagens', apo: null, rk: 'sem', mu: 'todos', busca: '', nota: null, nv: 'minhas', sp: { estado: '', res: null }, campos: {} };
@@ -228,7 +228,7 @@ ${r !== null ? `<section class="ex ${certa ? 'sim' : 'nao'}" id="ex"><h3>${certa
 let vez = 0;
 const campos = () => { $$('input[id],textarea[id]', tela).forEach(e => { if (e.id[0] === 'i') U.campos[e.id] = e.value; }); $$('input[id],textarea[id]', dlg).forEach(e => U.campos[e.id] = e.type === 'checkbox' ? e.checked : e.value); };
 async function desenhar(topo) {
-  const n = ++vez, a = TELAS[location.hash.slice(1)] ? location.hash.slice(1) : 'inicio', outra = a !== U.aba; campos();
+  const n = ++vez, a = ABAS.some(x => x[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'inicio', outra = a !== U.aba; campos();
   U.aba = a; if (a !== 'jogar') document.body.dataset.jogo = ''; if (outra) { U.sel = []; }
   let t; try { t = await TELAS[a](); } catch (e) { console.error(e); t = '<div class="vz st" style="justify-items:center"><p>Não consegui carregar esta parte. Verifique a internet.</p><button class="b" data-a="denovo">Tentar de novo</button></div>'; }
   if (n !== vez) return;

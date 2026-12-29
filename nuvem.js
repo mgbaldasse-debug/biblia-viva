@@ -36,7 +36,7 @@
     convite: () => `<h1>Código do convite</h1><p>Peça o código a quem convidou você, ou abra o link do convite.</p><form data-n="junta"><label>Seu nome<input id="n-no" maxlength="60" required value="${esc(N.nome)}"></label><label>Código<input id="n-co" maxlength="20" autocapitalize="characters" autocomplete="off" required value="${esc(ls.ler('bv-convite'))}"></label>${aviso}<button class="ngv">Entrar no grupo</button></form><div class="nli"><button data-n="sai">Usar outra conta</button></div>`,
   };
   const aviso = '<label class="nch"><input type="checkbox" id="n-ok" required><span>Li o <button type="button" data-n="lgpd">aviso de dados</button> e concordo.</span></label>';
-  const LGPD = '<h2>Aviso de dados</h2><p>O app guarda seu nome, e-mail e o que você faz aqui: pontos, níveis, capítulos lidos, grifos, anotações e o que publicar.</p><p><b>O grupo vê:</b> nome, personagem, pontos, níveis, último dia de uso, mural, louvores, votos e as anotações que você compartilhar. <b>Só você vê</b>, dentro do app, as anotações privadas, os grifos e os capítulos lidos. Quem administra o banco no Firebase tem acesso técnico a ele.</p><p>Os dados ficam no Firebase, um serviço do Google, e servem só para o app funcionar. Você pode apagar tudo quando quiser, em Acessos.</p><button class="ngv" data-n="fechalgpd">Entendi</button>';
+  const LGPD = '<h2>Aviso de dados</h2><p>O app guarda seu nome, e-mail e o que você faz aqui: pontos, níveis, capítulos lidos, grifos, anotações e o que publicar.</p><p><b>O grupo vê:</b> nome, personagem, pontos, níveis, último dia de uso, mural, votos e as anotações que você compartilhar. <b>Só você vê</b>, dentro do app, as anotações privadas, os grifos e os capítulos lidos. Quem administra o banco no Firebase tem acesso técnico a ele.</p><p>Os dados ficam no Firebase, um serviço do Google, e servem só para o app funcionar. Você pode apagar tudo quando quiser, em Acessos.</p><button class="ngv" data-n="fechalgpd">Entendi</button>';
   function pinta() {
     let e = $n('#entrada'); if (!e) { e = document.createElement('div'); e.id = 'entrada'; document.body.append(e); document.body.classList.add('fora'); }
     const v = Object.fromEntries([...e.querySelectorAll('input')].map(i => [i.id, i.type === 'checkbox' ? i.checked : i.value]));
@@ -111,6 +111,19 @@
       return [{ t: String(t).slice(0, 120), a: '', url, uri: 'spotify:track:' + m[1] }];
     },
   };
+
+  // o ícone do celular volta sem recarregar: ao reabrir, confere se há versão nova e troca sozinho, sem interromper jogo, texto ou música
+  const VS = { nova: '', toque: 0, vendo: 0 };
+  const ocupado = () => { try { if (typeof Q !== 'undefined' && Q) return true; } catch { return true; }
+    return !!document.querySelector('dialog[open],#tocador:not([hidden]),input:focus,textarea:focus') || Date.now() - VS.toque < 3000 ||
+      [...document.querySelectorAll('textarea,input:not([type=checkbox]):not([type=radio])')].some(e => e.offsetParent && e.value !== e.defaultValue); };
+  const troca1 = () => { if (!VS.nova || document.hidden || ocupado()) return;
+    let j = {}; try { j = JSON.parse(sessionStorage.getItem('bv-troca') || '{}'); } catch { /* começa de novo */ } if (j.v === VS.nova && Date.now() - j.t < 6e5) return;
+    try { sessionStorage.setItem('bv-troca', JSON.stringify({ v: VS.nova, t: Date.now() })); } catch { return; } location.reload(); };
+  const confere = async () => { if (document.hidden || !window.BV_VERSAO || Date.now() - VS.vendo < 5000) return; VS.vendo = Date.now();
+    try { const r = await fetch('versao.txt', { cache: 'no-store' }), v = r.ok ? (await r.text()).trim() : ''; if (/^[0-9a-f]{10}$/.test(v)) VS.nova = v === window.BV_VERSAO ? '' : v; } catch { /* sem internet */ } troca1(); };
+  document.addEventListener('visibilitychange', confere); addEventListener('pageshow', e => e.persisted && confere()); addEventListener('hashchange', () => setTimeout(troca1, 3500));
+  ['pointerdown', 'keydown'].forEach(k => addEventListener(k, () => { VS.toque = Date.now(); }, true)); setInterval(confere, 3e5); setInterval(troca1, 2e4);
 
   (async () => {
     if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r)); pinta();

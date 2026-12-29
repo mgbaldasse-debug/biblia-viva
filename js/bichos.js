@@ -38,20 +38,22 @@ const Bichos = (() => {
       setTimeout(() => c.close(), 900);
     } catch { /* sem som neste aparelho */ }
   }
+  const chaoDe = (id, b) => b.jeito === 'chao' || !b.jeito && !['peixes', 'macaco', 'pomba', 'sapo'].includes(id);
   function passar(id) {
     if (!palco || ocupado || document.hidden) return;
     const b = bichoDe(id), W = innerWidth, H = innerHeight, el = document.createElement('button');
     ocupado = true; ultimo = id; if (b.raro) RARO.veio(id);
-    el.className = 'bicho ' + id; el.setAttribute('aria-label', b.nome + ': ver versículo'); el.tabIndex = -1;
+    el.className = 'bicho b-' + id; el.setAttribute('aria-label', b.nome + ': ver versículo'); el.tabIndex = -1;
     const larg = Math.min(b.larg * .62, W * .32); el.style.width = larg + 'px';
     el.innerHTML = b.svg + (b.som ? `<b class="fala">${b.som}</b>` : '');
     el.onclick = () => { if (id === 'cachorro') latir(); aoTocar(b, id); el.onclick = null; if (!calmo.matches) { el.classList.add('pego'); setTimeout(() => a.cancel(), 900); } };
     palco.append(el);
-    const chao = H - (W < 900 ? 78 : 14), h = el.offsetHeight; let k, dur, ease = 'linear';
+    const h = el.offsetHeight, alto = Math.max(H * .3, 170 + h), chao = alto + Math.random() * Math.max(0, H * .58 - alto); // passa do alto ao meio da tela, longe do menu
+    let k, dur, ease = 'linear';
     const p = (x, y, r = 0, s = '') => ({ transform: `translate(${x}px,${y}px) rotate(${r}deg) ${s}` });
-    if (id === 'peixes') { const y = H * (.25 + Math.random() * .4); dur = 9000; k = Array.from({ length: 9 }, (_, i) => p(W + 20 - (W + larg + 60) * i / 8, y + Math.sin(i * 1.6) * 34, Math.cos(i * 1.6) * -7)); }
+    if (id === 'peixes') { const y = H * (.18 + Math.random() * .3); dur = 9000; k = Array.from({ length: 9 }, (_, i) => p(W + 20 - (W + larg + 60) * i / 8, y + Math.sin(i * 1.6) * 34, Math.cos(i * 1.6) * -7)); }
     else if (id === 'macaco') { dur = 5200; ease = 'ease-in-out'; k = [0, .25, .5, .75, 1].map((t, i) => p(-larg + (W + larg * 2) * t, H * .16 + Math.sin(t * Math.PI) * H * .2, [32, 14, 0, -14, -32][i])); }
-    else if (b.jeito === 'nada') { const y = H * (.3 + Math.random() * .25); dur = 15000; k = Array.from({ length: 13 }, (_, i) => p(-larg + (W + larg * 2) * i / 12, y + Math.sin(i * 1.1) * 26, Math.cos(i * 1.1) * 4)); }
+    else if (b.jeito === 'nada') { const y = H * (.2 + Math.random() * .25); dur = 15000; k = Array.from({ length: 13 }, (_, i) => p(-larg + (W + larg * 2) * i / 12, y + Math.sin(i * 1.1) * 26, Math.cos(i * 1.1) * 4)); }
     else if (b.jeito === 'plana') { dur = 10000; k = Array.from({ length: 11 }, (_, i) => p(-larg + (W + larg * 2) * i / 10, H * .4 - i * H * .025 + Math.sin(i * .9) * 20, Math.sin(i * .9) * 5 - 5)); }
     else if (b.jeito === 'zumbe') { dur = 11000; k = Array.from({ length: 25 }, (_, i) => p(-larg + (W + larg * 2) * i / 24, H * .45 + Math.sin(i * 1.7) * 44 + (i % 2) * 14, Math.sin(i * 1.7) * 14)); }
     else if (id === 'pomba' || b.jeito === 'voa') { dur = 7500; k = Array.from({ length: 7 }, (_, i) => p(-larg + (W + larg * 2) * i / 6, H * .3 - i * 14 + Math.sin(i * 2) * 26, Math.sin(i * 2) * 5)); }
@@ -59,6 +61,7 @@ const Bichos = (() => {
     else if (id === 'cachorro') { dur = 8200; const m = W * (.3 + Math.random() * .3); k = [{ ...p(-larg, chao - h), offset: 0 }, { ...p(m, chao - h), offset: .32 }, { ...p(m, chao - h - 8, -5), offset: .4 }, { ...p(m, chao - h), offset: .45 }, { ...p(m, chao - h - 8, -5), offset: .5 }, { ...p(m, chao - h), offset: .62 }, { ...p(W + larg, chao - h), offset: 1 }]; }
     else { dur = id === 'leao' ? 11000 : 12500; k = Array.from({ length: 15 }, (_, i) => p(-larg + (W + larg * 2) * i / 14, chao - h - (i % 2) * 5, i % 2 ? 1.2 : -1.2)); }
     if (id === 'camelo') { dur = 15000; k = Array.from({ length: 31 }, (_, i) => p(-larg + (W + larg * 2) * i / 30, chao - h - (i % 2) * 4, i % 2 ? 2.4 : -2.4)); }
+    if (chaoDe(id, b)) el.classList.add('terra');
     if (calmo.matches) { dur = 9000; ease = 'linear'; k = [{ ...p(W / 2 - larg / 2, chao - h) }, { ...p(W / 2 - larg / 2, chao - h) }]; }
     const a = el.animate(k, { duration: dur * 1.3, easing: ease, fill: 'both' }), fim = () => { el.remove(); ocupado = false; };
     a.onfinish = fim; a.oncancel = fim;
