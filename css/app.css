@@ -352,3 +352,7 @@ body:has(#barra:not([hidden])) #recado{display:none}body:has(#tocador:not([hidde
 .tons{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tons b{font-size:15px;margin-right:4px}.tons button{width:40px;height:40px;border-radius:50%;border:3px solid light-dark(#fff,#2a1a26);background:var(--c);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}.tons button[aria-pressed=true]{box-shadow:0 0 0 3px #c2255f}
 @media(max-width:480px){.tons b{flex-basis:100%}}
 .ytf{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:14px}.ouv{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.ouv li{border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:6px;align-content:start;justify-items:start}.ouv p{margin:0}.ouv b{font-size:18px}
+.trk{container-type:inline-size}.cdr.alto::after{content:"";position:absolute;left:50%;top:100%;width:4px;margin-left:-2px;height:var(--h);border-radius:2px;background:linear-gradient(#fff5e6,#c98458);z-index:-1}
+.cdr em svg{width:20px;height:16px;vertical-align:-2px;margin-right:4px}
+.cmais{position:absolute;transform:translateX(-50%);z-index:2;border:0;border-radius:999px;background:#fffaf4;color:#a81256;font:600 13px/1 inherit;font-family:inherit;padding:6px 10px;white-space:nowrap;cursor:pointer}
+.eu3 em svg{filter:drop-shadow(0 0 1.5px #7a3b00)}

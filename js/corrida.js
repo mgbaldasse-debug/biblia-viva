@@ -22,13 +22,25 @@ const euId = () => G.uid || 'eu';
 const gente = () => { const ps = { ...G.pontos, [euId()]: meusPontos() }; return Object.entries(ps).filter(([u, p]) => p && typeof p === 'object' && (u === euId() || +p.xp > 0)).map(([u, p]) => ({ u, p, xp: +p.xp || 0, n: nomeDe(u) || (u === euId() ? 'Você' : 'Alguém do grupo') })).sort((a, b) => b.xp - a.xp); };
 function trilhaDe(k) {
   const { w, h: alt, p, s } = CAMINHO[k], g = k === 'g', cv = curva(p), at = TITULOS.findLastIndex(t => P.xp >= t[0]), postos = [];
-  let ls = gente(); if (ls.length > 8) { ls = ls.slice(0, 8); if (!ls.some(x => x.u === euId())) ls[7] = gente().find(x => x.u === euId()); }
-  const pessoas = ls.map((x, i) => { const v = passo(x.xp), bate = k => { const c = noCaminho(p, k); return postos.some(q => Math.abs(q[0] - c[0]) < (g ? 92 : 66) && Math.abs(q[1] - c[1]) < (g ? 84 : 62)); }; let t = v; while (t > 0 && bate(t)) t -= .03; if (t <= 0) { t = v; while (t < 6 && bate(t)) t += .03; } const [a, y] = noCaminho(p, Math.min(6, Math.max(0, t))); postos.push([a, y]); return `<button class="cdr${x.u === euId() ? ' eu3' : ''}" data-a="compara:${h(x.u)}" style="--x:${(a / w * 100).toFixed(2)}%;--y:${(y / alt * 100).toFixed(2)}%;--d:${i * 160}ms" aria-label="${h(x.n)}, ${x.xp} pontos"><span>${avatarSVG(x.p.av || 'noe', false)}</span><em>${h(corta(x.n.split(' ')[0], 11))}<b>${x.xp}</b></em></button>`; }).join('');
+  let ls = gente(); const mais = {};
+  // a ordem no caminho é sempre a ordem dos pontos: quem tem mais fica à frente. Quem está no mesmo trecho se espalha sem passar do próximo marco; se faltar lugar, sobe numa haste.
+  // cabem quatro por trecho (os três primeiros dele e você); os demais viram um aviso com a quantidade, e a lista completa fica logo abaixo.
+  const lugar = {}, [lx, ly, folga] = g ? [88, 106, 78] : [62, 80, 58], trecho = x => Math.floor(passo(x.xp)), topo6 = ls.some(x => trecho(x) === 6);
+  for (let k = 0; k < 7; k++) {
+    const todos = ls.filter(x => trecho(x) === k), seg = todos.filter((x, i) => i < 3 || x.u === euId() || todos.length === 4).reverse(), n = seg.length; if (!n) continue; if (todos.length > n) mais[k] = todos.length - n;
+    const [de, ate] = k === 6 ? [5.6, 6] : [k, k === 5 && topo6 ? 5.45 : ls.some(x => passo(x.xp) >= k + 1 && passo(x.xp) < k + 1.35) ? k + .55 : k + .92], vao = Math.min(g ? .56 : .6, (ate - de) / Math.max(1, n - 1)), t = [];
+    seg.forEach((x, i) => { t[i] = Math.max(Math.min(passo(x.xp), ate), i ? t[i - 1] + vao : de); });
+    for (let i = n - 1, teto = ate; i >= 0; i--) { t[i] = Math.min(t[i], teto); teto = t[i] - vao; }
+    seg.forEach((x, i) => { lugar[x.u] = t[i]; });
+  }
+  ls = ls.filter(x => x.u in lugar);
+  const pessoas = ls.map((x, i) => { const [a, y] = noCaminho(p, Math.max(0, lugar[x.u])); let alto = 0; while (alto < (g ? 3 : 1) && postos.some(q => Math.abs(q[0] - a) < lx && Math.abs(q[1] - (y - alto * ly)) < folga)) alto++; postos.push([a, y - alto * ly]);
+    return `<button class="cdr${x.u === euId() ? ' eu3' : ''}${alto ? ' alto' : ''}" data-a="compara:${h(x.u)}" data-t="${lugar[x.u].toFixed(3)}" style="--x:${(a / w * 100).toFixed(2)}%;--y:${((y - alto * ly) / alt * 100).toFixed(2)}%;--h:${(alto * ly / w * 100).toFixed(2)}cqw;--d:${i * 160}ms;z-index:${20 - i}" aria-label="${i + 1}º lugar, ${h(x.n)}, ${x.xp} pontos"><span>${avatarSVG(x.p.av || 'noe', false)}</span><em>${i || ls.length < 2 || !x.xp ? '' : `<svg viewBox="-76 -66 152 124" aria-hidden="true">${coroa(0, 6)}</svg>`}${h(corta(x.n.split(' ')[0], 11))}<b>${x.xp}</b></em></button>`; }).join('');
   const fundo = g ? `<path d="M0 470L170 330l110 80 170-170 150 150 190-210 150 120 110-140 150 130v380H0z" fill="#a2426f" opacity=".6"/><path d="M0 520q180-110 420-50t420-150 360-120v440H0z" fill="#8a2f60"/><path d="${cv}L1200 190V640H0V528z" fill="#5a1a45"/><path d="M0 600q300-50 620-40t580-190v270H0z" fill="#431036"/>`
     : `<path d="M0 330L90 210l60 60 100-130 110 90v390H0z" fill="#a2426f" opacity=".6"/><path d="M0 400q90-130 190-150t170-90v460H0z" fill="#8a2f60"/><path d="M0 500q130-120 220-110t140-60v290H0z" fill="#6d2452"/><path d="M0 590q160-70 360-90v120H0z" fill="#431036"/>`;
   return `<div class="trk t${k}"><svg viewBox="0 0 ${w} ${alt}" aria-hidden="true"><circle class="clarao" cx="${p[6][0] - (g ? 40 : 40)}" cy="${p[6][1] - (g ? 60 : 50)}" r="${g ? 128 : 80}" fill="#ffd98f"/>${g ? nuvem(640, 150, 1, '#ffd9d0') + nuvem(820, 90, .7, '#ffd9d0', 900) : nuvem(70, 130, .7, '#ffd9d0')}${fundo}<path d="${cv}" fill="none" stroke="#c98458" stroke-width="${g ? 34 : 25}" stroke-linecap="round"/><path d="${cv}" fill="none" stroke="#f6cd98" stroke-width="${g ? 25 : 18}" stroke-linecap="round"/><path d="${cv}" fill="none" stroke="#c98458" stroke-width="3" stroke-dasharray="9 11"/>
 ${p.map((q, i) => desPlanta(i, q[0] + (i ? (g ? 6 : 4) : 0), q[1] - (g ? 10 : 8), s[i])).join('')}</svg>
-${p.map((q, i) => `<p class="mrc${i <= at ? ' on' : ''}${i === at ? ' at' : ''}" style="left:${q[0] / w * 100}%;top:${(q[1] + (g ? 22 : 15)) / alt * 100}%"><b>${TITULOS[i][1].split(' ')[0]}</b>${TITULOS[i][0].toLocaleString('pt-BR')}</p>`).join('')}${pessoas}</div>`;
+${p.map((q, i) => `<p class="mrc${i <= at ? ' on' : ''}${i === at ? ' at' : ''}" style="left:${q[0] / w * 100}%;top:${(q[1] + (g ? 22 : 15)) / alt * 100}%"><b>${TITULOS[i][1].split(' ')[0]}</b>${TITULOS[i][0].toLocaleString('pt-BR')}</p>`).join('')}${Object.entries(mais).map(([k, n]) => `<button class="cmais" data-a="vergrupo" style="left:${(p[k][0] + (g ? 0 : p[k][0] > w / 2 ? -58 : 58)) / w * 100}%;top:${(p[k][1] + (g ? 64 : 22)) / alt * 100}%" aria-label="Mais ${n} neste trecho. Ver todo o grupo">+${n} aqui</button>`).join('')}${pessoas}</div>`;
 }
 const corrida = () => trilhaDe('g') + trilhaDe('m');
 
