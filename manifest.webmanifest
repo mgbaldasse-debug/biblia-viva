@@ -1,6 +1,6 @@
 {
- "name": "Bíblia viva",
- "short_name": "Bíblia viva",
+ "name": "Bíblia Viva",
+ "short_name": "Bíblia Viva",
  "description": "Bíblia para ler, estudar e jogar em grupo.",
  "start_url": "./",
  "scope": "./",

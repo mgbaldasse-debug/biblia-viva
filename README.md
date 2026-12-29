@@ -1,4 +1,4 @@
-# Bíblia viva
+# Bíblia Viva
 
 App de leitura, estudo e jogos da Bíblia. O site é estático; contas e dados ficam no Firebase, protegidos pelas regras em `firestore.rules`.
 
