@@ -1,0 +1,1453 @@
+{
+"eras": [
+{
+"n": "Origens",
+"l": [
+"GEN"
+],
+"m": "A Bíblia soma as idades de Adão a Noé em Gênesis 5, mas não dá uma data de calendário.",
+"v": [
+"GEN 5:3-5"
+],
+"p": [
+{
+"n": "Adão",
+"t": "Primeiro homem, formado do pó da terra. Viveu 930 anos.",
+"v": [
+"GEN 2:7",
+"GEN 5:5"
+]
+},
+{
+"n": "Eva",
+"t": "Chamada mãe de todos os viventes.",
+"v": [
+"GEN 3:20"
+]
+},
+{
+"n": "Caim",
+"t": "Primeiro filho de Adão e Eva. Matou o irmão Abel.",
+"v": [
+"GEN 4:1",
+"GEN 4:8"
+]
+},
+{
+"n": "Abel",
+"t": "Pastor de ovelhas. Deus se agradou da sua oferta.",
+"v": [
+"GEN 4:2-4"
+]
+},
+{
+"n": "Sete",
+"t": "Filho que nasceu depois da morte de Abel.",
+"v": [
+"GEN 4:25"
+]
+},
+{
+"n": "Enoque",
+"t": "Andou com Deus, e Deus o tomou para si aos 365 anos.",
+"v": [
+"GEN 5:23-24"
+]
+},
+{
+"n": "Metusalém",
+"t": "Viveu 969 anos, a vida mais longa registrada.",
+"v": [
+"GEN 5:27"
+]
+},
+{
+"n": "Noé",
+"t": "Tinha 600 anos quando veio o dilúvio.",
+"v": [
+"GEN 7:6"
+]
+}
+]
+},
+{
+"n": "Patriarcas",
+"l": [
+"GEN"
+],
+"m": "De Abraão a José. Abraão tinha 75 anos ao sair de Harã.",
+"v": [
+"GEN 12:4"
+],
+"p": [
+{
+"n": "Abraão",
+"t": "Chamado por Deus para ser uma grande nação. Viveu 175 anos.",
+"v": [
+"GEN 12:1-2",
+"GEN 25:7"
+]
+},
+{
+"n": "Sara",
+"t": "Mãe de Isaque. Viveu 127 anos.",
+"v": [
+"GEN 21:2",
+"GEN 23:1"
+]
+},
+{
+"n": "Ló",
+"t": "Sobrinho de Abraão, tirado de Sodoma pelos anjos.",
+"v": [
+"GEN 12:5",
+"GEN 19:15-16"
+]
+},
+{
+"n": "Isaque",
+"t": "Filho da promessa. Tinha 40 anos ao se casar com Rebeca.",
+"v": [
+"GEN 21:3",
+"GEN 25:20"
+]
+},
+{
+"n": "Rebeca",
+"t": "Mãe de Esaú e Jacó.",
+"v": [
+"GEN 25:24-26"
+]
+},
+{
+"n": "Jacó",
+"t": "Recebeu o nome de Israel. Viveu 147 anos.",
+"v": [
+"GEN 32:28",
+"GEN 47:28"
+]
+},
+{
+"n": "José",
+"t": "Vendido aos 17 anos, governou o Egito aos 30.",
+"v": [
+"GEN 37:2",
+"GEN 41:46"
+]
+}
+]
+},
+{
+"n": "Egito e deserto",
+"l": [
+"EXO",
+"LEV",
+"NUM",
+"DEU"
+],
+"m": "Israel ficou 430 anos no Egito e 40 anos no deserto.",
+"v": [
+"EXO 12:40",
+"NUM 14:33"
+],
+"p": [
+{
+"n": "Miriã",
+"t": "Profetisa, irmã de Arão.",
+"v": [
+"EXO 15:20"
+]
+},
+{
+"n": "Arão",
+"t": "Irmão de Moisés e sacerdote. Tinha 83 anos diante do faraó.",
+"v": [
+"EXO 7:7",
+"EXO 28:1"
+]
+},
+{
+"n": "Moisés",
+"t": "Tinha 80 anos diante do faraó e morreu com 120.",
+"v": [
+"EXO 7:7",
+"DEU 34:7"
+]
+},
+{
+"n": "Calebe",
+"t": "Espia que confiou em Deus. Tinha 40 anos quando foi enviado.",
+"v": [
+"JOS 14:7"
+]
+}
+]
+},
+{
+"n": "Entrada em Canaã",
+"l": [
+"JOS"
+],
+"m": "Josué conduz o povo depois da morte de Moisés.",
+"v": [
+"JOS 1:1-2"
+],
+"p": [
+{
+"n": "Josué",
+"t": "Conduziu Israel a Canaã. Morreu com 110 anos.",
+"v": [
+"JOS 1:2",
+"JOS 24:29"
+]
+},
+{
+"n": "Raabe",
+"t": "Escondeu os espias em Jericó.",
+"v": [
+"JOS 6:25"
+]
+}
+]
+},
+{
+"n": "Juízes",
+"l": [
+"JDG",
+"RUT"
+],
+"m": "Tempo em que não havia rei em Israel.",
+"v": [
+"JDG 21:25"
+],
+"p": [
+{
+"n": "Débora",
+"t": "Profetisa que julgava Israel.",
+"v": [
+"JDG 4:4"
+]
+},
+{
+"n": "Gideão",
+"t": "Venceu Midiã com 300 homens. A terra descansou 40 anos.",
+"v": [
+"JDG 7:7",
+"JDG 8:28"
+]
+},
+{
+"n": "Jefté",
+"t": "Julgou Israel por 6 anos.",
+"v": [
+"JDG 12:7"
+]
+},
+{
+"n": "Sansão",
+"t": "Nazireu. Julgou Israel por 20 anos.",
+"v": [
+"JDG 16:31"
+]
+},
+{
+"n": "Rute",
+"t": "Moabita que viveu no tempo dos juízes. Bisavó de Davi.",
+"v": [
+"RUT 1:1-4",
+"RUT 4:17"
+]
+},
+{
+"n": "Ana",
+"t": "Mãe de Samuel.",
+"v": [
+"1SA 1:20"
+]
+},
+{
+"n": "Samuel",
+"t": "Julgou Israel todos os dias da sua vida e ungiu Saul e Davi.",
+"v": [
+"1SA 7:15",
+"1SA 16:13"
+]
+}
+]
+},
+{
+"n": "Reino unido",
+"l": [
+"1SA",
+"2SA",
+"1KI",
+"1CH",
+"2CH",
+"PSA",
+"PRO",
+"ECC",
+"SNG"
+],
+"m": "O 4º ano de Salomão foi o ano 480 depois da saída do Egito.",
+"v": [
+"1KI 6:1"
+],
+"p": [
+{
+"n": "Saul",
+"t": "Primeiro rei de Israel.",
+"v": [
+"1SA 10:24"
+]
+},
+{
+"n": "Jônatas",
+"t": "Filho de Saul e amigo de Davi.",
+"v": [
+"1SA 18:3"
+]
+},
+{
+"n": "Davi",
+"t": "Começou a reinar aos 30 anos e reinou 40.",
+"v": [
+"2SA 5:4"
+]
+},
+{
+"n": "Natã",
+"t": "Profeta que repreendeu Davi.",
+"v": [
+"2SA 12:7"
+]
+},
+{
+"n": "Salomão",
+"t": "Construiu o templo. Reinou 40 anos.",
+"v": [
+"1KI 6:1",
+"1KI 11:42"
+]
+}
+]
+},
+{
+"n": "Reino dividido",
+"l": [
+"1KI",
+"2KI",
+"2CH",
+"ISA",
+"HOS",
+"AMO",
+"JON",
+"MIC",
+"NAM",
+"HAB",
+"ZEP",
+"JER"
+],
+"m": "Dez tribos seguem Jeroboão, e Judá fica com Roboão.",
+"v": [
+"1KI 12:20"
+],
+"p": [
+{
+"n": "Jeroboão",
+"t": "Primeiro rei de Israel depois da divisão.",
+"v": [
+"1KI 12:20"
+]
+},
+{
+"n": "Elias",
+"t": "Profeta no reinado de Acabe.",
+"v": [
+"1KI 17:1"
+]
+},
+{
+"n": "Eliseu",
+"t": "Profeta que seguiu Elias.",
+"v": [
+"1KI 19:19",
+"2KI 2:15"
+]
+},
+{
+"n": "Jonas",
+"t": "Profeta citado no tempo de Jeroboão, filho de Joás.",
+"v": [
+"2KI 14:23-25"
+]
+},
+{
+"n": "Amós",
+"t": "Profetizou nos dias de Uzias e Jeroboão, filho de Joás.",
+"v": [
+"AMO 1:1"
+]
+},
+{
+"n": "Oseias",
+"t": "Profetizou de Uzias a Ezequias.",
+"v": [
+"HOS 1:1"
+]
+},
+{
+"n": "Isaías",
+"t": "Profetizou de Uzias a Ezequias.",
+"v": [
+"ISA 1:1"
+]
+},
+{
+"n": "Miqueias",
+"t": "Profetizou de Jotão a Ezequias.",
+"v": [
+"MIC 1:1"
+]
+},
+{
+"n": "Ezequias",
+"t": "Reinou 29 anos em Jerusalém.",
+"v": [
+"2KI 18:2"
+]
+},
+{
+"n": "Josias",
+"t": "Começou a reinar aos 8 anos e reinou 31.",
+"v": [
+"2KI 22:1"
+]
+},
+{
+"n": "Hulda",
+"t": "Profetisa no reinado de Josias.",
+"v": [
+"2KI 22:14"
+]
+},
+{
+"n": "Jeremias",
+"t": "Profetizou desde o 13º ano de Josias até a queda de Jerusalém.",
+"v": [
+"JER 1:2-3"
+]
+}
+]
+},
+{
+"n": "Exílio na Babilônia",
+"l": [
+"2KI",
+"LAM",
+"EZK",
+"DAN",
+"OBA"
+],
+"m": "Jeremias anunciou 70 anos de servidão à Babilônia.",
+"v": [
+"JER 25:11"
+],
+"p": [
+{
+"n": "Daniel",
+"t": "Levado no reinado de Jeoaquim. Serviu até o tempo de Ciro.",
+"v": [
+"DAN 1:1-6",
+"DAN 1:21"
+]
+},
+{
+"n": "Ezequiel",
+"t": "Profeta entre os exilados, junto ao rio Quebar.",
+"v": [
+"EZK 1:1-3"
+]
+}
+]
+},
+{
+"n": "Volta do exílio",
+"l": [
+"EZR",
+"NEH",
+"EST",
+"HAG",
+"ZEC",
+"MAL"
+],
+"m": "Começa no primeiro ano de Ciro, rei da Pérsia.",
+"v": [
+"EZR 1:1"
+],
+"p": [
+{
+"n": "Zorobabel",
+"t": "Um dos líderes do retorno e da reconstrução do templo.",
+"v": [
+"EZR 3:8"
+]
+},
+{
+"n": "Ageu",
+"t": "Profetizou no 2º ano do rei Dario.",
+"v": [
+"HAG 1:1"
+]
+},
+{
+"n": "Zacarias",
+"t": "Profetizou a partir do 2º ano de Dario.",
+"v": [
+"ZEC 1:1"
+]
+},
+{
+"n": "Ester",
+"t": "Rainha no 7º ano do rei Assuero.",
+"v": [
+"EST 2:16-17"
+]
+},
+{
+"n": "Esdras",
+"t": "Escriba que subiu a Jerusalém no 7º ano de Artaxerxes.",
+"v": [
+"EZR 7:6-8"
+]
+},
+{
+"n": "Neemias",
+"t": "Foi a Jerusalém no 20º ano de Artaxerxes.",
+"v": [
+"NEH 2:1-5"
+]
+}
+]
+},
+{
+"n": "Vida de Jesus",
+"l": [
+"MAT",
+"MRK",
+"LUK",
+"JHN"
+],
+"m": "Jesus nasce nos dias do rei Herodes e tinha cerca de 30 anos ao começar.",
+"v": [
+"MAT 2:1",
+"LUK 3:23"
+],
+"p": [
+{
+"n": "Zacarias e Isabel",
+"t": "Pais de João Batista, já de idade avançada.",
+"v": [
+"LUK 1:5-7"
+]
+},
+{
+"n": "Maria",
+"t": "Mãe de Jesus.",
+"v": [
+"LUK 1:30-31"
+]
+},
+{
+"n": "José, marido de Maria",
+"t": "Homem justo, avisado por um anjo em sonho.",
+"v": [
+"MAT 1:19-20"
+]
+},
+{
+"n": "João Batista",
+"t": "Pregou a partir do 15º ano de Tibério César.",
+"v": [
+"LUK 3:1-3"
+]
+},
+{
+"n": "Jesus",
+"t": "O Filho de Deus. Morreu, foi sepultado e ressuscitou ao terceiro dia.",
+"v": [
+"MRK 1:1",
+"1CO 15:3-4"
+]
+},
+{
+"n": "Os doze apóstolos",
+"t": "Escolhidos por Jesus depois de uma noite de oração.",
+"v": [
+"LUK 6:12-13"
+]
+},
+{
+"n": "Maria Madalena",
+"t": "Viu Jesus ressuscitado e avisou os discípulos.",
+"v": [
+"JHN 20:18"
+]
+}
+]
+},
+{
+"n": "Igreja",
+"l": [
+"ACT",
+"ROM",
+"1CO",
+"2CO",
+"GAL",
+"EPH",
+"PHP",
+"COL",
+"1TH",
+"2TH",
+"1TI",
+"2TI",
+"TIT",
+"PHM",
+"HEB",
+"JAS",
+"1PE",
+"2PE",
+"1JN",
+"2JN",
+"3JN",
+"JUD",
+"REV"
+],
+"m": "Do dia de Pentecostes em diante.",
+"v": [
+"ACT 2:1"
+],
+"p": [
+{
+"n": "Estêvão",
+"t": "Um dos sete escolhidos para servir. Morreu apedrejado.",
+"v": [
+"ACT 6:5",
+"ACT 7:59"
+]
+},
+{
+"n": "Paulo",
+"t": "Chamado no caminho de Damasco.",
+"v": [
+"ACT 9:3-6"
+]
+},
+{
+"n": "Barnabé",
+"t": "Enviado com Paulo a partir de Antioquia.",
+"v": [
+"ACT 13:2-3"
+]
+},
+{
+"n": "Lídia",
+"t": "Vendedora de púrpura que creu em Filipos.",
+"v": [
+"ACT 16:14-15"
+]
+},
+{
+"n": "Priscila e Áquila",
+"t": "Casal que fazia tendas e trabalhou com Paulo.",
+"v": [
+"ACT 18:2-3"
+]
+},
+{
+"n": "Timóteo",
+"t": "Discípulo que passou a viajar com Paulo.",
+"v": [
+"ACT 16:1-3"
+]
+},
+{
+"n": "João em Patmos",
+"t": "Recebeu a visão do Apocalipse.",
+"v": [
+"REV 1:9"
+]
+}
+]
+}
+],
+"apostolos": [
+{
+"id": "pedro",
+"n": "Pedro",
+"o": "Simão, Cefas",
+"q": "Pescador, filho de Jonas (João) e irmão de André. Era de Betsaida e tinha casa em Cafarnaum.",
+"v": [
+"JHN 1:44",
+"MRK 1:29"
+],
+"h": [
+[
+"Chamado",
+"Jesus o viu lançando a rede com André e disse que os faria pescadores de homens.",
+[
+"MAT 4:18-20"
+]
+],
+[
+"Um novo nome",
+"Ao conhecê-lo, Jesus lhe deu o nome de Cefas, que quer dizer Pedro.",
+[
+"JHN 1:42"
+]
+],
+[
+"Sobre as águas",
+"Saiu do barco e andou até Jesus, mas teve medo e começou a afundar.",
+[
+"MAT 14:28-31"
+]
+],
+[
+"A confissão",
+"Declarou que Jesus é o Cristo, o Filho do Deus vivo.",
+[
+"MAT 16:16"
+]
+],
+[
+"A negação",
+"Negou Jesus três vezes antes de o galo cantar, e chorou amargamente.",
+[
+"LUK 22:60-62"
+]
+],
+[
+"Restaurado",
+"Depois da ressurreição, Jesus perguntou três vezes se ele o amava e mandou que cuidasse das suas ovelhas.",
+[
+"JHN 21:15-17"
+]
+],
+[
+"Pentecostes",
+"Pregou em Jerusalém, e cerca de três mil pessoas foram batizadas.",
+[
+"ACT 2:41"
+]
+],
+[
+"Cornélio",
+"Entrou na casa de um centurião não judeu e viu o Espírito Santo descer sobre todos.",
+[
+"ACT 10:44-48"
+]
+],
+[
+"Solto da prisão",
+"Um anjo o tirou da cadeia de Herodes durante a noite.",
+[
+"ACT 12:7-10"
+]
+]
+],
+"f": [
+"Jesus indicou com que tipo de morte ele glorificaria a Deus, mas a Bíblia não narra essa morte.",
+[
+"JHN 21:18-19"
+]
+]
+},
+{
+"id": "andre",
+"n": "André",
+"o": "",
+"q": "Pescador, irmão de Pedro. Era discípulo de João Batista antes de seguir Jesus.",
+"v": [
+"JHN 1:35-40"
+],
+"h": [
+[
+"Chamado",
+"Ouviu João Batista falar do Cordeiro de Deus e seguiu Jesus.",
+[
+"JHN 1:36-40"
+]
+],
+[
+"Levou o irmão",
+"Achou Simão, disse que tinha encontrado o Messias e o levou a Jesus.",
+[
+"JHN 1:41-42"
+]
+],
+[
+"Os pães e os peixes",
+"Avisou Jesus sobre o rapaz que tinha cinco pães e dois peixinhos.",
+[
+"JHN 6:8-9"
+]
+],
+[
+"Os gregos",
+"Com Filipe, contou a Jesus que alguns gregos queriam vê-lo.",
+[
+"JHN 12:20-22"
+]
+],
+[
+"A pergunta no monte",
+"Com Pedro, Tiago e João, perguntou a Jesus sobre o fim.",
+[
+"MRK 13:3-4"
+]
+]
+],
+"f": [
+"A última menção a ele é na sala onde os apóstolos oravam, em Jerusalém. A Bíblia não conta como morreu.",
+[
+"ACT 1:13-14"
+]
+]
+},
+{
+"id": "tiago",
+"n": "Tiago, filho de Zebedeu",
+"o": "Boanerges (com João)",
+"q": "Pescador, irmão de João e filho de Zebedeu.",
+"v": [
+"MAT 4:21"
+],
+"h": [
+[
+"Chamado",
+"Deixou o barco e o pai para seguir Jesus.",
+[
+"MAT 4:21-22"
+]
+],
+[
+"Filho do trovão",
+"Jesus deu a ele e a João o nome de Boanerges.",
+[
+"MRK 3:17"
+]
+],
+[
+"A menina de Jairo",
+"Esteve presente quando Jesus ressuscitou a filha de Jairo.",
+[
+"MRK 5:37-42"
+]
+],
+[
+"Transfiguração",
+"Subiu ao monte com Jesus, Pedro e João.",
+[
+"MAT 17:1-2"
+]
+],
+[
+"O pedido de honra",
+"Com João, pediu lugares à direita e à esquerda de Jesus. Jesus ensinou sobre servir.",
+[
+"MRK 10:35-45"
+]
+]
+],
+"f": [
+"Foi morto à espada por ordem do rei Herodes. É o único dos doze, além de Judas Iscariotes, cuja morte a Bíblia narra.",
+[
+"ACT 12:1-2"
+]
+]
+},
+{
+"id": "joao",
+"n": "João",
+"o": "Boanerges (com Tiago)",
+"q": "Pescador, irmão de Tiago e filho de Zebedeu.",
+"v": [
+"MAT 4:21"
+],
+"h": [
+[
+"Chamado",
+"Estava no barco consertando redes quando Jesus o chamou.",
+[
+"MAT 4:21-22"
+]
+],
+[
+"Fogo do céu",
+"Com Tiago, quis pedir fogo sobre uma aldeia samaritana, e Jesus os repreendeu.",
+[
+"LUK 9:52-55"
+]
+],
+[
+"A última Páscoa",
+"Foi enviado com Pedro para preparar a ceia.",
+[
+"LUK 22:8"
+]
+],
+[
+"Na porta do templo",
+"Estava com Pedro quando o homem coxo foi curado.",
+[
+"ACT 3:1-8"
+]
+],
+[
+"Diante do conselho",
+"Com Pedro, disse que não podia deixar de falar do que tinha visto e ouvido.",
+[
+"ACT 4:19-20"
+]
+],
+[
+"Coluna da igreja",
+"Paulo o cita, com Tiago e Cefas, entre os que eram tidos como colunas.",
+[
+"GAL 2:9"
+]
+]
+],
+"f": [
+"O Apocalipse foi escrito por um João que estava na ilha de Patmos. A Bíblia não conta como o apóstolo morreu.",
+[
+"REV 1:9"
+]
+]
+},
+{
+"id": "filipe",
+"n": "Filipe",
+"o": "",
+"q": "Era de Betsaida, a cidade de André e Pedro.",
+"v": [
+"JHN 1:44"
+],
+"h": [
+[
+"Chamado",
+"Jesus o achou e disse: segue-me.",
+[
+"JHN 1:43"
+]
+],
+[
+"Vem e vê",
+"Contou a Natanael que tinha achado aquele de quem Moisés e os profetas escreveram.",
+[
+"JHN 1:45-46"
+]
+],
+[
+"O teste do pão",
+"Jesus o provou, perguntando onde comprar pão para a multidão.",
+[
+"JHN 6:5-7"
+]
+],
+[
+"Os gregos",
+"Foi procurado por gregos que queriam ver Jesus.",
+[
+"JHN 12:20-22"
+]
+],
+[
+"Mostra-nos o Pai",
+"Pediu para ver o Pai, e Jesus respondeu que quem o vê, vê o Pai.",
+[
+"JHN 14:8-9"
+]
+]
+],
+"f": [
+"A última menção a ele é entre os que oravam em Jerusalém. O Filipe de Atos 6 e 8 é contado entre os sete escolhidos para servir. A Bíblia não conta como o apóstolo morreu.",
+[
+"ACT 1:13",
+"ACT 6:5"
+]
+]
+},
+{
+"id": "bartolomeu",
+"n": "Bartolomeu",
+"o": "",
+"q": "A Bíblia só traz o nome dele, nas listas dos doze.",
+"v": [
+"MAT 10:3"
+],
+"h": [
+[
+"Escolhido",
+"Está entre os doze que Jesus escolheu.",
+[
+"LUK 6:13-14"
+]
+],
+[
+"No cenáculo",
+"Estava com os outros apóstolos em oração depois da ascensão.",
+[
+"ACT 1:13-14"
+]
+]
+],
+"f": [
+"A Bíblia não narra outros fatos sobre ele, nem a sua morte.",
+[
+"ACT 1:13"
+]
+]
+},
+{
+"id": "mateus",
+"n": "Mateus",
+"o": "Levi",
+"q": "Cobrador de impostos. Marcos o chama de Levi, filho de Alfeu.",
+"v": [
+"MAT 9:9",
+"MRK 2:14"
+],
+"h": [
+[
+"Chamado",
+"Estava sentado na coletoria, ouviu “segue-me” e se levantou.",
+[
+"MAT 9:9"
+]
+],
+[
+"O banquete",
+"Fez um grande banquete para Jesus com outros cobradores de impostos.",
+[
+"LUK 5:29"
+]
+],
+[
+"Os doentes precisam de médico",
+"Jesus respondeu às críticas dizendo que veio chamar pecadores.",
+[
+"MAT 9:11-13"
+]
+],
+[
+"Escolhido",
+"A lista dos doze o chama de Mateus, o publicano.",
+[
+"MAT 10:3"
+]
+]
+],
+"f": [
+"A última menção a ele é em Jerusalém, depois da ascensão. A Bíblia não conta como morreu.",
+[
+"ACT 1:13"
+]
+]
+},
+{
+"id": "tome",
+"n": "Tomé",
+"o": "Dídimo",
+"q": "Um dos doze. Dídimo é o outro nome que João dá a ele.",
+"v": [
+"JHN 11:16"
+],
+"h": [
+[
+"Coragem",
+"Quando Jesus decidiu voltar à Judeia, disse aos outros que fossem também para morrer com ele.",
+[
+"JHN 11:16"
+]
+],
+[
+"O caminho",
+"Disse que não sabia o caminho, e Jesus respondeu: eu sou o caminho, a verdade e a vida.",
+[
+"JHN 14:5-6"
+]
+],
+[
+"A dúvida",
+"Disse que só creria se visse as marcas dos pregos.",
+[
+"JHN 20:24-25"
+]
+],
+[
+"A confissão",
+"Ao ver Jesus, disse: Senhor meu, e Deus meu.",
+[
+"JHN 20:27-29"
+]
+],
+[
+"A pesca",
+"Estava com Pedro junto ao mar quando Jesus apareceu.",
+[
+"JHN 21:1-2"
+]
+]
+],
+"f": [
+"A última menção a ele é em Jerusalém, depois da ascensão. A Bíblia não conta como morreu.",
+[
+"ACT 1:13"
+]
+]
+},
+{
+"id": "tiagoalfeu",
+"n": "Tiago, filho de Alfeu",
+"o": "",
+"q": "A Bíblia diz apenas que ele era filho de Alfeu e um dos doze.",
+"v": [
+"MAT 10:3"
+],
+"h": [
+[
+"Escolhido",
+"Está nas listas dos doze apóstolos.",
+[
+"LUK 6:15"
+]
+],
+[
+"No cenáculo",
+"Orava com os outros em Jerusalém.",
+[
+"ACT 1:13-14"
+]
+]
+],
+"f": [
+"A Bíblia não narra outros fatos sobre ele, nem a sua morte.",
+[
+"ACT 1:13"
+]
+]
+},
+{
+"id": "tadeu",
+"n": "Tadeu",
+"o": "Judas, de Tiago",
+"q": "Mateus e Marcos trazem Tadeu na lista. No mesmo grupo, Lucas traz Judas, de Tiago.",
+"v": [
+"MRK 3:18",
+"LUK 6:16"
+],
+"h": [
+[
+"Escolhido",
+"Está entre os doze enviados por Jesus.",
+[
+"MAT 10:3-5"
+]
+],
+[
+"A pergunta",
+"João conta que Judas, não o Iscariotes, perguntou por que Jesus se mostraria a eles e não ao mundo.",
+[
+"JHN 14:22-23"
+]
+],
+[
+"No cenáculo",
+"Judas, de Tiago, orava com os outros em Jerusalém.",
+[
+"ACT 1:13-14"
+]
+]
+],
+"f": [
+"A Bíblia não conta como ele morreu.",
+[
+"ACT 1:13"
+]
+]
+},
+{
+"id": "simao",
+"n": "Simão, o zelote",
+"o": "O cananeu",
+"q": "A Bíblia o distingue de Simão Pedro pelo título.",
+"v": [
+"LUK 6:15",
+"MAT 10:4"
+],
+"h": [
+[
+"Escolhido",
+"Está nas listas dos doze apóstolos.",
+[
+"LUK 6:13-15"
+]
+],
+[
+"No cenáculo",
+"Orava com os outros em Jerusalém.",
+[
+"ACT 1:13-14"
+]
+]
+],
+"f": [
+"A Bíblia não narra outros fatos sobre ele, nem a sua morte.",
+[
+"ACT 1:13"
+]
+]
+},
+{
+"id": "judas",
+"n": "Judas Iscariotes",
+"o": "",
+"q": "Filho de Simão. Cuidava da bolsa do dinheiro do grupo.",
+"v": [
+"JHN 6:71",
+"JHN 12:6"
+],
+"h": [
+[
+"Escolhido",
+"Foi um dos doze, e a lista já avisa que ele trairia Jesus.",
+[
+"MRK 3:19"
+]
+],
+[
+"O perfume",
+"Reclamou do perfume derramado em Jesus. João explica que ele era ladrão.",
+[
+"JHN 12:4-6"
+]
+],
+[
+"O acordo",
+"Aceitou trinta moedas de prata para entregar Jesus.",
+[
+"MAT 26:14-16"
+]
+],
+[
+"O beijo",
+"Entregou Jesus no Getsêmani com um beijo.",
+[
+"MAT 26:48-50"
+]
+],
+[
+"O remorso",
+"Devolveu as moedas e confessou que tinha traído sangue inocente.",
+[
+"MAT 27:3-4"
+]
+]
+],
+"f": [
+"Mateus conta que ele se enforcou. Atos conta que ele caiu e o corpo se rompeu.",
+[
+"MAT 27:5",
+"ACT 1:18"
+]
+]
+},
+{
+"id": "matias",
+"n": "Matias",
+"o": "Escolhido no lugar de Judas",
+"q": "Acompanhou Jesus desde o batismo de João até a ascensão.",
+"v": [
+"ACT 1:21-23"
+],
+"h": [
+[
+"Escolhido",
+"Os irmãos oraram, lançaram sortes, e ele foi contado com os onze.",
+[
+"ACT 1:24-26"
+]
+]
+],
+"f": [
+"A Bíblia não o cita de novo pelo nome, nem conta como morreu.",
+[
+"ACT 1:26"
+]
+]
+},
+{
+"id": "paulo",
+"n": "Paulo",
+"o": "Saulo",
+"q": "Judeu de Tarso, da tribo de Benjamim, fariseu. Chama a si mesmo de apóstolo dos gentios. Não fez parte dos doze.",
+"v": [
+"ACT 22:3",
+"PHP 3:5",
+"ROM 11:13"
+],
+"h": [
+[
+"Perseguidor",
+"Guardou as roupas dos que apedrejaram Estêvão e perseguia a igreja.",
+[
+"ACT 7:58",
+"ACT 8:3"
+]
+],
+[
+"No caminho de Damasco",
+"Uma luz o cercou, e Jesus falou com ele.",
+[
+"ACT 9:3-6"
+]
+],
+[
+"Ananias",
+"Voltou a ver quando Ananias impôs as mãos, e foi batizado.",
+[
+"ACT 9:17-18"
+]
+],
+[
+"Enviado",
+"O Espírito Santo separou Barnabé e Saulo em Antioquia.",
+[
+"ACT 13:2-3"
+]
+],
+[
+"Prisão em Filipos",
+"Cantava com Silas na cadeia quando um terremoto abriu as portas.",
+[
+"ACT 16:25-26"
+]
+],
+[
+"Atenas",
+"Anunciou o Deus desconhecido no Areópago.",
+[
+"ACT 17:22-23"
+]
+],
+[
+"Naufrágio",
+"O navio se quebrou, e todos chegaram salvos à ilha de Malta.",
+[
+"ACT 27:41-44",
+"ACT 28:1"
+]
+],
+[
+"Roma",
+"Morou dois anos em casa alugada, ensinando sobre Jesus.",
+[
+"ACT 28:30-31"
+]
+]
+],
+"f": [
+"Escreveu que o tempo da sua partida estava próximo. A Bíblia não narra a sua morte.",
+[
+"2TI 4:6-7"
+]
+]
+},
+{
+"id": "barnabe",
+"n": "Barnabé",
+"o": "José",
+"q": "Levita de Chipre. Atos também o chama de apóstolo. Não fez parte dos doze.",
+"v": [
+"ACT 4:36",
+"ACT 14:14"
+],
+"h": [
+[
+"A oferta",
+"Vendeu um campo e entregou o valor aos apóstolos.",
+[
+"ACT 4:36-37"
+]
+],
+[
+"Apresentou Saulo",
+"Levou Saulo aos apóstolos quando todos tinham medo dele.",
+[
+"ACT 9:26-27"
+]
+],
+[
+"Antioquia",
+"Ensinou a igreja com Saulo durante um ano.",
+[
+"ACT 11:25-26"
+]
+],
+[
+"A separação",
+"Discordou de Paulo por causa de João Marcos e foi com Marcos para Chipre.",
+[
+"ACT 15:37-39"
+]
+]
+],
+"f": [
+"A Bíblia não conta como ele morreu.",
+[
+"ACT 15:39"
+]
+]
+},
+{
+"id": "tiagoirmao",
+"n": "Tiago, irmão do Senhor",
+"o": "",
+"q": "Citado entre os irmãos de Jesus. Paulo fala dele junto com os apóstolos. Não fez parte dos doze.",
+"v": [
+"MRK 6:3",
+"GAL 1:19"
+],
+"h": [
+[
+"Aparição do Ressuscitado",
+"Paulo conta que Jesus apareceu a Tiago. Neste versículo, o texto não diz qual Tiago.",
+[
+"1CO 15:7"
+]
+],
+[
+"Em Jerusalém",
+"Falou na reunião sobre os não judeus que criam.",
+[
+"ACT 15:13-19"
+]
+],
+[
+"Coluna da igreja",
+"Paulo o cita entre os que eram tidos como colunas.",
+[
+"GAL 2:9"
+]
+]
+],
+"f": [
+"A Bíblia não conta como ele morreu.",
+[
+"ACT 21:18"
+]
+]
+}
+]
+}

@@ -1,0 +1,65 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function logado() { return request.auth != null; }
+    function eu(uid) { return logado() && request.auth.uid == uid; }
+    // quem criou o grupo (a primeira conta a entrar) cuida dele
+    function dona() {
+      return logado() && exists(/databases/$(database)/documents/config/dona)
+        && get(/databases/$(database)/documents/config/dona).data.uid == request.auth.uid;
+    }
+    // só faz parte do grupo quem entrou com o código do convite
+    function membro() { return logado() && exists(/databases/$(database)/documents/membros/$(request.auth.uid)); }
+    function novo() { return request.resource.data; }
+
+    match /config/dona {
+      allow read: if logado();
+      allow create: if logado() && novo().keys().hasOnly(['uid', 'ts']) && novo().uid == request.auth.uid;
+    }
+    match /config/convite {
+      allow read, write: if dona();
+    }
+    match /config/spotify {
+      allow read: if membro();
+      allow write: if dona();
+    }
+
+    match /membros/{uid} {
+      allow get: if eu(uid) || membro();
+      allow list: if membro();
+      allow create: if eu(uid) && novo().keys().hasOnly(['nome', 'ts', 'cod'])
+        && novo().nome is string && novo().nome.size() > 0 && novo().nome.size() <= 60
+        && (dona() || novo().cod == get(/databases/$(database)/documents/config/convite).data.codigo);
+      allow update: if eu(uid) && novo().diff(resource.data).affectedKeys().hasOnly(['nome'])
+        && novo().nome is string && novo().nome.size() > 0 && novo().nome.size() <= 60;
+      allow delete: if eu(uid) || dona();
+    }
+
+    // progresso, grifos e anotações privadas: só a própria pessoa lê e grava
+    match /data/users/{uid}/{resto=**} {
+      allow read, write: if eu(uid);
+    }
+
+    // pontos: todos do grupo veem; cada pessoa grava só os seus
+    match /pontos/{uid} {
+      allow read: if membro();
+      allow create, update: if eu(uid) && membro()
+        && novo().keys().hasOnly(['nick', 'av', 'xp', 'sem', 'semXp', 'dia', 'diaPts', 'nivel', 'seq', 'lidos', 'bic', 'ult', 'dev'])
+        && novo().nick is string && novo().nick.size() <= 60
+        && novo().xp is number && novo().xp >= 0 && novo().xp <= 10000000;
+      allow delete: if eu(uid) || dona();
+    }
+    // mural, louvor e anotações compartilhadas: cada pessoa grava a sua lista; quem cuida do grupo pode tirar itens
+    match /{lista}/{uid} {
+      allow read: if lista in ['mural', 'louvor', 'notas'] && membro();
+      allow create, update: if lista in ['mural', 'louvor', 'notas'] && ((eu(uid) && membro()) || dona())
+        && novo().keys().hasOnly(['itens']) && novo().itens is list && novo().itens.size() <= 200;
+      allow delete: if lista in ['mural', 'louvor', 'notas'] && (eu(uid) || dona());
+    }
+    match /amens/{uid} {
+      allow read: if membro();
+      allow create, update: if eu(uid) && membro() && novo().keys().hasOnly(['ids']) && novo().ids is map;
+      allow delete: if eu(uid) || dona();
+    }
+  }
+}

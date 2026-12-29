@@ -1,0 +1,29 @@
+{
+ "name": "Bíblia viva",
+ "short_name": "Bíblia viva",
+ "description": "Bíblia para ler, estudar e jogar em grupo.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#7a2f6d",
+ "theme_color": "#7a2f6d",
+ "lang": "pt-BR",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
