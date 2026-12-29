@@ -26,10 +26,11 @@
   const erro = e => { console.error(e); N.msg = ERRO[e?.code] || 'Não consegui agora. Tente de novo.'; N.bom = false; N.indo = false; pinta(); };
   const google = '<button type="button" class="ngo" data-n="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.300c0-.8-.1-1.600-.2-2.300H12v4.400h6.200a5.300 5.300 0 01-2.300 3.500v2.900h3.700c2.200-2 3.400-5 3.400-8.500z"/><path fill="#34A853" d="M12 23.500c3.100 0 5.700-1 7.600-2.800l-3.700-2.900c-1 .7-2.300 1.100-3.900 1.100-3 0-5.500-2-6.400-4.700H1.800v3A11.500 11.500 0 0012 23.500z"/><path fill="#FBBC05" d="M5.600 14.200a6.900 6.900 0 010-4.400v-3H1.800a11.500 11.500 0 000 10.400z"/><path fill="#EA4335" d="M12 5.100c1.700 0 3.200.6 4.400 1.700l3.300-3.300A11.500 11.500 0 001.800 6.800l3.800 3C6.500 7.100 9 5.100 12 5.100z"/></svg>Entrar com o Google</button>';
   const TELAS = {
+    tenta: () => '<h1>Bíblia Viva</h1><p>Você já entrou, mas a internet não respondeu. Vou tentar de novo sozinho.</p><button class="ngv" data-n="denovo">Tentar agora</button>',
     espera: () => '<h1>Bíblia Viva</h1><p>Abrindo…</p>',
     config: () => '<h1>Bíblia Viva</h1><p>O banco de dados ainda não foi ligado. Falta colar a configuração do Firebase no arquivo firebase-config.js.</p>',
-    entrar: () => `<h1>Bíblia Viva</h1><p>Entre para ler, jogar e guardar tudo na sua conta.</p>${google}<form data-n="entra"><label>E-mail<input id="n-em" type="email" autocomplete="email" required></label><label>Senha<input id="n-se" type="password" autocomplete="current-password" required></label><button class="ngv">Entrar</button></form><div class="nli"><button data-n="vai:criar">Criar conta</button><button data-n="esqueci">Esqueci minha senha</button></div>`,
-    criar: () => `<h1>Criar conta</h1>${google}<form data-n="cria"><label>Seu nome<input id="n-no" autocomplete="name" maxlength="60" required></label><label>E-mail<input id="n-em" type="email" autocomplete="email" required></label><label>Senha, com 6 ou mais caracteres<input id="n-se" type="password" autocomplete="new-password" minlength="6" required></label>${aviso}<button class="ngv">Criar minha conta</button></form><div class="nli"><button data-n="vai:entrar">Já tenho conta</button></div>`,
+    entrar: () => `<h1>Bíblia Viva</h1><p>Entre para ler, jogar e guardar tudo na sua conta.</p>${google}<form data-n="entra"><label>E-mail<input id="n-em" name="email" type="email" autocomplete="username" required value="${esc(ls.ler('bv-email'))}"></label><label>Senha<input name="password" id="n-se" type="password" autocomplete="current-password" required></label><button class="ngv">Entrar</button></form><div class="nli"><button data-n="vai:criar">Criar conta</button><button data-n="esqueci">Esqueci minha senha</button></div>`,
+    criar: () => `<h1>Criar conta</h1>${google}<form data-n="cria"><label>Seu nome<input id="n-no" autocomplete="name" maxlength="60" required></label><label>E-mail<input id="n-em" name="email" type="email" autocomplete="username" required></label><label>Senha, com 6 ou mais caracteres<input id="n-se" type="password" autocomplete="new-password" minlength="6" required></label>${aviso}<button class="ngv">Criar minha conta</button></form><div class="nli"><button data-n="vai:entrar">Já tenho conta</button></div>`,
     primeira: () => `<h1>Criar o grupo</h1><p>Esta é a primeira conta deste app. Ela vai cuidar do grupo: convidar pessoas e tirar itens do mural.</p><form data-n="funda"><label>Seu nome<input id="n-no" maxlength="60" required value="${esc(N.nome)}"></label><button class="ngv">Criar o grupo</button></form><div class="nli"><button data-n="sai">Usar outra conta</button></div>`,
     convite: () => `<h1>Código do convite</h1><p>Peça o código a quem convidou você, ou abra o link do convite.</p><form data-n="junta"><label>Seu nome<input id="n-no" maxlength="60" required value="${esc(N.nome)}"></label><label>Código<input id="n-co" maxlength="20" autocapitalize="characters" autocomplete="off" required value="${esc(ls.ler('bv-convite'))}"></label>${aviso}<button class="ngv">Entrar no grupo</button></form><div class="nli"><button data-n="sai">Usar outra conta</button></div>`,
   };
@@ -58,23 +59,25 @@
       if (N.dona) return await junta(N.nome || 'Quem cuida do grupo');
       if (N.nome && ls.ler('bv-convite') && N.aceitou) return await junta(N.nome, ls.ler('bv-convite'));
       vai('convite');
-    } catch (e) { if (eraDaqui && e?.code === 'unavailable') return abre(); erro(e?.code === 'unavailable' ? { code: 'auth/network-request-failed' } : e); if (N.tela === 'espera') vai('entrar', 'Sem internet agora. Tente de novo.'); }
+    } catch (e) { // quem já entrou nunca volta para a tela de login por falha de rede
+      console.error(e); if (eraDaqui) return abre(); vai('tenta'); clearTimeout(N.relogio); N.relogio = setTimeout(() => N.tela === 'tenta' && FAZ.denovo(), 6000); }
   }
   async function junta(nome, cod) {
     try { await troca(N.fb.setDoc(ref('membros/' + N.eu.uid), { nome, ts: Date.now(), ...(cod ? { cod } : {}) })); await abre(); }
     catch (e) { if (e?.code === 'permission_denied') return vai('convite', 'Esse código não vale mais. Peça outro a quem convidou você.'); erro(e); }
   }
   async function abre() {
-    ls.por('bv-membro', N.eu.uid); ls.por('bv-convite', '');
+    ls.por('bv-membro', N.eu.uid); ls.por('bv-email', N.eu.email || ''); ls.por('bv-convite', '');
     const fb = N.fb; if (N.dona) try { const c = await troca(fb.getDoc(ref('config/convite'))); N.codigo = c.exists() ? c.data().codigo : ''; if (!c.exists()) { N.codigo = novoCodigo(); await troca(fb.setDoc(ref('config/convite'), { codigo: N.codigo })); } } catch (e) { console.error(e); }
     let primeira; const veio = new Promise(r => { primeira = r; });
     fb.onSnapshot(fb.collection(N.bd, 'membros'), q => { N.membros = Object.fromEntries(q.docs.map(d => [d.id, d.data()])); primeira(); if (!q.metadata.fromCache && !N.membros[N.eu.uid]) return void sai(); nomear().then(n => n && G.mudou('pontos')); }, async () => { primeira(); try { const m = await troca(fb.getDoc(ref('membros/' + N.eu.uid))); if (!m.exists() && !m.metadata.fromCache) sai(); } catch { /* sem internet: segue com a cópia daqui */ } });
     await Promise.race([veio, new Promise(r => setTimeout(r, 4000))]);
     $n('#entrada')?.remove(); document.body.classList.remove('fora'); entrou();
   }
-  const sai = async () => { ls.por('bv-membro', ''); try { await N.fb.signOut(N.auth); } catch { /* segue */ } location.reload(); };
+  const sai = async () => { ls.por('bv-membro', ''); ls.por('bv-email', ''); try { await N.fb.signOut(N.auth); } catch { /* segue */ } location.reload(); };
 
   const FAZ = {
+    denovo: () => { clearTimeout(N.relogio); vai('espera'); verifica(N.eu); },
     vai: t => vai(t), lgpd: () => $n('#nlg').showModal(), fechalgpd: () => $n('#nlg').close(), sai,
     google: async () => { N.indo = true; try { await N.fb.signInWithPopup(N.auth, new N.fb.GoogleAuthProvider()); } catch (e) { erro(e); } },
     esqueci: async () => { const em = val('n-em'); if (!em) return vai('entrar', 'Escreva seu e-mail acima e toque de novo.'); try { await N.fb.sendPasswordResetEmail(N.auth, em); vai('entrar', 'Se esse e-mail tiver conta, chega um link para trocar a senha.', true); } catch (e) { erro(e); } },
@@ -98,7 +101,7 @@
       const u = N.eu.uid, fb = N.fb; if (Date.now() - new Date(N.eu.metadata.lastSignInTime) > 27e4) throw { code: 'auth/requires-recent-login' };
       const ns = await troca(fb.getDocs(fb.collection(N.bd, 'data', 'users', u, 'lists', 'notas'))); for (const d of ns.docs) await troca(fb.deleteDoc(d.ref));
       for (const c of [`data/users/${u}/progresso`, 'pontos/' + u, 'mural/' + u, 'louvor/' + u, 'notas/' + u, 'amens/' + u, 'membros/' + u]) await troca(fb.deleteDoc(ref(c)));
-      await fb.deleteUser(N.eu); ['bv-prog', 'bv-notas', 'bv-dono', 'bv-membro', 'bv-raros'].forEach(k => ls.por(k, '')); location.reload();
+      await fb.deleteUser(N.eu); ['bv-prog', 'bv-notas', 'bv-dono', 'bv-membro', 'bv-email', 'bv-raros'].forEach(k => ls.por(k, '')); location.reload();
     },
     faixa: async q => { // link colado: o próprio Spotify devolve o nome da música
       const m = q.match(/open\.spotify\.com\/(?:intl-[\w-]+\/)?track\/([A-Za-z0-9]{10,40})/); if (!m) throw { code: 'sem' };
@@ -113,7 +116,7 @@
     let cfg; try { cfg = (await import('./firebase-config.js')).default; } catch (e) { console.error(e); } if (!cfg?.apiKey) return vai('config');
     try {
       const fb = N.fb = await import('./firebase.js'), app = fb.initializeApp(cfg);
-      N.auth = fb.getAuth(app); N.auth.languageCode = 'pt-BR';
+      N.auth = fb.initializeAuth(app, { persistence: [fb.browserLocalPersistence, fb.indexedDBLocalPersistence], popupRedirectResolver: fb.browserPopupRedirectResolver }); navigator.storage?.persist?.().catch(() => {}); N.auth.languageCode = 'pt-BR';
       N.bd = fb.initializeFirestore(app, cfg.emulador ? {} : { localCache: fb.persistentLocalCache({ tabManager: fb.persistentMultipleTabManager() }) });
       if (cfg.emulador) { fb.connectAuthEmulator(N.auth, 'http://127.0.0.1:9099', { disableWarnings: true }); fb.connectFirestoreEmulator(N.bd, '127.0.0.1', 8180); }
       let visto = ''; fb.onAuthStateChanged(N.auth, u => { if (!u) { visto = ''; if (N.tela === 'espera' || N.tela === 'convite') vai('entrar'); return; } if (visto === u.uid) return; visto = u.uid; if (!N.nome) N.nome = u.displayName || ''; verifica(u); });
