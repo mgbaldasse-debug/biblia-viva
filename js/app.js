@@ -315,7 +315,7 @@ async function poeLouvor(m) { if (!podeGrupo()) return avisar(estadoGrupo()); aw
 const TOM_AP = ['#0f6b7a', '#c2255f', '#6a4bc0', '#c65a2e', '#a4508b'];
 const A = {
   compara: u => { if (u !== euId()) U.cmp = u; const c = $('#cmp'); if (c) { c.outerHTML = comparacao(); $('#cmp').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } },
-  ...REP, ...ACE, ...GRP, ...DVA, ...MLA,
+  ...REP, ...ACE, ...GRP, ...LEV, ...DVA, ...MLA,
   plvai: d => plVai(+d, 1), plsug: () => { const e = $('#i-mus') || $('#i-procura') || $('.sp1'); e.scrollIntoView({ block: 'center' }); e.focus?.({ preventScroll: true }); },
   es: d => esVai(ES.i + +d, 1), esvai: i => esVai(+i, 1), esabre: () => A.livro(esLivro().c), espara: () => { ES.para = !ES.para; const b = $('#es-p'); b.setAttribute('aria-label', ES.para ? 'Continuar' : 'Pausar'); $('path', b).setAttribute('d', ES.para ? 'M8 5l11 7-11 7z' : 'M8 5v14M16 5v14'); if (!ES.para) { b.blur(); ES.ate = Date.now() + 1200; } },
   escreve: t => { U.mt = t; desenhar().then(() => { const f = $('[data-f=mural]'); f?.scrollIntoView({ behavior: 'smooth', block: 'center' }); (f && $('#i-mref,#i-mmus,#i-mtxt', f))?.focus({ preventScroll: true }); }); },

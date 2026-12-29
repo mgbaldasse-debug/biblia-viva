@@ -4,6 +4,7 @@
   const $n = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
   const LINK = location.origin + location.pathname.replace(/index\.html$/, ''), ls = { ler: k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, por: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch { /* sem armazenamento */ } } };
   { const c = new URLSearchParams(location.search).get('convite'); if (c) { ls.por('bv-convite', c.trim().toUpperCase().slice(0, 20)); history.replaceState(null, '', location.pathname + location.hash); } }
+  { const t = location.hash.match(/^#trazer=([\w-]{10,900000})$/); if (t) { ls.por('bv-trazer', JSON.stringify(t[1])); history.replaceState(null, '', location.pathname + '#acessos'); } }
   const N = { fb: null, auth: null, bd: null, eu: null, dona: false, codigo: '', membros: {}, nome: '', tela: 'espera', msg: '', bom: false, indo: false, instala: null };
   let entrou; const dentro = new Promise(r => { entrou = r; });
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); N.instala = e; });
