@@ -112,7 +112,7 @@ function mpPinta() {
   const cabe = q => q[0] > 4 && q[2] < MP.w - 4 && q[1] > 4 && q[3] < MP.h - 4 && !cx.some(o => q[0] < o[2] && q[2] > o[0] && q[1] < o[3] && q[3] > o[1]);
   if (parou && MP.i >= 0) { const [x, y] = mpXY(j.p[MP.i].c); cx.push([x - 44, y - 78, x + 44, y - 15]); }
   for (const i of ord) { const e = $('b', MP.pn[i]); e.style.opacity = 0; if (!parou || MP.pn[i].classList.contains('mi')) continue; const [x, y] = mpXY(j.p[i].c), w = e.offsetWidth, k = e.offsetHeight; for (const [dx, dy] of [[-w / 2, 19], [20, -k / 2], [-w - 20, -k / 2], [-w / 2, -k - 19]]) { const q = [x + dx, y + dy, x + dx + w, y + dy + k]; if (cabe(q)) { cx.push(q); e.style.transform = `translate(${dx}px,${dy}px)`; e.style.opacity = 1; break; } } if (i === MP.i && e.style.opacity === '0') { e.style.transform = `translate(${Math.max(6 - x, Math.min(MP.w - 6 - x - w, -w / 2))}px,19px)`; e.style.opacity = 1; } }
-  g.font = '600 14px Figtree,sans-serif';
+  g.font = '600 13px Inter,sans-serif';
   for (const [n, x, y, a, b, terra] of MPN) { if (c.s < a || c.s > b) continue; const [px, py] = mpXY([x, y]), w = g.measureText(n).width; if (!cabe([px - w / 2, py - 14, px + w / 2, py + 5])) continue; g.fillStyle = terra ? '#7a3040' : '#e2fbf6'; g.strokeStyle = terra ? '#ffe2b4cc' : '#1b708499'; g.lineWidth = 3; g.strokeText(n, px, py); g.fillText(n, px, py); }
   // viajante
   const an = $('.mpa'), i = MP.i; if (i < 0) { an.hidden = true; return; } an.hidden = false; const q = mpPonto(mpTr(i), MP.t), leg = j.p[i], mar = leg.m === 'b' || MP.t >= 1 && j.k === 'jonas' && i === 1, qm = j.k === 'jonas' ? (i === 1 && MP.t >= .99 || i === 2 && MP.t < .24 ? 'peixe' : i === 1 ? 'barco' : 'pessoa') : mar && i ? 'barco' : j.f === 'barco' ? 'pessoa' : j.f;

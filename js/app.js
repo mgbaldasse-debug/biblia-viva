@@ -30,13 +30,8 @@ addEventListener('hashchange', () => desenhar(true));
 const TELAS = {
   acessos: () => telaAcessos(), devocional: () => telaDevocional(),
   async inicio() {
-    const r = versoDia(), t = await versos(r), jogou = P.dia === diaK(), l = porCod[P.ondeL], lidos = Object.keys(P.lidos).length, nv = Object.values(P.niveis).filter(n => n >= 7).length, ontem = new Date(); ontem.setDate(ontem.getDate() - 1);
-    const seq = [diaK(), diaK(ontem)].includes(P.seqD) ? P.seq : 0, hoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-    return `<section class="hero"><div class="cx hx">${campoBusca()}<div class="ht"><header class="oi">${avatarSVG(eu().av)}<div><h1>${saudacao()}${meuNome() ? ', ' + h(meuNome().split(' ')[0]) : ''}</h1><p>${hoje[0].toUpperCase() + hoje.slice(1)}</p></div><button class="b s" data-a="perfil">${P.av ? 'Perfil' : 'Escolher avatar'}</button></header>
-<figure class="pd vdia">${arte('ler')}<figcaption>Versículo do dia</figcaption><blockquote${t.length > 170 ? ' class="lg"' : ''}>${h(t)}</blockquote><b>${h(nomeRef(r))}<span>Almeida</span></b><div class="ac"><button data-a="contexto:${r}">Ler no capítulo</button><button data-a="promural:${r}">Compartilhar</button><button data-a="copiar:${r}">Copiar</button></div></figure>
-<button class="pd tj" data-a="ir:ler">${ic('ler')}<span>${lidos ? 'Continue lendo' : 'Comece a ler'}</span><b>${h(l.n)} ${P.ondeC}</b><span>${lidosDe(l)} de ${l.cap} ${l.cap > 1 ? 'capítulos' : 'capítulo'}</span><i style="--p:${lidosDe(l) / l.cap * 100}%"></i></button>
-<button class="pd tj" data-a="${jogou ? 'ir:ranking' : 'jogo:dia'}">${ic('jogar')}<span>Desafio de hoje</span><b>${jogou ? `${P.diaPts} pontos` : '5 perguntas'}</b><span>${jogou ? 'Feito. Veja o ranking' : 'As mesmas para todos'}</span><i style="--p:${jogou ? 100 : 0}%"></i></button>
-<dl class="pd num">${[['Dias seguidos', seq], ['Capítulos lidos', lidos], ['Níveis vencidos', nv], ['Pontos', P.xp]].map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl></div><div class="ros">${rosacea()}</div><p class="dica">Toque em um livro para ler. O vidro dele acende conforme você lê os capítulos.</p></div></section>
+    const r = versoDia(), t = await versos(r);
+    return `${altoHome(r, t)}
 <section class="cx mi" id="mi" aria-label="Últimas do mural">${muralInicio()}</section>
 <section class="cx gp" id="gp" aria-label="Quem está no grupo">${faixaGrupo()}</section>
 <div class="cx st" style="padding-block:0 60px;gap:26px">${atalhos()}</div>`;
