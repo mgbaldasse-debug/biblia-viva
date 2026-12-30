@@ -15,7 +15,7 @@ async function pergLivro(b) {
   const gs = [...new Set(LIVROS.map(x => x.g))].filter(g => g !== o.g);
   qs.push({ id: `g:${b}:grupo`, d: 1, q: `Em que parte da Bíblia fica ${o.n}?`, r: o.g, o: mistura([o.g, ...mistura(gs).slice(0, 3)]), x: `${o.n} faz parte do grupo “${o.g}”.`, v: o.chave });
   const e = mistura(o.estr)[0].match(/^(.*?\d[\d:–;.\- ]*)\s(.+)$/);
-  if (e) qs.push({ id: `g:${b}:estr`, d: 3, q: `Qual destes assuntos aparece em ${o.n}, ${o.cap === 1 ? 'versículos' : /^\d+$/.test(e[1].trim()) ? 'capítulo' : 'capítulos'} ${e[1].trim()}?`, r: e[2], o: mistura([e[2], ...outros.map(x => x.estr.at(-1).replace(/^.*?\d[\d:–;.\- ]*\s/, '')).filter(x => x !== e[2]).slice(0, 3)]), x: `Veja a estrutura do livro na aba Estudar: ${o.estr.join('; ')}.`, v: o.chave });
+  if (e) qs.push({ id: `g:${b}:estr`, d: 3, q: `Qual destes assuntos aparece em ${o.n}, ${o.cap === 1 ? 'versículos' : /^\d+$/.test(e[1].trim()) ? 'capítulo' : 'capítulos'} ${e[1].trim()}?`, r: e[2], o: mistura([e[2], ...[...new Set(outros.map(x => x.estr.at(-1).replace(/^.*?\d[\d:–;.\- ]*\s/, '')))].filter(x => x !== e[2]).slice(0, 3)]), x: `Veja a estrutura do livro na aba Estudar: ${o.estr.join('; ')}.`, v: o.chave });
   const z = lerRef(o.chave), bu = buraco(await texto(ATUAL, b), z.c - 1, z.a - 1); if (bu) qs.push({ id: `g:${b}:lac`, d: 2, q: 'Que palavra completa o versículo-chave?', ...bu, x: `A palavra é “${bu.r}”.`, v: o.chave });
   return mistura([...mistura(JOGOS.quiz.filter(q => q.b === b)).slice(0, 6).map(q => monta(q)), ...qs]);
 }

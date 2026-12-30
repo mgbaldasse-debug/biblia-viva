@@ -1,5 +1,5 @@
 // abre rápido e funciona com internet fraca; sempre tenta a versão nova primeiro no código
-const V='biblia-viva-62de2ba6c3';
+const V='biblia-viva-b6cc62d609';
 const ARQ=["./", "css/app.css", "css/dock.css", "css/letra.css", "css/ranking.css", "entrada.css", "entrada.js", "firebase.js", "icon-192.png", "index.html", "js/acessos.js", "js/app.js", "js/avatares.js", "js/bichos.js", "js/bichos2.js", "js/bichos3.js", "js/busca.js", "js/cenas.js", "js/chat.js", "js/corrida.js", "js/dados.js", "js/desliza.js", "js/devocionais.js", "js/devocional.js", "js/dock.js", "js/estante.js", "js/etapas.js", "js/figuras.js", "js/grupo.js", "js/jogos.js", "js/jornada.js", "js/levar.js", "js/mapa.js", "js/milagres.js", "js/palco.js", "js/panorama.js", "js/recados.js", "js/repertorio.js", "js/vitral.js", "manifest.webmanifest", "nuvem.css", "nuvem.js", "data/livros.json", "data/jogos.json", "data/pessoas.json"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(ARQ.map(x=>new Request(x,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('biblia-viva-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
