@@ -43,9 +43,15 @@ const Bichos = (() => {
   const VEZ = 3e4, HORA = 36e5 / VEZ;
   const sorte = t => { let x = 2166136261; for (const c of String(t)) x = Math.imul(x ^ c.charCodeAt(0), 16777619); x ^= x >>> 15; x = Math.imul(x, 2246822507); x ^= x >>> 13; x = Math.imul(x, 3266489909); return ((x ^ x >>> 16) >>> 0) / 4294967296; };
   const comuns = o => Object.keys(o).filter(k => !o[k].raro), daVez = (ls, n, nome) => { const c = Math.floor(n / ls.length); return [...ls].sort((a, b) => sorte(nome + c + a) - sorte(nome + c + b))[n % ls.length]; };
-  function vez(t, dois = abriuTurma2()) {
-    const n = Math.floor(t / VEZ), hora = Math.floor(n / HORA), na = n % HORA, r1 = 4 + Math.floor(sorte('raro' + hora) * 110), r2 = 4 + Math.floor(sorte('fundo' + hora) * 110), par = n >> 1, um = comuns(BICHOS);
-    const id = na === r1 ? 'camelo' : dois && na === (r2 === r1 ? r1 + 1 : r2) ? 'peixao' : n % 2 ? dois ? daVez(comuns(BICHOS2), par, 'b') : daVez(um, par + 4, 'a') : daVez(um, par, 'a');
+  // metade das vezes passa a primeira turma, que todos têm; as outras seguem as turmas que cada pessoa já abriu
+  function vez(t, ab = turmas()) {
+    const n = Math.floor(t / VEZ), hora = Math.floor(n / HORA), na = n % HORA, par = n >> 1, um = comuns(BICHOS), usados = [];
+    const raro = nome => { let r = 4 + Math.floor(sorte(nome + hora) * 110); while (usados.includes(r)) r++; usados.push(r); return r; };
+    const r1 = raro('raro'), r2 = raro('fundo'), r3 = raro('branco'), sorteada = 2 + Math.floor(sorte('turma' + n) * (TURMAS.length - 1));
+    const nova = g => daVez(comuns(TURMAS[g - 1]), par, 'b' + (g > 2 ? g : ''));
+    const id = na === r1 ? 'camelo' : ab > 1 && na === r2 ? 'peixao' : ab > 6 && na === r3 ? 'cavalobranco'
+      : n % 2 ? ab === 1 ? daVez(um, par + 4, 'a') : nova(ab === TURMAS.length && temTurma(ab) ? sorteada : ab)
+        : par % 2 && sorteada <= ab ? nova(sorteada) : daVez(um, par, 'a');
     return { n, id, chave: n + '.' + id, em: n * VEZ + 1000 + sorte('em' + n) * 8000 };
   }
   const rivais = chave => Object.entries(G.amens).filter(([u, d]) => u !== G.uid && d?.ids?._p === chave).map(([u, d]) => [+d.ids._pt || 0, u]).sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1));

@@ -22,6 +22,3 @@ const BICHOS2 = {
     svg: `<svg viewBox="0 0 260 150"><path d="M176 22q-4-18-16-20M176 22q0-20 14-22" stroke="#7fd0f0" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M52 84Q26 82 6 48q24-8 38 12Q42 34 62 24q14 32 6 56z" fill="#2c5fa8"/><path d="M44 78q26-54 110-54 88 2 96 58-2 50-80 58Q74 142 44 78z" fill="#3f7fcf"/><path d="M62 104q80 26 184-10-10 40-76 46-70 2-108-36z" fill="#dbeeff"/><path d="M96 120q4 8 10 14M122 124q3 8 8 14M148 124q3 8 6 13M174 120q3 8 4 13" stroke="#a9cbec" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M128 96q-4 34-30 40-10-20 6-42z" fill="#2c5fa8"/>${olho(204, 72, 6)}<path d="M200 100q24 6 44-8" stroke="#1d4478" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="188" cy="92" r="7" fill="#ff9db4" opacity=".7"/></svg>` },
 };
 Object.values(BICHOS2).forEach(b => { b.turma = 2; });
-const bichoDe = id => BICHOS[id] || BICHOS2[id];
-const turma1 = () => ['gato', ...Object.keys(BICHOS)];
-const abriuTurma2 = () => turma1().every(k => P.bic[k]);

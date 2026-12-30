@@ -61,16 +61,21 @@ const GATINHO = { nome: 'Gato', ref: '', v: 'O gato doméstico não aparece nos 
 const raroFim = a => a.sort((x, y) => !!x[1].raro - !!y[1].raro);
 const ALBUM = () => raroFim([...Object.entries(BICHOS), ['gato', GATINHO]]);
 function pegaBicho(b, id, disputou) {
-  const nova = !P.bic[id], tinha = abriuTurma2(); P.bic[id] = (P.bic[id] || 0) + 1;
+  const nova = !P.bic[id], tinha = turmas(); P.bic[id] = (P.bic[id] || 0) + 1;
   if (nova) {
-    const n = b.raro ? 50 : 10; pontuar(n); const abriu = !tinha && abriuTurma2();
+    const n = b.raro ? 50 : 10; pontuar(n); const abriu = turmas() > tinha;
     avisar(`${b.raro ? `Você achou um raro, ${b.nome.toLowerCase()}` : `${b.nome} na coleção`}: +${n} pontos. ${abriu ? 'Mais 10 bichinhos foram liberados.' : b.v}`, b.ref);
   } else if (disputou) { const n = b.raro ? 10 : 2; pontuar(n); avisar(`Você foi o mais rápido: ${b.nome.toLowerCase()}, +${n} pontos. ${b.v}`, b.ref); } else { salvar(); avisar(b.v, b.ref); }
   if (U.aba === 'acessos') { const e = $('.bca'); if (e) e.outerHTML = colecao(); }
 }
 const fichaBicho = ([k, b]) => { const q = P.bic[k] || 0; return `<li class="${q ? 'ok' : ''}${b.raro ? ' raro' : ''}"><div aria-hidden="true">${b.svg}</div>${b.raro ? '<em>Raro</em>' : ''}<strong>${q ? h(b.nome) : 'Ainda não achado'}</strong><span>${q ? `${q} ${q === 1 ? 'vez' : 'vezes'}` : b.raro ? 'Vale 50 pontos' : 'Vale 10 pontos'}</span></li>`; };
+const ORDEM_T = ['Primeira', 'Segunda', 'Terceira', 'Quarta', 'Quinta', 'Sexta', 'Sétima'];
 function colecao() {
-  const a = ALBUM(), b = raroFim(Object.entries(BICHOS2)), abriu = abriuTurma2(), n = x => x.filter(([k]) => P.bic[k]).length, falta = a.length - n(a), tot = n(a) + (abriu ? n(b) : 0);
-  return `<section class="bca"><div class="bct"><h2>Coleção de bichinhos</h2><p>${tot === 20 ? 'Coleção completa. Você achou os vinte, até os raros.' : 'Eles passam o tempo todo, em qualquer aba, e são os mesmos para quem está on-line. Quem toca primeiro leva, e o bichinho some para os outros. O gato dorme no fim da página, e os raros vêm uma vez por hora.'}</p><b>${tot} de ${abriu ? 20 : 10}</b></div>
-<ul>${a.map(fichaBicho).join('')}</ul>${abriu ? `<h3>Segunda turma, ${n(b)} de 10</h3><ul>${b.map(fichaBicho).join('')}</ul>` : `<p class="bcf">${falta === 1 ? 'Falta 1' : `Faltam ${falta}`} para liberar mais 10 bichinhos diferentes. Estes continuam na coleção.</p>`}${P.bichos ? '' : '<p class="bcd">Os bichinhos estão desligados no seu perfil. Ligue para completar a coleção.</p>'}</section>`;
+  const ab = turmas(), fim = TURMAS.length, total = fim * 10, achou = x => x.filter(([k]) => P.bic[k]).length;
+  const gs = Array.from({ length: ab }, (_, i) => i ? raroFim(Object.entries(TURMAS[i])) : ALBUM()), tot = gs.reduce((a, g) => a + achou(g), 0), falta = 10 - achou(gs[ab - 1]);
+  // a turma em andamento fica aberta em cima; as completas ficam guardadas embaixo e abrem com um toque
+  const lista = (g, i) => i === ab - 1 ? `<h3>${ORDEM_T[i]} turma, ${achou(g)} de 10</h3><ul>${g.map(fichaBicho).join('')}</ul>${falta && ab < fim ? `<p class="bcf">${falta === 1 ? 'Falta 1' : `Faltam ${falta}`} para liberar mais 10 bichinhos diferentes. Os que você já achou continuam na coleção.</p>` : ''}`
+    : `<details><summary>${ORDEM_T[i]} turma completa<span aria-hidden="true">${g.slice(0, 4).map(([, b]) => `<i>${b.svg}</i>`).join('')}</span></summary><ul>${g.map(fichaBicho).join('')}</ul></details>`;
+  return `<section class="bca"><div class="bct"><h2>Coleção de bichinhos</h2><p>${tot === total ? 'Coleção completa. Você achou os setenta, até os raros.' : 'Eles passam o tempo todo, em qualquer aba. Quem toca primeiro leva, e o bichinho some para os outros. O gato dorme no fim da página, e os raros vêm uma vez por hora.'}</p><b>${tot} de ${total}</b></div>
+${gs.map(lista).reverse().join('')}${P.bichos ? '' : '<p class="bcd">Os bichinhos estão desligados no seu perfil. Ligue para completar a coleção.</p>'}</section>`;
 }

@@ -5,3 +5,13 @@ body[data-aba=ranking] .pd3>div>b{background:#6b4a8e;box-shadow:none;border-radi
 @media(min-width:900px){body[data-aba=ranking] .topo h1{font-size:56px}body[data-aba=ranking] .topo{border-radius:0 0 32px 32px}}
 /* computador: o último nome do menu não encosta no ícone do chat */
 @media(min-width:1241px){nav.d a{font-size:13px;padding-inline:6px;letter-spacing:0}.eu span{display:none}}
+/* bichinhos novos: rabo, asas e coleção por turma */
+.r3{transform-box:fill-box;transform-origin:90% 20%;animation:r3 .5s ease-in-out infinite alternate}@keyframes r3{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.r4{transform-box:fill-box;transform-origin:70% 100%;animation:r3 .9s ease-in-out infinite alternate}
+.mb3{transform-box:fill-box;transform-origin:100% 60%;animation:mb3 .22s ease-in-out infinite alternate}.md3{transform-origin:0 60%}@keyframes mb3{from{transform:scaleX(1)}to{transform:scaleX(.62)}}
+.lg3{transform-box:fill-box;transform-origin:0 50%;animation:lg3 1.1s steps(2,jump-none) infinite}@keyframes lg3{from{transform:scaleX(.2)}to{transform:none}}
+.bca :is(.r3,.r4,.mb3,.lg3){animation:none}
+.bca details{margin-top:12px;border-radius:18px;background:#fff7ec80}.bca summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:6px 16px;font-weight:600;font-size:16px;cursor:pointer;border-radius:18px;background:#fff7ec;list-style:none}.bca summary::-webkit-details-marker{display:none}
+.bca summary span{display:flex;gap:6px}.bca summary i{width:30px;height:32px;display:grid;place-items:center;overflow:hidden}.bca summary i svg{width:30px;height:auto;max-height:32px}.bca summary .cardume{display:flex;width:30px}.bca summary .cardume svg:not(:first-child){display:none}.bca details[open]>ul{padding:0 10px 12px}.bca details>ul{margin-top:12px}
+@media(max-width:480px){.bca summary i:nth-child(n+3){display:none}}
+@media(prefers-reduced-motion:reduce){.r3,.r4,.mb3,.lg3{animation:none}}
