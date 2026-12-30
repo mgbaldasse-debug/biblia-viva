@@ -19,7 +19,7 @@ function recados(c) {
   const ls = rcLista(), ids = ls.map(m => m.id), chegou = RC.ids && ls.find(m => !RC.ids.includes(m.id) && m.u !== G.uid && m.ts > Date.now() - 864e5);
   if (c === 'mural') RC.ids = ids;
   if (chegou) { RC.novo = chegou.id; RC.i = ids.indexOf(chegou.id); RC.ate = RC.abre = Date.now() + 14000; }
-  const min = rcMin(); if (!ls.length || U.aba === 'mural' || document.body.dataset.jogo) { e.hidden = true; if (U.aba === 'mural') rcVisto(ls); return; }
+  const min = rcMin(); if (!ls.length || U.aba === 'mural' || U.aba === 'chat' || document.body.dataset.jogo) { e.hidden = true; if (U.aba === 'mural') rcVisto(ls); return; }
   if (!min) rcVisto(ls);
   const novos = ls.filter(m => m.ts > RC.visto && m.u !== G.uid).length, f = e.contains(document.activeElement) ? document.activeElement.dataset.rc || document.activeElement.dataset.a : '';
   e.hidden = false; const k = min + (ls[RC.i % ls.length].id); e.className = (min ? 'min' : '') + (k !== RC.k ? ' muda' : ''); RC.k = k; e.classList.toggle('chega', !!chegou);

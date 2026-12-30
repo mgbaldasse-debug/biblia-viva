@@ -4,11 +4,12 @@ const I = {
   tempo: 'M3 12h18M6 8v8M12 5v14M18 8v8', apostolos: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21q0-7 7-7t7 7M16 4a4 4 0 010 7M18 14q4 1 4 7', jogar: 'M7 8h10q5 0 5 6t-4 5l-3-3H9l-3 3q-4 1-4-5t5-6zM8 11v4M6 13h4M16 12h.1M18 14h.1',
   ranking: 'M8 21h8M12 17v4M6 4h12v5a6 6 0 01-12 0zM6 6H2q0 6 5 6M18 6h4q0 6-5 6', louvor: 'M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z', mural: 'M4 4h16v12H10l-6 5z',
   devocional: 'M3 18h18M6 18a6 6 0 0112 0M12 4v4M4 9l2 2M20 9l-2 2M8 22h8',
+  chat: 'M3 5h13v9H9l-4 4v-4H3zM19 9h2v9h-2v3l-3-3h-5',
   acessos: 'M3 21V8h4v3h3V8h4v3h3V8h4v13zM9.500 21v-4a2.500 2.500 0 015 0v4',
   sol: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', lua: 'M20 14A8 8 0 0110 4a8 8 0 1010 10z', x: 'M5 5l14 14M19 5L5 19',
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
-const ABAS = [['inicio', 'Home'], ['devocional', 'Devocional'], ['ler', 'Ler'], ['estudar', 'Estudar'], ['tempo', 'Tempo'], ['apostolos', 'Apóstolos'], ['jogar', 'Jogar'], ['ranking', 'Ranking'], ['mural', 'Mural'], ['acessos', 'Acessos']];
+const ABAS = [['inicio', 'Home'], ['devocional', 'Devocional'], ['ler', 'Ler'], ['estudar', 'Estudar'], ['tempo', 'Tempo'], ['apostolos', 'Apóstolos'], ['jogar', 'Jogar'], ['ranking', 'Ranking'], ['mural', 'Mural'], ['chat', 'Chat'], ['acessos', 'Acessos']];
 const CORG = VIDRO;
 const TONS = ['#ff4b8b', '#8a5cf2', '#ff7d68', '#7080f5', '#c552dd', '#f7b765'];
 const U = { aba: 'inicio', sel: [], livro: null, filtro: '', tempo: 'personagens', apo: null, rk: 'sem', mu: 'todos', busca: '', nota: null, nv: 'minhas', sp: { estado: '', res: null }, campos: {} };
@@ -200,8 +201,8 @@ ${v.length ? `<div class="mu n${v.length}">${v.map(cartaoMural).join('')}</div>`
 }
 // no início só o mural é refeito, para a rosácea não piscar a cada mensagem do grupo
 function redesenha() {
-  const e = U.aba === 'inicio' && $('#mi'); if (!e) return desenhar();
-  const f = e.contains(document.activeElement) ? document.activeElement.dataset.a : ''; e.innerHTML = muralInicio(); { const g = $('#gp'); if (g) { const r = $('.gpl', g).scrollLeft; g.innerHTML = faixaGrupo(); $('.gpl', g).scrollLeft = r; } } for (const k of ['ranking', 'louvor', 'mural']) { const c = $('.aba .c-' + k); if (c) c.innerHTML = CENA[k](); } if (f) $$('[data-a]', e).find(b => b.dataset.a === f)?.focus({ preventScroll: true });
+  if (U.aba === 'chat') return chPinta(); const e = U.aba === 'inicio' && $('#mi'); if (!e) return desenhar();
+  const f = e.contains(document.activeElement) ? document.activeElement.dataset.a : ''; e.innerHTML = muralInicio(); { const g = $('#gp'); if (g) { const r = $('.gpl', g).scrollLeft; g.innerHTML = faixaGrupo(); $('.gpl', g).scrollLeft = r; } } for (const k of ['ranking', 'mural', 'chat']) { const c = $('.aba .c-' + k); if (c) c.innerHTML = CENA[k](); } if (f) $$('[data-a]', e).find(b => b.dataset.a === f)?.focus({ preventScroll: true });
 }
 
 async function telaPartida() {
@@ -233,12 +234,12 @@ async function desenhar(topo) {
   let t; try { t = await TELAS[a](); } catch (e) { console.error(e); t = '<div class="vz st" style="justify-items:center"><p>Não consegui carregar esta parte. Verifique a internet.</p><button class="b" data-a="denovo">Tentar de novo</button></div>'; }
   if (n !== vez) return;
   campos(); const f = document.activeElement, fid = tela.contains(f) ? f.id : '', ss = f?.selectionStart;
-  tela.className = a === 'inicio' ? 'cheio' : ''; tela.innerHTML = t; $('.topo', tela)?.insertAdjacentHTML('beforeend', cena(a, { ranking: 'corrida', mural: 'varal', louvor: 'palco' }[a] || '')); if (COR_ABA[a]) { tela.style.setProperty('--f', COR_ABA[a][0]); tela.style.setProperty('--t', COR_ABA[a][1]); } if (a === 'estudar' && !U.livro) { esCentra(true); ES.ate = Math.max(ES.ate, Date.now() + 4500); } if (a === 'inicio') { mostraVidro(P.ondeL, true); if (BZ.r) luzBusca(); };
+  tela.className = a === 'inicio' ? 'cheio' : ''; tela.innerHTML = t; $('.topo', tela)?.insertAdjacentHTML('beforeend', cena(a, { ranking: 'corrida', mural: 'varal', louvor: 'palco', chat: 'roda' }[a] || '')); if (COR_ABA[a]) { tela.style.setProperty('--f', COR_ABA[a][0]); tela.style.setProperty('--t', COR_ABA[a][1]); } if (a === 'estudar' && !U.livro) { esCentra(true); ES.ate = Math.max(ES.ate, Date.now() + 4500); } if (a === 'inicio') { mostraVidro(P.ondeL, true); if (BZ.r) luzBusca(); };
   $$('input[id],textarea[id]', tela).forEach(e => { if (U.campos[e.id] && !['i-filtro', 'i-busca'].includes(e.id)) e.value = U.campos[e.id]; });
   if (fid && $('#' + fid)) { const e = $('#' + fid); e.focus({ preventScroll: true }); try { e.setSelectionRange(ss, ss); } catch { /* tipo sem seleção */ } }
   $('#dock').innerHTML = ABAS.map(([k, nn]) => `<a href="#${k}"${k === a ? ' aria-current="page"' : ''}>${ic(k)}${nn}</a>`).join('');
   if (outra || U.primeira === undefined) { U.primeira = 1; const at = $('#dock [aria-current]'); if (at) { const d = $('#dock'); d.scrollLeft = at.offsetLeft - d.clientWidth / 2 + at.offsetWidth / 2; } }
-  bordas(); recados(); $('#bt-eu').innerHTML = avatarSVG(eu().av, false) + `<span>${h(meuNome().split(' ')[0] || 'Meu perfil')}</span>`;
+  bordas(); recados(); chDepois(); $('#bt-eu').innerHTML = avatarSVG(eu().av, false) + `<span>${h(meuNome().split(' ')[0] || 'Meu perfil')}</span>`;
   mostrarBarra(); if (topo || U.topo) { U.topo = 0; scrollTo(0, 0); }
 }
 const naaLigada = () => !!(versao(P.ver).fora || U.par && versao(U.par).fora);
@@ -441,9 +442,13 @@ $('#bt-modo').onclick = () => { const m = escuro() ? 'light' : 'dark'; document.
 $('#bt-eu').onclick = () => A.perfil();
 
 G.mudou = c => {
+  if (c === 'louvor') return LIVROS.length ? chChegou() : undefined;
+  if (c === 'amens') { onChegou(); if (!LIVROS.length) return; onPinta(); if (!onVotos()) return; if (U.aba === 'chat') return chPinta(); }
+  if (c === 'acesso' && G.pronto && !document.hidden) { ON.t = Date.now(); onBate(); }
+  if (c === 'pontos' && LIVROS.length) { onPinta(); if (U.aba === 'chat') return chPinta(); }
   if (LIVROS.length && c !== 'notas' && c !== 'louvor') recados(c);
   if (c === 'notas' && dlg.open && painel === 'nota') { const f = document.activeElement?.id; campos(); if (!f) notas(); }
-  const usa = { acesso: 1, progresso: ['inicio', 'devocional', 'ler', 'ranking', 'acessos'], pontos: ['ranking', 'mural', 'louvor', 'inicio', 'acessos', 'devocional'], mural: ['mural', 'inicio'], louvor: ['louvor', 'inicio'], lista: ['louvor'], amens: ['mural', 'louvor', 'inicio'], notas: ['ler', 'acessos'] }[c];
+  const usa = { acesso: 1, progresso: ['inicio', 'devocional', 'ler', 'ranking', 'acessos'], pontos: ['ranking', 'mural', 'inicio', 'acessos', 'devocional'], mural: ['mural', 'inicio'], amens: ['mural', 'inicio'], notas: ['ler', 'acessos'] }[c];
   if (LIVROS.length && (usa === 1 || usa?.includes(U.aba)) && !(U.aba === 'ler' && U.sel.length)) usa === 1 ? desenhar() : redesenha();
 };
 async function iniciar(est) {

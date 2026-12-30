@@ -1,5 +1,5 @@
 // Cada aba tem a própria cena, montada com o que existe de verdade naquela aba.
-const COR_ABA = { estudar: ['#43307f', '#fff'], tempo: ['#ffc486', '#3a0d1c'], apostolos: ['#0f4a5c', '#fff'], jogar: ['#ff8a75', '#3d0a14'], ranking: ['#2f0a20', '#fff'], louvor: ['#cdb6fb', '#25103f'], mural: ['#f9ccd8', '#3f0a24'] };
+const COR_ABA = { estudar: ['#43307f', '#fff'], tempo: ['#ffc486', '#3a0d1c'], apostolos: ['#0f4a5c', '#fff'], jogar: ['#ff8a75', '#3d0a14'], ranking: ['#2f0a20', '#fff'], louvor: ['#cdb6fb', '#25103f'], mural: ['#f9ccd8', '#3f0a24'], chat: ['#3a1a5e', '#fff'] };
 const corta = (s, n) => { s = String(s ?? ''); return s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s; };
 const rodaDe = (a, n) => Array.from({ length: n }, (_, i) => a[i % a.length]);
 
@@ -70,6 +70,6 @@ function atalhos() {
   const nm = itensDe('mural').length;
   return `<nav class="abas" aria-label="Abas do app">${dvInicio()}${[
     ['apostolos', 'Apóstolos', 'As histórias dos doze'], ['ranking', 'Ranking', 'Pontos do grupo'],
-    ['mural', 'Mural', nm ? `${nm} ${nm > 1 ? 'mensagens' : 'mensagem'} do grupo` : 'Compartilhe com todos'],
+    ['chat', 'Chat', 'Conversa ao vivo'],    ['mural', 'Mural', nm ? `${nm} ${nm > 1 ? 'mensagens' : 'mensagem'} do grupo` : 'Compartilhe com todos'],
   ].map(x => `<article class="aba a-${x[0]}" style="--f:${COR_ABA[x[0]][0]};--t:${COR_ABA[x[0]][1]}"><a href="#${x[0]}"><b>${x[1]}</b><span>${h(x[2])}</span></a>${cena(x[0])}</article>`).join('')}</nav>`;
 }
