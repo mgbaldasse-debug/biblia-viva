@@ -196,7 +196,7 @@
 "estr": [
 "1 Perda e decisão",
 "2 O campo de Boaz",
-"3 O pedido na eira",
+"3 O pedido a Boaz",
 "4 O resgate"
 ],
 "cristo": "Boaz e Rute são pais de Obede e estão na genealogia de Jesus (Rt 4:17; Mt 1:5).",
@@ -248,7 +248,7 @@
 "1–10 Vitórias",
 "11–12 Pecado e arrependimento",
 "13–20 Crise na família",
-"21–24 Apêndices"
+"21–24 Últimos relatos"
 ],
 "cristo": "A promessa de um trono eterno se cumpre em Jesus (Lc 1:32-33).",
 "cur": "Jerusalém tornou-se a cidade de Davi neste livro (2Sm 5).",
@@ -420,7 +420,7 @@
 "estr": [
 "1–2 Ester torna-se rainha",
 "3–7 A trama de Hamã",
-"8–10 O livramento"
+"8–10 Os judeus são salvos"
 ],
 "cristo": "O livro não menciona o Messias. Ele conta como os judeus foram livrados (Et 9:1); deles veio Cristo segundo a carne (Rm 9:5).",
 "cur": "O nome de Deus não aparece no texto hebraico de Ester.",
@@ -497,8 +497,8 @@
 "chave": "PRO 9:10",
 "estr": [
 "1–9 Convite à sabedoria",
-"10–29 Ditos de Salomão",
-"30–31 Agur, Lemuel e a mulher virtuosa"
+"10–29 Provérbios de Salomão",
+"30–31 Agur, Lemuel e a esposa dedicada"
 ],
 "cristo": "Em Cristo estão os tesouros da sabedoria (Cl 2:3).",
 "cur": "Provérbios trazem princípios gerais de vida, não promessas automáticas.",
@@ -571,7 +571,7 @@
 "tema": "O Santo de Israel salva",
 "chave": "ISA 53:5",
 "estr": [
-"1–39 Juízo",
+"1–39 Julgamento",
 "40–55 Consolo e o Servo",
 "56–66 Glória futura"
 ],
@@ -647,7 +647,7 @@
 "tema": "Coração novo",
 "chave": "EZK 36:26",
 "estr": [
-"1–24 Juízo sobre Judá",
+"1–24 Julgamento de Judá",
 "25–32 Nações",
 "33–48 Restauração"
 ],
@@ -717,11 +717,11 @@
 "para": "Judá e Jerusalém",
 "ctx": "Uma praga de gafanhotos devasta a terra.",
 "prop": "Chamar ao arrependimento e anunciar o derramar do Espírito.",
-"tema": "O dia do SENHOR",
+"tema": "O dia do Senhor",
 "chave": "JOL 2:28",
 "estr": [
-"1–2:17 Gafanhotos e clamor",
-"2:18–3 Restauração e juízo"
+"1–2:17 Gafanhotos e pedido de socorro",
+"2:18–3 Restauração e julgamento"
 ],
 "cristo": "Pedro cita Joel no dia de Pentecostes (At 2:16-21).",
 "cur": "O livro tem três capítulos nas Bíblias em português e quatro na Bíblia hebraica.",
@@ -770,7 +770,7 @@
 "chave": "OBA 1:3",
 "estr": [
 "1–14 O pecado de Edom",
-"15–21 O dia do SENHOR"
+"15–21 O dia do Senhor"
 ],
 "cristo": "O livro termina dizendo que o reino será do SENHOR (Ob 21).",
 "cur": "É o menor livro do Antigo Testamento, com 21 versículos.",
@@ -819,7 +819,7 @@
 "tema": "O que Deus pede",
 "chave": "MIC 6:8",
 "estr": [
-"1–3 Juízo",
+"1–3 Julgamento",
 "4–5 Esperança",
 "6–7 Processo e perdão"
 ],
@@ -869,7 +869,7 @@
 "chave": "HAB 2:4",
 "estr": [
 "1–2 Perguntas e respostas",
-"3 Oração em forma de cântico"
+"3 Oração em forma de canção"
 ],
 "cristo": "Paulo cita Habacuque ao explicar a justificação pela fé (Rm 1:17).",
 "cur": "O livro começa com queixa e termina com alegria.",
@@ -892,7 +892,7 @@
 "tema": "Juízo e alegria",
 "chave": "ZEP 3:17",
 "estr": [
-"1 Juízo sobre Judá",
+"1 Julgamento de Judá",
 "2 Nações",
 "3 Restauração"
 ],
@@ -1066,7 +1066,7 @@
 "tema": "Crer e viver",
 "chave": "JHN 3:16",
 "estr": [
-"1 Prólogo",
+"1 Introdução",
 "2–12 Sinais",
 "13–17 Despedida",
 "18–21 Cruz e ressurreição"
@@ -1467,7 +1467,7 @@
 "tema": "Fé em ação",
 "chave": "JAS 1:22",
 "estr": [
-"1 Provações",
+"1 Dificuldades que provam a fé",
 "2 Fé e obras",
 "3 A língua",
 "4–5 Humildade e oração"

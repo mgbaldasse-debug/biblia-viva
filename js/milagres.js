@@ -11,7 +11,7 @@ const MILAGRES = [
   { id: 'pesca', n: 'A grande pesca', r: 'LUK 5:4-11', modo: 'nada', faz: 'Toque no peixe que leva a resposta certa.', fim: 'A rede veio tão cheia que encheu os dois barcos.', vf: 'LUK 5:7', p: [
     ['O que eles pescaram trabalhando a noite toda?', 'Nada', 'Dez peixes', 'Um cesto', 'Simão contou que trabalharam a noite toda e não pegaram nada.', 'LUK 5:5'],
     ['O que Simão lançou na água porque Jesus mandou?', 'A rede', 'O anzol', 'A âncora', 'Simão disse: “se o Senhor diz assim, vamos lançar as redes novamente”.', 'LUK 5:5'],
-    ['O que acontecia com a rede cheia de peixes?', 'Rompia-se', 'Afundava', 'Sumia', 'As redes ficaram tão cheias que começaram a se romper.', 'LUK 5:6'],
+    ['O que acontecia com a rede cheia de peixes?', 'Começava a rasgar', 'Afundava', 'Sumia', 'As redes ficaram tão cheias que começaram a rasgar.', 'LUK 5:6'],
     ['Quantos barcos ficaram cheios?', 'Dois', 'Um', 'Sete', 'Os companheiros vieram ajudar, e os dois barcos ficaram cheios.', 'LUK 5:7'],
     ['Jesus disse que Simão seria pescador de quê?', 'De homens', 'De pérolas', 'De baleias', 'Jesus disse: “De agora em diante você será pescador de homens!”', 'LUK 5:10']] },
   { id: 'mar', n: 'O mar se acalma', r: 'MRK 4:36-41', modo: 'bt', faz: 'Cada acerto deixa o mar mais calmo.', fim: 'O vento se aquietou, e tudo ficou calmo.', vf: 'MRK 4:39', p: [
