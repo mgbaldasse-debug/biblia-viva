@@ -50,7 +50,7 @@ const TELAS = {
     return `<div class="lt"><label>Livro<select id="s-livro">${['AT', 'NT'].map((k, j) => `<optgroup label="${j ? 'Novo' : 'Antigo'} Testamento">${LIVROS.slice(j ? 39 : 0, j ? 66 : 39).map(x => `<option value="${x.c}"${x.c === l.c ? ' selected' : ''}>${x.n}</option>`).join('')}</optgroup>`).join('')}</select></label>
 <label>Capítulo<select id="s-cap">${Array.from({ length: l.cap }, (_, i) => `<option${i + 1 === c ? ' selected' : ''}>${i + 1}</option>`).join('')}</select></label>
 <label>Tradução<select id="s-ver">${VERSOES.map(x => `<option value="${x.id}"${x.id === v.id ? ' selected' : ''}>${x.n}</option>`).join('')}</select></label></div>
-${naaLigada() ? `<div class="naa"><p><strong>${v.fora ? '' : 'Comparar '}${h(l.n)} ${c} ${v.fora ? 'na' : 'com a'} NAA</strong>${v.fora ? 'A NAA abre no YouVersion. Abaixo está o mesmo capítulo na Almeida.' : 'A NAA abre no YouVersion, neste mesmo capítulo. Toque em um versículo para abrir só ele.'}</p><a class="b o" href="${linkNAA(l.c, c)}" target="_blank" rel="noopener">Abrir na NAA</a></div>` : ''}
+${lerFora().map(f => `<div class="naa"><p><strong>${v === f ? '' : 'Comparar '}${h(l.n)} ${c} ${v === f ? 'na' : 'com a'} ${f.id}</strong>${v === f ? `A ${f.id} abre no YouVersion. Abaixo está o mesmo capítulo na Almeida.` : `A ${f.id} abre no YouVersion, neste mesmo capítulo. Toque em um versículo para abrir só ele.`}</p><a class="b o" href="${linkFora(f, l.c, c)}" target="_blank" rel="noopener">Abrir na ${f.id}</a></div>`).join('')}
 <div class="row sp" style="margin:16px 0"><div class="row"><button class="b s" data-a="fonte:-2" aria-label="Diminuir letra">A−</button><button class="b s" data-a="fonte:2" aria-label="Aumentar letra">A+</button><button class="b s" data-a="livro:${l.c}">Sobre o livro</button></div><label style="flex:0 1 260px">Comparar com<select id="s-par"><option value="">Nenhuma</option>${VERSOES.filter(x => x.id !== tv && x.id !== v.id).map(x => `<option value="${x.id}"${x.id === U.par ? ' selected' : ''}>${x.n}</option>`).join('')}</select></label></div>
 <h1 style="text-align:center;margin:10px 0 18px">${h(l.n)} ${c}</h1>
 ${t2 ? `<div class="duas txt" id="txt" style="--fs:${P.fs}px"><h3>${versao(tv).n}</h3><h3>${versao(U.par).n}</h3>${Array.from({ length: Math.max(t.length, t2.length) }, (_, i) => `<div class="vp">${bloco(t.map((x, j) => j === i ? x : ''), 1) || '<p></p>'}${bloco(t2.map((x, j) => j === i ? x : '')) || '<p></p>'}</div>`).join('')}</div>` : `<div style="--fs:${P.fs}px"><div class="txt" id="txt">${bloco(t, 1)}</div></div>`}
@@ -245,11 +245,11 @@ async function desenhar(topo) {
   bordas(); recados(); chDepois(); mpLiga(); $('#bt-eu').innerHTML = avatarSVG(eu().av, false) + `<span>${h(meuNome().split(' ')[0] || 'Meu perfil')}</span>`;
   mostrarBarra(); if (topo || U.topo) { U.topo = 0; scrollTo(0, 0); }
 }
-const naaLigada = () => !!(versao(P.ver).fora || U.par && versao(U.par).fora);
+const lerFora = () => [...new Set([versao(P.ver), U.par && versao(U.par)])].filter(x => x && x.fora);
 function mostrarBarra() {
   barra.hidden = !(U.aba === 'ler' && U.sel.length); if (barra.hidden) return;
   const r = refSel(), x = lerRef(r);
-  barra.innerHTML = `<b style="flex-basis:100%;text-align:center">${h(nomeRef(r))}</b>${[1, 2, 3].map(i => `<button class="cor" style="--c:${['', '#eed27a', '#b9a2e6', '#f09cbc'][i]}" data-a="marca:${i}" aria-label="Destacar com a cor ${i}"></button>`).join('')}<button data-a="notar:${r}">Anotar</button>${podeGrupo() ? `<button data-a="promural:${r}">Pôr no mural</button>` : ''}<button data-a="copiar:${r}">Copiar</button>${naaLigada() ? `<a href="${linkNAA(x.l, x.c, x.a)}" target="_blank" rel="noopener">Ver na NAA</a>` : ''}<button data-a="solta">Fechar</button>`;
+  barra.innerHTML = `<b style="flex-basis:100%;text-align:center">${h(nomeRef(r))}</b>${[1, 2, 3].map(i => `<button class="cor" style="--c:${['', '#eed27a', '#b9a2e6', '#f09cbc'][i]}" data-a="marca:${i}" aria-label="Destacar com a cor ${i}"></button>`).join('')}<button data-a="notar:${r}">Anotar</button>${podeGrupo() ? `<button data-a="promural:${r}">Pôr no mural</button>` : ''}<button data-a="copiar:${r}">Copiar</button>${lerFora().map(f => `<a href="${linkFora(f, x.l, x.c, x.a)}" target="_blank" rel="noopener">Ver na ${f.id}</a>`).join('')}<button data-a="solta">Fechar</button>`;
 }
 const refSel = () => { const s = [...U.sel].sort((a, b) => a - b); return `${P.ondeL} ${P.ondeC}:${s[0]}${s.length > 1 ? '-' + s.at(-1) : ''}`; };
 

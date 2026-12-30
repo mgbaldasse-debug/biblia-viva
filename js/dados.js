@@ -7,13 +7,14 @@ const guarda = { ler(k, p) { try { return JSON.parse(localStorage.getItem(k)) ??
 
 const VERSOES = [
   { id: 'arc', n: 'Almeida (1911, ortografia atual)' }, { id: 'nbv', n: 'Nova Bíblia Viva (português de hoje)' }, { id: 'blivre', n: 'Bíblia Livre (2018)' }, { id: 'tp', n: 'Tradução Pública (feita com ajuda de IA)' },
-  { id: 'NAA', n: 'NAA, Nova Almeida Atualizada (abre no YouVersion)', fora: 1 },
+  { id: 'NAA', n: 'NAA, Nova Almeida Atualizada (abre no YouVersion)', fora: 1840 },
+  { id: 'NVI', n: 'NVI, Nova Versão Internacional (abre no YouVersion)', fora: 129 }, { id: 'NVT', n: 'NVT, Nova Versão Transformadora (abre no YouVersion)', fora: 1930 },
 ];
 const PADRAO = 'arc', versao = id => VERSOES.find(v => v.id === id) || VERSOES[0];
 // as perguntas dos jogos usam a tradução em português de hoje; a leitura segue a escolha da pessoa
 const ATUAL = 'nbv', NOME_ATUAL = 'Nova Bíblia Viva';
 const textoDe = id => versao(id).fora ? PADRAO : versao(id).id;
-const linkNAA = (l, c, v) => `https://www.bible.com/pt/bible/1840/${l}.${c}${v ? '.' + v : ''}.NAA`;
+const linkFora = (f, l, c, v) => `https://www.bible.com/pt/bible/${f.fora}/${l}.${c}${v ? '.' + v : ''}.${f.id}`;
 
 let LIVROS = [], JOGOS = {}, PESSOAS = {};
 const porCod = {}, cache = {};
