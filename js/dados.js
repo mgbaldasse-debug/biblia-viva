@@ -6,7 +6,7 @@ const WEB = window.BV_WEB || null;
 const guarda = { ler(k, p) { try { return JSON.parse(localStorage.getItem(k)) ?? p; } catch { return p; } }, por(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* sem armazenamento */ } } };
 
 const VERSOES = [
-  { id: 'arc', n: 'Almeida (1911, ortografia atual)' }, { id: 'blivre', n: 'Bíblia Livre (2018)' }, { id: 'tp', n: 'Tradução Pública (feita com ajuda de IA)' },
+  { id: 'arc', n: 'Almeida (1911, ortografia atual)' }, { id: 'nbv', n: 'Nova Bíblia Viva (português de hoje)' }, { id: 'blivre', n: 'Bíblia Livre (2018)' }, { id: 'tp', n: 'Tradução Pública (feita com ajuda de IA)' },
   { id: 'NAA', n: 'NAA, Nova Almeida Atualizada (abre no YouVersion)', fora: 1 },
 ];
 const PADRAO = 'arc', versao = id => VERSOES.find(v => v.id === id) || VERSOES[0];
