@@ -1,7 +1,7 @@
 // Deslizar para o lado muda de aba: dedo na tela, dois dedos no touchpad, arrastar com o mouse no topo, setas do teclado ou as setas nas bordas.
 const DZ = { x: 0, y: 0, dx: 0, eixo: '', id: null, roda: 0, trava: 0, fim: 0 };
 const parado = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
-const vizinha = d => ABAS[ABAS.findIndex(x => x[0] === U.aba) + d];
+const vizinha = d => ABAS[ABAS.findIndex(x => x[0] === dona(U.aba)) + d];
 const TECLA = 'input,textarea,select,[contenteditable]';
 // quem rola de lado por conta própria (menu, prateleira, listas) fica com o gesto
 const temRolagem = e => { for (; e && e !== document.body; e = e.parentElement) if (e.scrollWidth > e.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(e).overflowX)) return true; return false; };

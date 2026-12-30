@@ -27,10 +27,10 @@
   const erro = e => { console.error(e); N.msg = ERRO[e?.code] || 'Não consegui agora. Tente de novo.'; N.bom = false; N.indo = false; pinta(); };
   const google = '<button type="button" class="ngo" data-n="google"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23 12.300c0-.8-.1-1.600-.2-2.300H12v4.400h6.200a5.300 5.300 0 01-2.300 3.500v2.900h3.700c2.200-2 3.400-5 3.400-8.500z"/><path fill="#34A853" d="M12 23.500c3.100 0 5.700-1 7.600-2.800l-3.700-2.900c-1 .7-2.300 1.100-3.900 1.100-3 0-5.500-2-6.400-4.700H1.800v3A11.500 11.500 0 0012 23.500z"/><path fill="#FBBC05" d="M5.600 14.200a6.900 6.900 0 010-4.400v-3H1.800a11.500 11.500 0 000 10.400z"/><path fill="#EA4335" d="M12 5.100c1.700 0 3.200.6 4.400 1.700l3.300-3.300A11.500 11.500 0 001.800 6.800l3.800 3C6.500 7.100 9 5.100 12 5.100z"/></svg>Entrar com o Google</button>';
   const TELAS = {
-    tenta: () => '<h1>Bíblia Viva</h1><p>Você já entrou, mas a internet não respondeu. Vou tentar de novo sozinho.</p><button class="ngv" data-n="denovo">Tentar agora</button>',
-    espera: () => '<h1>Bíblia Viva</h1><p>Abrindo…</p>',
-    config: () => '<h1>Bíblia Viva</h1><p>O banco de dados ainda não foi ligado. Falta colar a configuração do Firebase no arquivo firebase-config.js.</p>',
-    entrar: () => `<h1>Bíblia Viva</h1><p>Entre para ler, jogar e guardar tudo na sua conta.</p>${google}<form data-n="entra"><label>E-mail<input id="n-em" name="email" type="email" autocomplete="username" required value="${esc(ls.ler('bv-email'))}"></label><label>Senha<input name="password" id="n-se" type="password" autocomplete="current-password" required></label><button class="ngv">Entrar</button></form><div class="nli"><button data-n="vai:criar">Criar conta</button><button data-n="esqueci">Esqueci minha senha</button></div>`,
+    tenta: () => '<h1>Sem internet agora</h1><p>Você já entrou, mas a internet não respondeu. Vou tentar de novo sozinho.</p><button class="ngv" data-n="denovo">Tentar agora</button>',
+    espera: () => '<i class="efio"></i><p>Abrindo…</p>',
+    config: () => '<h1>Falta um passo</h1><p>O banco de dados ainda não foi ligado. Falta colar a configuração do Firebase no arquivo firebase-config.js.</p>',
+    entrar: () => `<h1>Entrar</h1><p>Entre para ler, jogar e guardar tudo na sua conta.</p>${google}<form data-n="entra"><label>E-mail<input id="n-em" name="email" type="email" autocomplete="username" required value="${esc(ls.ler('bv-email'))}"></label><label>Senha<input name="password" id="n-se" type="password" autocomplete="current-password" required></label><button class="ngv">Entrar</button></form><div class="nli"><button data-n="vai:criar">Criar conta</button><button data-n="esqueci">Esqueci minha senha</button></div>`,
     criar: () => `<h1>Criar conta</h1>${google}<form data-n="cria"><label>Seu nome<input id="n-no" autocomplete="name" maxlength="60" required></label><label>E-mail<input id="n-em" name="email" type="email" autocomplete="username" required></label><label>Senha, com 6 ou mais caracteres<input id="n-se" type="password" autocomplete="new-password" minlength="6" required></label>${aviso}<button class="ngv">Criar minha conta</button></form><div class="nli"><button data-n="vai:entrar">Já tenho conta</button></div>`,
     primeira: () => `<h1>Criar o grupo</h1><p>Esta é a primeira conta deste app. Ela vai cuidar do grupo: convidar pessoas e tirar itens do mural.</p><form data-n="funda"><label>Seu nome<input id="n-no" maxlength="60" required value="${esc(N.nome)}"></label><button class="ngv">Criar o grupo</button></form><div class="nli"><button data-n="sai">Usar outra conta</button></div>`,
     convite: () => `<h1>Código do convite</h1><p>Peça o código a quem convidou você, ou abra o link do convite.</p><form data-n="junta"><label>Seu nome<input id="n-no" maxlength="60" required value="${esc(N.nome)}"></label><label>Código<input id="n-co" maxlength="20" autocapitalize="characters" autocomplete="off" required value="${esc(ls.ler('bv-convite'))}"></label>${aviso}<button class="ngv">Entrar no grupo</button></form><div class="nli"><button data-n="sai">Usar outra conta</button></div>`,
@@ -38,9 +38,11 @@
   const aviso = '<label class="nch"><input type="checkbox" id="n-ok" required><span>Li o <button type="button" data-n="lgpd">aviso de dados</button> e concordo.</span></label>';
   const LGPD = '<h2>Aviso de dados</h2><p>O app guarda seu nome, e-mail e o que você faz aqui: pontos, níveis, capítulos lidos, grifos, anotações e o que publicar.</p><p><b>O grupo vê:</b> nome, personagem, pontos, níveis, último dia de uso, se você está on-line, mensagens do chat, mural, votos e as anotações que você compartilhar. <b>Só você vê</b>, dentro do app, as anotações privadas, os grifos e os capítulos lidos. Quem administra o banco no Firebase tem acesso técnico a ele.</p><p>Os dados ficam no Firebase, um serviço do Google, e servem só para o app funcionar. Você pode apagar tudo quando quiser, em Acessos.</p><button class="ngv" data-n="fechalgpd">Entendi</button>';
   function pinta() {
-    let e = $n('#entrada'); if (!e) { e = document.createElement('div'); e.id = 'entrada'; document.body.append(e); document.body.classList.add('fora'); }
+    let e = $n('#entrada'); if (!e) { e = document.createElement('div'); e.id = 'entrada'; e.innerHTML = `${window.BV_CENA || ''}<p class="ett" role="heading" aria-level="1" aria-label="Bíblia Viva">${[...'Bíblia Viva'].map((c, i) => c === ' ' ? ' ' : `<span aria-hidden="true" style="--d:${120 + i * 55}ms">${c}</span>`).join('')}</p><section class="ncx" aria-live="polite"></section><dialog id="nlg">${LGPD}</dialog>`; document.body.append(e); document.body.classList.add('fora'); }
+    e.classList.toggle('abre', N.tela === 'espera'); const cx = $n('#entrada .ncx');
     const v = Object.fromEntries([...e.querySelectorAll('input')].map(i => [i.id, i.type === 'checkbox' ? i.checked : i.value]));
-    e.innerHTML = `<div class="ncena" aria-hidden="true">${typeof CENA === 'object' && CENA.acessos ? CENA.acessos().split('<ul')[0] : ''}</div><section class="ncx" aria-live="polite">${TELAS[N.tela]()}${N.msg ? `<p class="nms${N.bom ? ' bom' : ''}" role="alert">${esc(N.msg)}</p>` : ''}</section><dialog id="nlg">${LGPD}</dialog>`;
+    if (cx.dataset.t !== N.tela) { cx.dataset.t = N.tela; cx.style.animation = 'none'; void cx.offsetWidth; cx.style.animation = ''; e.scrollTop = 0; }
+    cx.innerHTML = `${TELAS[N.tela]()}${N.msg ? `<p class="nms${N.bom ? ' bom' : ''}" role="alert">${esc(N.msg)}</p>` : ''}`;
     for (const k in v) { const i = document.getElementById(k); if (i && e.contains(i) && !(k === 'n-se')) i.type === 'checkbox' ? i.checked = v[k] : v[k] && (i.value = v[k]); }
     if (N.indo) e.querySelectorAll('.ncx button').forEach(b => { b.disabled = true; });
   }
@@ -73,7 +75,10 @@
     let primeira; const veio = new Promise(r => { primeira = r; });
     fb.onSnapshot(fb.collection(N.bd, 'membros'), q => { const antes = JSON.stringify(N.membros); N.membros = Object.fromEntries(q.docs.map(d => [d.id, d.data()])); primeira(); if (!q.metadata.fromCache && !N.membros[N.eu.uid]) return void sai(); const outro = antes !== JSON.stringify(N.membros); nomear().then(n => (n || outro) && G.pronto && G.mudou('pontos')); }, async () => { primeira(); try { const m = await troca(fb.getDoc(ref('membros/' + N.eu.uid))); if (!m.exists() && !m.metadata.fromCache) sai(); } catch { /* sem internet: segue com a cópia daqui */ } });
     await Promise.race([veio, new Promise(r => setTimeout(r, 4000))]);
-    $n('#entrada')?.remove(); document.body.classList.remove('fora'); entrou();
+    entrou();
+    // dá tempo de a cena se levantar; enquanto isso o app já carrega por trás
+    const e = $n('#entrada'), calmo = matchMedia('(prefers-reduced-motion:reduce)').matches; if (!e) return; vai('espera');
+    await new Promise(r => setTimeout(r, calmo ? 0 : Math.max(0, 2300 - performance.now()))); document.body.classList.remove('fora'); e.classList.add('sai'); setTimeout(() => e.remove(), calmo ? 0 : 480);
   }
   const sai = async () => { ls.por('bv-membro', ''); ls.por('bv-email', ''); try { await N.fb.signOut(N.auth); } catch { /* segue */ } location.reload(); };
 
@@ -126,7 +131,7 @@
   ['pointerdown', 'keydown'].forEach(k => addEventListener(k, () => { VS.toque = Date.now(); }, true)); setInterval(confere, 3e5); setInterval(troca1, 2e4);
 
   (async () => {
-    if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r)); pinta();
+    pinta(); if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r));
     if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
     let cfg; try { cfg = (await import('./firebase-config.js')).default; } catch (e) { console.error(e); } if (!cfg?.apiKey) return vai('config');
     try {

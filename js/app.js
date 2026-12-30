@@ -9,7 +9,10 @@ const I = {
   sol: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', lua: 'M20 14A8 8 0 0110 4a8 8 0 1010 10z', x: 'M5 5l14 14M19 5L5 19',
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
-const ABAS = [['inicio', 'Home'], ['devocional', 'Devocional'], ['ler', 'Ler'], ['estudar', 'Estudar'], ['tempo', 'Tempo'], ['mapa', 'Mapa'], ['apostolos', 'Apóstolos'], ['jogar', 'Jogar'], ['ranking', 'Ranking'], ['mural', 'Mural'], ['chat', 'Chat'], ['acessos', 'Acessos']];
+const ABAS = [['inicio', 'Home'], ['devocional', 'Devocional'], ['ler', 'Ler'], ['estudar', 'Estudar'], ['tempo', 'Tempo'], ['apostolos', 'Apóstolos'], ['jogar', 'Jogar'], ['ranking', 'Ranking'], ['mural', 'Mural'], ['chat', 'Chat'], ['acessos', 'Acessos']];
+// o mapa mora dentro da aba Tempo
+const dona = a => a === 'mapa' ? 'tempo' : a;
+const tempoMapa = a => `<div class="tmp" role="group" aria-label="Tempo">${[['tempo', 'Linha do tempo'], ['mapa', 'Mapa']].map(x => `<a href="#${x[0]}"${x[0] === a ? ' aria-current="page"' : ''}>${ic(x[0])}${x[1]}</a>`).join('')}</div>`;
 const CORG = VIDRO;
 const TONS = ['#ff4b8b', '#8a5cf2', '#ff7d68', '#7080f5', '#c552dd', '#f7b765'];
 const U = { aba: 'inicio', sel: [], livro: null, filtro: '', tempo: 'personagens', apo: null, rk: 'sem', mu: 'todos', busca: '', nota: null, nv: 'minhas', sp: { estado: '', res: null }, campos: {} };
@@ -68,7 +71,7 @@ ${t2 ? `<div class="duas txt" id="txt" style="--fs:${P.fs}px"><h3>${versao(tv).n
     const per = `<div class="st" style="gap:0">${PESSOAS.eras.map((e, i) => `<section class="era" style="--c:${cores[i]}"><i></i><div><h2>${h(e.n)}</h2><p style="margin:5px 0 8px">${h(e.m)} ${e.v.map(botRef).join('')}</p><p class="mute">Livros que contam ou falam a esta época:</p><p>${e.l.map(c => `<button class="ref" data-a="livro:${c}">${porCod[c].n}</button>`).join('')}</p><div class="pe">${e.p.map(p => `<article><h3>${h(p.n)}</h3><p>${h(p.t)}</p>${p.v.map(botRef).join('')}</article>`).join('')}</div></div></section>`).join('')}</div><p class="av1">Jó e Joel não aparecem em um período porque o texto desses livros não diz em que época os fatos aconteceram.</p>`;
     const cr = [...LIVROS].sort((a, b) => a.ano - b.ano), x = a => (a + 1450) / 1550;
     const liv = `<p class="av1" style="margin-bottom:16px">A Bíblia quase nunca informa a data em que um livro foi escrito. Estas datas são estimativas da tradição e de estudiosos, e várias são debatidas. Alguns livros dão marcos no próprio texto, como ${botRef('HAG 1:1')}</p><div class="reg">${cr.map(l => `<button data-a="livro:${l.c}" style="--x:${Math.max(0, Math.min(1, x(l.ano))).toFixed(3)};--c:${CORG[l.g]}">${l.n}<span></span><em>${l.c === 'JOB' || l.c === 'JOL' ? 'incerta' : `c. ${Math.abs(l.ano)} ${l.ano < 0 ? 'a.C.' : 'd.C.'}`}</em></button>`).join('')}</div>`;
-    return `<div class="topo"><h1>Linha do tempo</h1><p>Os personagens seguem a ordem do relato bíblico, com as idades e os anos que o próprio texto informa. Toque em uma cena para ir até a época.</p></div><div class="chips" style="margin-bottom:22px">${[['personagens', 'Personagens e épocas'], ['livros', 'Quando os livros foram escritos']].map(o => `<button data-a="tempo:${o[0]}" aria-pressed="${U.tempo === o[0]}">${o[1]}</button>`).join('')}</div>${U.tempo === 'livros' ? liv : per}`;
+    return `${tempoMapa('tempo')}<div class="topo"><h1>Linha do tempo</h1><p>Os personagens seguem a ordem do relato bíblico, com as idades e os anos que o próprio texto informa. Toque em uma cena para ir até a época.</p></div><div class="chips" style="margin-bottom:22px">${[['personagens', 'Personagens e épocas'], ['livros', 'Quando os livros foram escritos']].map(o => `<button data-a="tempo:${o[0]}" aria-pressed="${U.tempo === o[0]}">${o[1]}</button>`).join('')}</div>${U.tempo === 'livros' ? liv : per}`;
   },
 
   async apostolos() {
@@ -229,7 +232,7 @@ ${r !== null ? `<section class="ex ${certa ? 'sim' : 'nao'}" id="ex"><h3>${certa
 let vez = 0;
 const campos = () => { $$('input[id],textarea[id]', tela).forEach(e => { if (e.id[0] === 'i') U.campos[e.id] = e.value; }); $$('input[id],textarea[id]', dlg).forEach(e => U.campos[e.id] = e.type === 'checkbox' ? e.checked : e.value); };
 async function desenhar(topo) {
-  const n = ++vez, a = ABAS.some(x => x[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'inicio', outra = a !== U.aba; campos();
+  const n = ++vez, a = location.hash === '#mapa' || ABAS.some(x => x[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'inicio', outra = a !== U.aba; campos();
   U.aba = a; if (a !== 'jogar') document.body.dataset.jogo = ''; if (outra) { U.sel = []; }
   let t; try { t = await TELAS[a](); } catch (e) { console.error(e); t = '<div class="vz st" style="justify-items:center"><p>Não consegui carregar esta parte. Verifique a internet.</p><button class="b" data-a="denovo">Tentar de novo</button></div>'; }
   if (n !== vez) return;
@@ -237,7 +240,7 @@ async function desenhar(topo) {
   tela.className = a === 'inicio' ? 'cheio' : ''; tela.innerHTML = t; $('.topo', tela)?.insertAdjacentHTML('beforeend', cena(a, { ranking: 'corrida', mural: 'varal', louvor: 'palco', chat: 'roda', mapa: 'atlas' }[a] || '')); if (COR_ABA[a]) { tela.style.setProperty('--f', COR_ABA[a][0]); tela.style.setProperty('--t', COR_ABA[a][1]); } if (a === 'estudar' && !U.livro) { esCentra(true); ES.ate = Math.max(ES.ate, Date.now() + 4500); } if (a === 'inicio') { mostraVidro(P.ondeL, true); if (BZ.r) luzBusca(); };
   $$('input[id],textarea[id]', tela).forEach(e => { if (U.campos[e.id] && !['i-filtro', 'i-busca'].includes(e.id)) e.value = U.campos[e.id]; });
   if (fid && $('#' + fid)) { const e = $('#' + fid); e.focus({ preventScroll: true }); try { e.setSelectionRange(ss, ss); } catch { /* tipo sem seleção */ } }
-  $('#dock').innerHTML = ABAS.map(([k, nn]) => `<a href="#${k}"${k === a ? ' aria-current="page"' : ''}>${ic(k)}${nn}</a>`).join('');
+  $('#dock').innerHTML = ABAS.map(([k, nn]) => `<a href="#${k}"${k === dona(a) ? ' aria-current="page"' : ''}>${ic(k)}${nn}</a>`).join('');
   if (outra || U.primeira === undefined) { U.primeira = 1; const at = $('#dock [aria-current]'); if (at) { const d = $('#dock'); d.scrollLeft = at.offsetLeft - d.clientWidth / 2 + at.offsetWidth / 2; } }
   bordas(); recados(); chDepois(); mpLiga(); $('#bt-eu').innerHTML = avatarSVG(eu().av, false) + `<span>${h(meuNome().split(' ')[0] || 'Meu perfil')}</span>`;
   mostrarBarra(); if (topo || U.topo) { U.topo = 0; scrollTo(0, 0); }
@@ -455,7 +458,7 @@ async function iniciar(est) {
   if (est?.campos) { U.campos = est.campos; Q = est.Q || null; Object.assign(U, est.u || {}); }
   pintaModo(); $('#gato').innerHTML = GATO; $('#gato').hidden = !P.bichos;
   $('#gato').onclick = () => pegaBicho(GATINHO, 'gato');
-  try { let j; [LIVROS, JOGOS, PESSOAS] = await Promise.all(['data/livros.json', 'data/jogos.json', 'data/pessoas.json'].map(pega)); LIVROS.forEach(l => porCod[l.c] = l); }
+  try { let j; [LIVROS, JOGOS, PESSOAS] = await Promise.all(['data/livros.json', 'data/jogos.json', 'data/pessoas.json'].map(pega)); LIVROS.forEach(l => porCod[l.c] = l); if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r)); }
   catch { tela.innerHTML = '<div class="vz st" style="justify-items:center"><p>Não consegui abrir a Bíblia. Verifique a internet.</p></div>'; tela.firstChild.insertAdjacentHTML('beforeend', '<button class="b" id="re">Tentar de novo</button>'); $('#re').onclick = () => iniciar(); return; }
   await desenhar(); Bichos.iniciar($('#palco'), pegaBicho); Bichos.ligar(P.bichos);
   if (est?.nota) { U.nota = est.nota; notas(); }

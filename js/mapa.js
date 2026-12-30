@@ -53,7 +53,7 @@ TELAS.mapa = async () => {
   MP.d ||= await pega('data/mapa.json');
   if (!MP.p.t) for (const k of 'tlr') MP.p[k] = new Path2D(MP.d.g[k]);
   const r = mpJ().p[MP.i]; if (r) MP.vs = await versos(r.r);
-  return `<div class="topo"><h1>Mapa da Bíblia</h1><p>Escolha uma viagem e siga o caminho. Em cada lugar, veja o que aconteceu ali.</p></div>
+  return `${tempoMapa('mapa')}<div class="topo"><h1>Mapa da Bíblia</h1><p>Escolha uma viagem e siga o caminho. Em cada lugar, veja o que aconteceu ali.</p></div>
 <section class="card st mpl" id="mp-l">${mpLista()}</section><p class="mute mpr">A costa, os rios e os lagos são os de hoje. Cada parada diz se o local é conhecido ou se ainda é incerto.</p>`;
 };
 const mpLista = () => { const j = mpJ(); return `<h2>${h(j.n)}: as paradas</h2><p class="mute">${h(j.d)}</p><ol>${j.p.map((p, i) => `<li><button data-a="mpvai:${i}"${i === MP.i ? ' aria-current="step"' : ''}><i>${mpDes(p.i)}</i><span><b>${i + 1}. ${h(p.n)}</b><small>${h(nomeRef(p.r))}</small></span></button></li>`).join('')}</ol>`; };
