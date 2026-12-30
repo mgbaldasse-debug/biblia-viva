@@ -67,7 +67,7 @@
 "Virou vinho",
 "Secou para sempre"
 ],
-"x": "O SENHOR fez o mar recuar com um forte vento, e Israel passou pelo meio em seco. Depois as águas voltaram.",
+"x": "O Senhor fez o mar recuar com um forte vento, e Israel passou pelo meio em seco. Depois as águas voltaram.",
 "v": "EXO 14:21-22"
 },
 {
@@ -95,21 +95,21 @@
 "A torre de Babel",
 "O palácio"
 ],
-"x": "No sétimo dia, ao som das trombetas e do grito do povo, a muralha caiu.",
+"x": "No sétimo dia, ao som das cornetas e do grito do povo, a muralha caiu.",
 "v": "JOS 6:20"
 },
 {
 "id": "q008",
 "d": 1,
 "b": "JDG",
-"q": "Qual era o segredo da consagração de Sansão, que ele contou a Dalila?",
+"q": "Que segredo da sua força Sansão contou a Dalila?",
 "r": "O cabelo nunca cortado",
 "e": [
 "Uma espada especial",
 "Um manto",
 "Um anel"
 ],
-"x": "Sansão era nazireu desde o ventre, e o cabelo era o sinal dessa consagração. A força vinha do SENHOR.",
+"x": "Sansão era nazireu, separado para Deus desde antes de nascer, e o cabelo era o sinal disso. A força vinha do Senhor.",
 "v": "JDG 16:17"
 },
 {
@@ -123,7 +123,7 @@
 "Um arco",
 "Uma armadilha"
 ],
-"x": "Davi recusou a armadura de Saul e venceu com uma funda e uma pedra, em nome do SENHOR.",
+"x": "Davi recusou a armadura de Saul e venceu com uma funda e uma pedra, em nome do Senhor.",
 "v": "1SA 17:49-50"
 },
 {
@@ -137,7 +137,7 @@
 "Em um poço seco",
 "No mar"
 ],
-"x": "Daniel manteve suas orações apesar do decreto do rei, e Deus fechou a boca dos leões. A fornalha foi com os seus três amigos.",
+"x": "Daniel manteve suas orações apesar da ordem do rei, e Deus fechou a boca dos leões. A fornalha foi com os seus três amigos.",
 "v": "DAN 6:16"
 },
 {
@@ -151,14 +151,14 @@
 "Um dragão",
 "Um leão"
 ],
-"x": "O SENHOR preparou um grande peixe, e Jonas ficou nele três dias e três noites.",
+"x": "O Senhor preparou um grande peixe, e Jonas ficou nele três dias e três noites.",
 "v": "JON 1:17"
 },
 {
 "id": "q012",
 "d": 1,
 "b": "PSA",
-"q": "Complete o Salmo 23: “O SENHOR é o meu...”",
+"q": "Complete o Salmo 23: “O Senhor é o meu...”",
 "r": "pastor",
 "e": [
 "rei",
@@ -179,7 +179,7 @@
 "Jerusalém",
 "Cafarnaum"
 ],
-"x": "José e Maria foram a Belém por causa do recenseamento, e ali Jesus nasceu. Ele cresceu em Nazaré.",
+"x": "José e Maria foram a Belém por causa da contagem do povo (o recenseamento), e ali Jesus nasceu. Ele cresceu em Nazaré.",
 "v": "LUK 2:4-7"
 },
 {
@@ -285,13 +285,13 @@
 "d": 1,
 "b": "MAT",
 "q": "Em que dia as mulheres encontraram o túmulo vazio?",
-"r": "No primeiro dia da semana",
+"r": "No domingo, o primeiro dia da semana",
 "e": [
 "No sábado",
 "Na sexta-feira",
 "No quinto dia"
 ],
-"x": "Passado o sábado, ao amanhecer do primeiro dia da semana, o anjo anunciou: ele ressuscitou.",
+"x": "Depois do sábado, ao amanhecer do domingo, o anjo anunciou: ele ressuscitou.",
 "v": "MAT 28:1-6"
 },
 {
@@ -368,8 +368,8 @@
 "id": "q027",
 "d": 1,
 "b": "PRO",
-"q": "Segundo Provérbios, qual é o princípio da sabedoria?",
-"r": "O temor do SENHOR",
+"q": "Segundo Provérbios, qual é a chave da sabedoria?",
+"r": "O temor do Senhor",
 "e": [
 "A idade",
 "O estudo",
@@ -383,13 +383,13 @@
 "d": 1,
 "b": "1JN",
 "q": "Complete: “Deus é...”, segundo 1 João 4:8.",
-"r": "caridade",
+"r": "amor",
 "e": [
 "força",
 "vento",
 "silêncio"
 ],
-"x": "João conclui que quem não ama não conhece a Deus. “Caridade” é a palavra da Almeida de 1911 para amor.",
+"x": "João conclui que quem não ama não conhece a Deus.",
 "v": "1JN 4:8"
 },
 {
@@ -410,14 +410,14 @@
 "id": "q030",
 "d": 2,
 "b": "GEN",
-"q": "Por que Esaú vendeu o direito de primogenitura?",
+"q": "Pelo que Esaú trocou os seus direitos de filho mais velho?",
 "r": "Por um prato de lentilhas",
 "e": [
 "Por trinta moedas",
 "Por um rebanho",
 "Por um manto"
 ],
-"x": "Esaú chegou faminto do campo e trocou o direito por pão e lentilhas.",
+"x": "Esaú chegou faminto do campo e trocou os seus direitos por pão e lentilhas.",
 "v": "GEN 25:31-34"
 },
 {
@@ -439,13 +439,13 @@
 "d": 2,
 "b": "EXO",
 "q": "Onde Deus falou com Moisés pela primeira vez?",
-"r": "Na sarça ardente",
+"r": "Em um arbusto em chamas, a sarça",
 "e": [
 "No mar Vermelho",
 "No palácio do faraó",
 "No rio Jordão"
 ],
-"x": "Moisés viu uma sarça que ardia sem se consumir, no monte Horebe.",
+"x": "Moisés viu um arbusto (a sarça) em chamas que o fogo não queimava, no monte Horebe.",
 "v": "EXO 3:1-4"
 },
 {
@@ -453,41 +453,41 @@
 "d": 2,
 "b": "EXO",
 "q": "Qual foi a última praga do Egito?",
-"r": "A morte dos primogênitos",
+"r": "A morte dos filhos mais velhos",
 "e": [
 "As trevas",
 "Os gafanhotos",
 "O sangue no Nilo"
 ],
-"x": "Foi a décima praga. Nas casas marcadas com o sangue do cordeiro, o destruidor não entrou.",
+"x": "Foi a décima praga. Nas casas marcadas com o sangue do cordeiro, a praga não entrou.",
 "v": "EXO 12:12-13"
 },
 {
 "id": "q034",
 "d": 2,
 "b": "NUM",
-"q": "Quais espias confiaram que Deus daria a terra?",
+"q": "Quais espiões confiaram que Deus daria a terra?",
 "r": "Josué e Calebe",
 "e": [
 "Moisés e Arão",
 "Davi e Jônatas",
 "Gideão e Baraque"
 ],
-"x": "Dos doze espias, só Josué e Calebe animaram o povo a confiar.",
+"x": "Dos doze espiões, só Josué e Calebe animaram o povo a confiar.",
 "v": "NUM 14:6-9"
 },
 {
 "id": "q035",
 "d": 2,
 "b": "JOS",
-"q": "Quem escondeu os espias em Jericó?",
+"q": "Quem escondeu os espiões em Jericó?",
 "r": "Raabe",
 "e": [
 "Rute",
 "Débora",
 "Ana"
 ],
-"x": "Raabe escondeu os espias no terraço e pediu misericórdia para a sua família.",
+"x": "Raabe escondeu os espiões no terraço e pediu misericórdia para a sua família.",
 "v": "JOS 2:3-6"
 },
 {
@@ -501,19 +501,19 @@
 "32.000",
 "12"
 ],
-"x": "Deus reduziu o exército de 32 mil para 300, para que Israel não se gloriasse.",
+"x": "Deus reduziu o exército de 32 mil para 300, para que Israel não se orgulhasse da vitória.",
 "v": "JDG 7:6-7"
 },
 {
 "id": "q037",
 "d": 2,
 "b": "RUT",
-"q": "Quem disse “o teu povo é o meu povo, e o teu Deus é o meu Deus”?",
+"q": "Quem disse “O seu povo será o meu povo e o seu Deus será o meu Deus”?",
 "r": "Rute, a Noemi",
 "e": [
 "Orfa, a Noemi",
 "Sara, a Abraão",
-"Ester, a Mardoqueu"
+"Ester, a Mordecai"
 ],
 "x": "Rute escolheu ficar com a sogra Noemi e seguir o Deus de Israel. Orfa voltou para Moabe.",
 "v": "RUT 1:16"
@@ -529,7 +529,7 @@
 "Isabel",
 "Miriã"
 ],
-"x": "Ana prometeu dedicar o filho ao SENHOR. Penina era a outra esposa de Elcana.",
+"x": "Ana prometeu dedicar o filho ao Senhor. Penina era a outra esposa de Elcana.",
 "v": "1SA 1:11-20"
 },
 {
@@ -537,7 +537,7 @@
 "d": 2,
 "b": "1KI",
 "q": "O que Salomão pediu a Deus?",
-"r": "Um coração entendido para julgar o povo",
+"r": "Sabedoria para governar o povo",
 "e": [
 "Vida longa",
 "Riquezas",
@@ -557,7 +557,7 @@
 "Isaías",
 "Natã"
 ],
-"x": "Fogo do SENHOR caiu sobre o altar encharcado, e o povo reconheceu que o SENHOR é Deus.",
+"x": "Fogo do Senhor caiu sobre o altar encharcado, e o povo reconheceu que o Senhor é Deus.",
 "v": "1KI 18:36-39"
 },
 {
@@ -581,11 +581,11 @@
 "q": "Quem planejou destruir os judeus no tempo de Ester?",
 "r": "Hamã",
 "e": [
-"Mardoqueu",
-"Assuero",
+"Mordecai",
+"Xerxes",
 "Dario"
 ],
-"x": "Hamã se irritou porque Mardoqueu não se curvava diante dele.",
+"x": "Hamã se irritou porque Mordecai não se curvava diante dele.",
 "v": "EST 3:5-6"
 },
 {
@@ -747,34 +747,34 @@
 "d": 2,
 "b": "GAL",
 "q": "Qual destes faz parte do fruto do Espírito?",
-"r": "Temperança",
+"r": "Domínio próprio",
 "e": [
 "Riqueza",
 "Fama",
 "Coragem militar"
 ],
-"x": "A lista tem caridade (amor), gozo (alegria), paz, longanimidade, benignidade, bondade, fé, mansidão e temperança (domínio próprio).",
+"x": "A lista tem amor, alegria, paz, paciência, retidão, bondade, fidelidade, mansidão e domínio próprio.",
 "v": "GAL 5:22-23"
 },
 {
 "id": "q055",
 "d": 2,
 "b": "1CO",
-"q": "Entre a fé, a esperança e a caridade, qual é a maior?",
-"r": "A caridade",
+"q": "Entre a fé, a esperança e o amor, qual é a maior?",
+"r": "O amor",
 "e": [
 "A fé",
 "A esperança",
-"São todas iguais"
+"São todos iguais"
 ],
-"x": "Paulo encerra o capítulo 13 dizendo que a maior delas é a caridade, a palavra da Almeida de 1911 para amor.",
+"x": "Paulo encerra o capítulo 13 dizendo que a maior delas é o amor.",
 "v": "1CO 13:13"
 },
 {
 "id": "q056",
 "d": 2,
 "b": "PSA",
-"q": "Segundo o Salmo 119, o que é lâmpada para os pés?",
+"q": "Segundo o Salmo 119, o que é a lâmpada que ilumina o caminho?",
 "r": "A palavra de Deus",
 "e": [
 "A lua",
@@ -837,21 +837,21 @@
 "Nadabe e Abiú",
 "Eldade e Medade"
 ],
-"x": "Quando Moisés erguia as mãos, Israel prevalecia. Josué estava na batalha.",
+"x": "Quando Moisés erguia as mãos, Israel vencia. Josué estava na batalha.",
 "v": "EXO 17:12"
 },
 {
 "id": "q061",
 "d": 3,
 "b": "LEV",
-"q": "Em que dia do ano o sumo sacerdote fazia expiação por todo o povo?",
+"q": "Em que dia do ano o sumo sacerdote oferecia o sacrifício pelos pecados de todo o povo?",
 "r": "No Dia da Expiação, décimo dia do sétimo mês",
 "e": [
 "Na Páscoa",
 "No primeiro dia do ano",
 "Em Pentecostes"
 ],
-"x": "Uma vez por ano, no décimo dia do sétimo mês, fazia-se expiação pelos pecados.",
+"x": "Uma vez por ano, no décimo dia do sétimo mês, era feito o sacrifício pelos pecados. Também é chamado de Dia do Perdão.",
 "v": "LEV 16:29-30"
 },
 {
@@ -865,7 +865,7 @@
 "Uma árvore",
 "Um corvo"
 ],
-"x": "O SENHOR abriu a boca da jumenta, que via o anjo que Balaão não via.",
+"x": "O Senhor abriu a boca da jumenta, que via o anjo que Balaão não via.",
 "v": "NUM 22:28-31"
 },
 {
@@ -886,14 +886,14 @@
 "id": "q064",
 "d": 3,
 "b": "JDG",
-"q": "Que juíza julgava Israel debaixo de uma palmeira?",
+"q": "Que juíza atendia o povo de Israel debaixo de uma palmeira?",
 "r": "Débora",
 "e": [
 "Jael",
 "Hulda",
 "Miriã"
 ],
-"x": "Débora era profetisa e o povo subia a ela para julgamento. Jael foi quem matou Sísera.",
+"x": "Débora era profetisa e o povo a procurava para resolver as suas questões. Jael foi quem matou Sísera.",
 "v": "JDG 4:4-5"
 },
 {
@@ -921,7 +921,7 @@
 "Samuel",
 "Elias"
 ],
-"x": "Natã contou a história do rico que tomou a cordeira do pobre e disse a Davi: tu és esse homem.",
+"x": "Natã contou a história do rico que tomou a cordeira do pobre e disse a Davi que ele era o homem rico da história.",
 "v": "2SA 12:1-7"
 },
 {
@@ -991,14 +991,14 @@
 "Sem, Cam e Jafé",
 "Hofni, Fineias e Eli"
 ],
-"x": "Eles vieram consolar Jó e ficaram sete dias em silêncio. Eliú só fala no capítulo 32. Na Almeida: Elifaz, Bildade e Sofar.",
+"x": "Eles vieram consolar Jó e ficaram sete dias em silêncio. Eliú só fala no capítulo 32.",
 "v": "JOB 2:11-13"
 },
 {
 "id": "q072",
 "d": 3,
 "b": "PSA",
-"q": "Que salmo Jesus cita na cruz: “Deus meu, por que me desamparaste?”",
+"q": "Que salmo Jesus cita na cruz: “Meu Deus, por que me abandonou?”",
 "r": "Salmo 22",
 "e": [
 "Salmo 23",
@@ -1040,7 +1040,7 @@
 "id": "q075",
 "d": 3,
 "b": "JER",
-"q": "Que ilustração Deus usou com Jeremias na casa do artesão?",
+"q": "Que exemplo Deus mostrou a Jeremias para falar do seu povo?",
 "r": "O oleiro e o barro",
 "e": [
 "O ferreiro e a espada",
@@ -1069,7 +1069,7 @@
 "d": 3,
 "b": "DAN",
 "q": "O que a mão escreveu na parede no banquete de Belsazar?",
-"r": "Mene, Mene, Tequel, Ufarsim",
+"r": "Mene, Mene, Tequel, Parsim",
 "e": [
 "Eloí, Eloí, lamá sabactâni",
 "Talita cumi",
@@ -1152,7 +1152,7 @@
 "id": "q083",
 "d": 3,
 "b": "ACT",
-"q": "Quem foi o primeiro mártir cristão citado em Atos?",
+"q": "Quem é o primeiro cristão morto por causa da fé no livro de Atos?",
 "r": "Estêvão",
 "e": [
 "Tiago",
@@ -1166,14 +1166,14 @@
 "id": "q084",
 "d": 3,
 "b": "ACT",
-"q": "O que vendia Lídia, a primeira convertida em Filipos?",
-"r": "Púrpura",
+"q": "O que Lídia vendia quando conheceu Paulo em Filipos?",
+"r": "Tecido de púrpura",
 "e": [
 "Pão",
 "Tendas",
 "Perfumes"
 ],
-"x": "Lídia, de Tiatira, vendia tecidos de púrpura. As tendas eram o ofício de Paulo, Áquila e Priscila.",
+"x": "Lídia, de Tiatira, vendia tecido de púrpura. As tendas eram o ofício de Paulo, Áquila e Priscila.",
 "v": "ACT 16:14-15"
 },
 {
@@ -1187,7 +1187,7 @@
 "A pobreza",
 "O exílio"
 ],
-"x": "Em contraste, o dom gratuito de Deus é a vida eterna em Cristo Jesus.",
+"x": "Em contraste, a dádiva gratuita de Deus é a vida eterna em Cristo Jesus.",
 "v": "ROM 6:23"
 },
 {
@@ -1195,7 +1195,7 @@
 "d": 3,
 "b": "HEB",
 "q": "Como Hebreus 11:1 define a fé?",
-"r": "O firme fundamento do que se espera e a prova do que não se vê",
+"r": "A certeza do que esperamos e a prova do que não vemos",
 "e": [
 "Um sentimento passageiro",
 "O esforço de cumprir regras",
@@ -1215,7 +1215,7 @@
 "A mão",
 "O coração"
 ],
-"x": "Uma palavra pode incendiar como uma fagulha em um bosque.",
+"x": "Uma palavra pode incendiar como uma fagulha em uma floresta.",
 "v": "JAS 3:5-6"
 },
 {
@@ -1250,14 +1250,14 @@
 "id": "q090",
 "d": 4,
 "b": "GEN",
-"q": "Que nome recebeu o lugar onde Deus proveu um carneiro no lugar de Isaque?",
-"r": "O SENHOR proverá",
+"q": "Que nome recebeu o lugar onde Deus deu um carneiro para o sacrifício no lugar de Isaque?",
+"r": "O Senhor proverá",
 "e": [
 "Betel",
 "Peniel",
 "Ebenézer"
 ],
-"x": "Abraão chamou o lugar de O SENHOR proverá (Jeová-Jiré). Betel e Peniel são da história de Jacó.",
+"x": "Abraão chamou o lugar de O Senhor proverá (Jeová-Jiré). Betel e Peniel são da história de Jacó.",
 "v": "GEN 22:13-14"
 },
 {
@@ -1278,14 +1278,14 @@
 "id": "q092",
 "d": 4,
 "b": "LEV",
-"q": "Quais filhos de Arão ofereceram fogo estranho?",
+"q": "Quais filhos de Arão levaram a Deus um fogo que ele não havia ordenado?",
 "r": "Nadabe e Abiú",
 "e": [
 "Eleazar e Itamar",
 "Hofni e Fineias",
 "Datã e Abirão"
 ],
-"x": "Eles ofereceram o que Deus não havia ordenado e morreram diante do SENHOR. Na Almeida: Nadabe e Abihu.",
+"x": "Eles desobedeceram à ordem de Deus e morreram diante do Senhor.",
 "v": "LEV 10:1-2"
 },
 {
@@ -1299,7 +1299,7 @@
 "As filhas de Jetro",
 "As filhas de Filipe"
 ],
-"x": "Deus deu razão a elas, e a lei de herança mudou em Israel. Na Almeida: Selofade.",
+"x": "Deus deu razão a elas, e a lei de herança mudou em Israel.",
 "v": "NUM 27:1-7"
 },
 {
@@ -1320,7 +1320,7 @@
 "id": "q095",
 "d": 4,
 "b": "JDG",
-"q": "Que juiz fez um voto precipitado antes da batalha contra Amom?",
+"q": "Que juiz fez uma promessa sem pensar antes da batalha contra Amom?",
 "r": "Jefté",
 "e": [
 "Eúde",
@@ -1348,21 +1348,21 @@
 "id": "q097",
 "d": 4,
 "b": "1SA",
-"q": "Qual foi o nome dado à pedra que significa “até aqui nos ajudou o SENHOR”?",
+"q": "Qual foi o nome dado à pedra que significa “Até aqui o Senhor nos ajudou”?",
 "r": "Ebenézer",
 "e": [
 "Betel",
 "Mispá",
 "Gilgal"
 ],
-"x": "Samuel ergueu a pedra depois da vitória sobre os filisteus. Na Almeida: Eben-ezer.",
+"x": "Samuel ergueu a pedra depois da vitória sobre os filisteus.",
 "v": "1SA 7:12"
 },
 {
 "id": "q098",
 "d": 4,
 "b": "2SA",
-"q": "Quem era o filho de Jônatas, coxo dos pés, que comia à mesa de Davi?",
+"q": "Que filho de Jônatas não podia andar bem e comia à mesa de Davi?",
 "r": "Mefibosete",
 "e": [
 "Ziba",
@@ -1376,7 +1376,7 @@
 "id": "q099",
 "d": 4,
 "b": "1KI",
-"q": "Quem alimentou Elias junto ao ribeiro de Querite?",
+"q": "Quem alimentou Elias junto ao córrego de Querite?",
 "r": "Corvos",
 "e": [
 "Pombas",
@@ -1421,11 +1421,11 @@
 "q": "Que rei da Pérsia autorizou os judeus a reconstruir o templo?",
 "r": "Ciro",
 "e": [
-"Assuero",
+"Xerxes",
 "Artaxerxes",
 "Belsazar"
 ],
-"x": "O decreto é do primeiro ano de Ciro, cumprindo a palavra de Jeremias.",
+"x": "A ordem é do primeiro ano de Ciro, cumprindo a palavra de Jeremias.",
 "v": "EZR 1:1-3"
 },
 {
@@ -1439,35 +1439,35 @@
 "Páscoa",
 "Dedicação"
 ],
-"x": "O nome vem de “pur”, a sorte lançada por Hamã.",
+"x": "O nome vem de “pur”, o sorteio que Hamã fez para escolher o dia.",
 "v": "EST 9:24-26"
 },
 {
 "id": "q104",
 "d": 4,
 "b": "ISA",
-"q": "Que rei Isaías chama pelo nome como ungido para libertar os exilados?",
+"q": "Que rei de outro povo Isaías chama pelo nome como escolhido por Deus?",
 "r": "Ciro",
 "e": [
 "Dario",
 "Ezequias",
 "Davi"
 ],
-"x": "Isaías 45 chama o persa Ciro de ungido do SENHOR para aquela tarefa.",
+"x": "Isaías 45 diz que Deus escolheu Ciro, rei da Pérsia, que depois deixou os judeus voltarem.",
 "v": "ISA 45:1"
 },
 {
 "id": "q105",
 "d": 4,
 "b": "JER",
-"q": "Quem era o escriba de Jeremias?",
+"q": "Quem escrevia o que Jeremias ditava?",
 "r": "Baruque",
 "e": [
 "Esdras",
 "Safã",
 "Tércio"
 ],
-"x": "Baruque escrevia o que Jeremias ditava. Tércio escreveu Romanos por Paulo.",
+"x": "Baruque escreveu em um rolo as palavras que Jeremias recebeu de Deus. Tércio escreveu Romanos por Paulo.",
 "v": "JER 36:4"
 },
 {
@@ -1503,7 +1503,7 @@
 "d": 4,
 "b": "ZEC",
 "q": "O que Deus diz a Zorobabel sobre como a obra seria feita?",
-"r": "Não por força, mas pelo meu Espírito",
+"r": "Não pela força, mas pelo meu Espírito",
 "e": [
 "Com muitos cavalos",
 "Com a ajuda do Egito",
@@ -1537,7 +1537,7 @@
 "Zaqueu",
 "Jairo"
 ],
-"x": "Bartimeu, filho de Timeu, clamou pelo Filho de Davi. Malco teve a orelha ferida no Getsêmani.",
+"x": "Bartimeu, filho de Timeu, gritou pelo “Filho de Davi”. Malco teve a orelha ferida no Getsêmani.",
 "v": "MRK 10:46-52"
 },
 {
@@ -1579,7 +1579,7 @@
 "Paulo",
 "Silas"
 ],
-"x": "Os discípulos oraram e lançaram sortes entre José Barsabás e Matias.",
+"x": "Os discípulos oraram e fizeram um sorteio entre José Barsabás e Matias.",
 "v": "ACT 1:23-26"
 },
 {
@@ -1607,21 +1607,21 @@
 "Demas",
 "Tíquico"
 ],
-"x": "Êutico adormeceu, caiu do terceiro andar e foi restituído com vida.",
+"x": "Êutico adormeceu, caiu do terceiro andar e foi levantado com vida.",
 "v": "ACT 20:9-12"
 },
 {
 "id": "q116",
 "d": 4,
 "b": "ROM",
-"q": "Romanos 8:28 diz que todas as coisas cooperam para o bem de quem?",
+"q": "Romanos 8:28 diz que tudo o que acontece ajuda para o bem de quem?",
 "r": "Dos que amam a Deus",
 "e": [
 "De todos sem distinção",
 "Dos mais fortes",
 "Dos que nunca erram"
 ],
-"x": "A promessa é para os que amam a Deus, chamados segundo o seu propósito.",
+"x": "A promessa é para os que amam a Deus e seguem os planos dele.",
 "v": "ROM 8:28"
 },
 {
@@ -1642,7 +1642,7 @@
 "id": "q118",
 "d": 4,
 "b": "PHM",
-"q": "Por quem Paulo intercede na carta a Filemom?",
+"q": "Em favor de quem Paulo escreve a carta a Filemom?",
 "r": "Onésimo",
 "e": [
 "Tíquico",
@@ -1677,7 +1677,7 @@
 "Vale só para sacerdotes",
 "Foi escrita por anjos"
 ],
-"x": "Ela serve para ensinar, repreender, corrigir e instruir em justiça.",
+"x": "Ela serve para ensinar, mostrar o que está errado, corrigir e ajudar a fazer o que é certo.",
 "v": "2TI 3:16-17"
 },
 {
@@ -1691,7 +1691,7 @@
 "Simeão",
 "José"
 ],
-"x": "Rúben, filho de Lia, era o primogênito, mas perdeu a preeminência (Gn 49:3-4).",
+"x": "Rúben, filho de Lia, era o filho mais velho, mas perdeu a sua posição (Gn 49:3-4).",
 "v": "GEN 29:32"
 },
 {
@@ -1703,9 +1703,9 @@
 "e": [
 "Potífera",
 "Beltessazar",
-"Asenate"
+"Azenate"
 ],
-"x": "Asenate foi a esposa dele e Potífera, o sogro. Beltessazar foi o nome babilônico de Daniel. Na Almeida: Zafnate-paneah.",
+"x": "Azenate foi a esposa dele e Potífera, o sogro. Beltessazar foi o nome babilônico de Daniel.",
 "v": "GEN 41:45"
 },
 {
@@ -1726,7 +1726,7 @@
 "id": "q124",
 "d": 5,
 "b": "EXO",
-"q": "Quantas pedras havia no peitoral do sumo sacerdote?",
+"q": "Quantas pedras havia no peitoral, a peça que o sumo sacerdote usava sobre o peito?",
 "r": "Doze",
 "e": [
 "Sete",
@@ -1740,7 +1740,7 @@
 "id": "q125",
 "d": 5,
 "b": "LEV",
-"q": "De quantos em quantos anos acontecia o jubileu?",
+"q": "De quantos em quantos anos acontecia o Ano do Jubileu?",
 "r": "Cinquenta",
 "e": [
 "Sete",
@@ -1838,14 +1838,14 @@
 "id": "q132",
 "d": 5,
 "b": "1KI",
-"q": "A quem pertencia a vinha que o rei Acabe cobiçou?",
+"q": "De quem era a plantação de uvas que o rei Acabe queria?",
 "r": "Nabote",
 "e": [
 "Naamã",
 "Obadias",
 "Hazael"
 ],
-"x": "Jezabel mandou acusar Nabote falsamente para tomar a vinha.",
+"x": "Jezabel mandou acusar Nabote falsamente para tomar a plantação.",
 "v": "1KI 21:1-3"
 },
 {
@@ -1881,7 +1881,7 @@
 "d": 5,
 "b": "1CH",
 "q": "O que Jabez pediu a Deus?",
-"r": "Que o abençoasse e ampliasse seu território",
+"r": "Que o abençoasse e o guardasse do mal",
 "e": [
 "Um filho",
 "O trono",
@@ -1901,7 +1901,7 @@
 "Uzias",
 "Amazias"
 ],
-"x": "Enquanto louvavam, o SENHOR pôs emboscadas contra os inimigos.",
+"x": "Enquanto louvavam, o Senhor pôs emboscadas contra os inimigos.",
 "v": "2CH 20:21-22"
 },
 {
@@ -1923,13 +1923,13 @@
 "d": 5,
 "b": "JOB",
 "q": "Quais eram os nomes das filhas de Jó depois da restauração?",
-"r": "Jemima, Quezia e Quéren-Hapuque",
+"r": "Jemima, Quézia e Quéren-Hapuque",
 "e": [
 "Noemi, Orfa e Rute",
 "Merabe, Mical e Tamar",
-"Maala, Noa e Hogla"
+"Maalá, Noa e Hogla"
 ],
-"x": "Elas receberam herança entre os irmãos, algo raro na época. Na Almeida: Jemima, Cassia e Queren-hapuque.",
+"x": "Elas receberam herança entre os irmãos, algo raro na época.",
 "v": "JOB 42:14-15"
 },
 {
@@ -1943,7 +1943,7 @@
 "Davi",
 "Asafe"
 ],
-"x": "O capítulo inclui o famoso poema da mulher virtuosa. Agur é do capítulo 30.",
+"x": "O capítulo inclui o famoso poema da esposa dedicada. Agur é do capítulo 30.",
 "v": "PRO 31:1"
 },
 {
@@ -1964,7 +1964,7 @@
 "id": "q141",
 "d": 5,
 "b": "JER",
-"q": "Quem tirou Jeremias da cisterna?",
+"q": "Quem tirou Jeremias do poço?",
 "r": "Ebede-Meleque",
 "e": [
 "Baruque",
@@ -2077,13 +2077,13 @@
 "d": 5,
 "b": "ACT",
 "q": "O que o nome Barnabé significa, segundo Atos?",
-"r": "Filho da consolação",
+"r": "Encorajador",
 "e": [
 "Filho do trovão",
 "Filho da promessa",
 "Pedra"
 ],
-"x": "O nome dele era José, e os apóstolos lhe deram esse apelido.",
+"x": "Também se traduz por “filho da consolação”. O nome dele era José, e os apóstolos lhe deram esse apelido.",
 "v": "ACT 4:36"
 },
 {
@@ -2105,7 +2105,7 @@
 "d": 5,
 "b": "2TI",
 "q": "Como se chamavam a avó e a mãe de Timóteo?",
-"r": "Loide e Eunice",
+"r": "Lóide e Eunice",
 "e": [
 "Marta e Maria",
 "Trifena e Trifosa",
@@ -2125,7 +2125,7 @@
 "Patmos",
 "Malta"
 ],
-"x": "Tito devia pôr em ordem o que faltava e estabelecer presbíteros em cada cidade.",
+"x": "Tito devia pôr em ordem o que faltava e escolher líderes em cada cidade.",
 "v": "TIT 1:5"
 },
 {
@@ -2146,14 +2146,14 @@
 "id": "q154",
 "d": 5,
 "b": "JUD",
-"q": "Quem Judas chama de sétimo depois de Adão?",
+"q": "Quem Judas chama de sétima geração depois de Adão?",
 "r": "Enoque",
 "e": [
 "Noé",
 "Metusalém",
 "Sete"
 ],
-"x": "Judas cita Enoque ao falar do juízo contra os ímpios.",
+"x": "Judas cita Enoque ao falar do julgamento dos que não respeitam a Deus.",
 "v": "JUD 1:14"
 },
 {
@@ -2213,7 +2213,7 @@
 "p": [
 "Eu morava na muralha.",
 "Escondi dois homens no terraço.",
-"Amarrei um cordão escarlate na janela."
+"Amarrei um cordão vermelho na janela."
 ],
 "v": "JOS 2:18-21"
 },
@@ -2229,7 +2229,7 @@
 {
 "n": "Gideão",
 "p": [
-"Eu malhava trigo escondido.",
+"Eu batia trigo escondido.",
 "Pedi um sinal com um pedaço de lã.",
 "Venci com 300 homens, jarros e trombetas."
 ],
@@ -2319,7 +2319,7 @@
 {
 "n": "Lídia",
 "p": [
-"Eu negociava púrpura.",
+"Eu vendia tecido de púrpura.",
 "O Senhor abriu meu coração junto a um rio.",
 "Hospedei Paulo em Filipos."
 ],
@@ -2346,7 +2346,7 @@
 {
 "n": "Timóteo",
 "p": [
-"Minha avó se chama Loide.",
+"Minha avó se chama Lóide.",
 "Eu era jovem para a responsabilidade que recebi.",
 "Recebi duas cartas de Paulo."
 ],
@@ -2608,10 +2608,10 @@
 "lacunas": [
 {
 "v": "JHN 3:16",
-"w": "unigênito",
+"w": "único",
 "e": [
-"humilde",
 "escolhido",
+"humilde",
 "poderoso"
 ]
 },
@@ -2644,29 +2644,29 @@
 },
 {
 "v": "JHN 14:6",
-"w": "caminho",
+"w": "Caminho",
 "e": [
-"deserto",
-"templo",
-"cordeiro"
+"Deserto",
+"Templo",
+"Cordeiro"
 ]
 },
 {
 "v": "MAT 5:9",
-"w": "pacificadores",
+"w": "paz",
 "e": [
-"vencedores",
-"sacerdotes",
-"profetas"
+"guerra",
+"riqueza",
+"fama"
 ]
 },
 {
 "v": "JOS 1:9",
-"w": "ânimo",
+"w": "corajoso",
 "e": [
-"conselho",
-"sono",
-"escudo"
+"famoso",
+"rico",
+"calado"
 ]
 },
 {
@@ -2682,45 +2682,45 @@
 "v": "ISA 40:31",
 "w": "águias",
 "e": [
-"leões",
-"cavalos",
+"flechas",
+"nuvens",
 "pombas"
 ]
 },
 {
 "v": "MAT 6:33",
-"w": "reino",
+"w": "Reino",
 "e": [
-"tesouro",
-"templo",
-"descanso"
+"Tesouro",
+"Templo",
+"Descanso"
 ]
 },
 {
 "v": "JHN 1:14",
-"w": "carne",
+"w": "graça",
 "e": [
-"pedra",
-"fogo",
-"vento"
+"medo",
+"pressa",
+"sono"
 ]
 },
 {
 "v": "JHN 8:12",
-"w": "luz",
+"w": "escuridão",
 "e": [
-"força",
-"sombra",
-"voz"
+"estrada",
+"cidade",
+"tempestade"
 ]
 },
 {
 "v": "MAT 11:28",
 "w": "cansados",
 "e": [
-"poderosos",
-"sábios",
-"jovens"
+"animados",
+"calados",
+"distantes"
 ]
 },
 {
@@ -2752,20 +2752,20 @@
 },
 {
 "v": "1CO 13:4",
-"w": "caridade",
+"w": "amor",
 "e": [
-"riqueza",
-"viagem",
-"espada"
+"medo",
+"dinheiro",
+"poder"
 ]
 },
 {
 "v": "MIC 6:8",
-"w": "humildemente",
+"w": "humilde",
 "e": [
-"rapidamente",
-"secretamente",
-"orgulhosamente"
+"orgulhoso",
+"rápido",
+"famoso"
 ]
 },
 {
@@ -2779,11 +2779,11 @@
 },
 {
 "v": "LAM 3:22",
-"w": "misericórdias",
+"w": "misericórdia",
 "e": [
-"riquezas",
-"batalhas",
-"tradições"
+"riqueza",
+"batalha",
+"tradição"
 ]
 },
 {
@@ -2806,20 +2806,20 @@
 },
 {
 "v": "REV 21:4",
-"w": "lágrima",
+"w": "lágrimas",
 "e": [
-"estrela",
-"coroa",
-"espada"
+"estrelas",
+"coroas",
+"espadas"
 ]
 },
 {
 "v": "2CO 5:17",
-"w": "criatura",
+"w": "antigas",
 "e": [
-"cidade",
-"estrela",
-"aliança"
+"bonitas",
+"santas",
+"pequenas"
 ]
 },
 {
@@ -2833,29 +2833,29 @@
 },
 {
 "v": "ISA 53:5",
-"w": "transgressões",
+"w": "pecados",
 "e": [
-"riquezas",
-"vitórias",
-"tradições"
+"sonhos",
+"amigos",
+"rebanhos"
 ]
 },
 {
 "v": "GEN 1:27",
-"w": "imagem",
+"w": "semelhante",
 "e": [
-"força",
-"casa",
-"palavra"
+"contrário",
+"estranho",
+"superior"
 ]
 },
 {
 "v": "MAT 7:7",
-"w": "encontrareis",
+"w": "acharão",
 "e": [
-"perdereis",
-"esquecereis",
-"correreis"
+"perderão",
+"esquecerão",
+"correrão"
 ]
 },
 {
@@ -2871,9 +2871,9 @@
 "v": "PSA 51:10",
 "w": "puro",
 "e": [
-"novo e rico",
 "valente",
-"antigo"
+"antigo",
+"duro"
 ]
 }
 ]

@@ -10,6 +10,8 @@ const VERSOES = [
   { id: 'NAA', n: 'NAA, Nova Almeida Atualizada (abre no YouVersion)', fora: 1 },
 ];
 const PADRAO = 'arc', versao = id => VERSOES.find(v => v.id === id) || VERSOES[0];
+// as perguntas dos jogos usam a tradução em português de hoje; a leitura segue a escolha da pessoa
+const ATUAL = 'nbv', NOME_ATUAL = 'Nova Bíblia Viva';
 const textoDe = id => versao(id).fora ? PADRAO : versao(id).id;
 const linkNAA = (l, c, v) => `https://www.bible.com/pt/bible/1840/${l}.${c}${v ? '.' + v : ''}.NAA`;
 
@@ -24,6 +26,8 @@ const lerRef = r => { const [l, x] = r.split(' '), [c, v] = x.split(':'), [a, b]
 const nomeRef = r => { const x = lerRef(r); return `${porCod[x.l].n} ${x.c}:${x.a}${x.b > x.a ? '-' + x.b : ''}`; };
 const botRef = r => `<button class="ref" data-ref="${h(r)}">${h(nomeRef(r))}</button>`;
 async function versos(r, v = PADRAO) { const x = lerRef(r), t = await texto(v, x.l); return t[x.c - 1].slice(x.a - 1, x.b).join(' '); }
+// versículo nas perguntas: sem internet e sem o arquivo guardado, usa a Almeida e diz isso
+async function versoJogo(r) { try { return [await versos(r, ATUAL), NOME_ATUAL]; } catch { return [await versos(r), 'Almeida']; } }
 const semAcento = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 // "João 3:16" ou "jo 3.16" → "JHN 3:16"
 function acharRef(s) {

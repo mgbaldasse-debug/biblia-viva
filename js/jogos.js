@@ -8,16 +8,15 @@ const monta = (q, r) => ({ id: q.id, d: q.d, q: q.q, r: q.r, o: mistura([q.r, ..
 let Q = null; // partida em andamento, só dados simples
 
 function pergQuem(p, r = Math.random) { return { id: 'p:' + p.n, d: 3, q: 'Quem sou eu?', dicas: p.p, nd: 1, r: p.n, o: mistura([p.n, ...mistura(JOGOS.quem.filter(x => x.n !== p.n), r).slice(0, 3).map(x => x.n)], r), x: `As pistas falam de ${p.n}: ${p.p.join(' ')}`, v: p.v }; }
-async function pergLacuna(l, r = Math.random) { const t = await versos(l.v); return { id: 'l:' + l.v, d: 2, q: 'Que palavra completa o versículo?', cit: t.replace(new RegExp(`(?<![\\p{L}])${l.w}(?![\\p{L}])`, 'u'), '______'), r: l.w, o: mistura([l.w, ...l.e], r), x: `A palavra é “${l.w}”.`, v: l.v }; }
+async function pergLacuna(l, r = Math.random) { const t = await versos(l.v, ATUAL); return { id: 'l:' + l.v, d: 2, q: 'Que palavra completa o versículo?', cit: t.replace(new RegExp(`(?<![\\p{L}])${l.w}(?![\\p{L}])`, 'u'), '______'), r: l.w, o: mistura([l.w, ...l.e], r), x: `A palavra é “${l.w}”.`, v: l.v }; }
 async function pergLivro(b) {
-  const o = porCod[b], outros = mistura(LIVROS.filter(x => x.c !== b && x.c !== 'PSA' && x.g !== o.g)), t = await versos(o.chave), qs = [];
-  qs.push({ id: `g:${b}:chave`, d: 2, q: 'De que livro é este versículo?', cit: t, r: o.n, o: mistura([o.n, ...outros.slice(0, 3).map(x => x.n)]), x: `O versículo está em ${nomeRef(o.chave)}.`, v: o.chave });
+  const o = porCod[b], outros = mistura(LIVROS.filter(x => x.c !== b && x.c !== 'PSA' && x.g !== o.g)), t = await versos(o.chave, ATUAL), qs = [];
+  qs.push({ id: `g:${b}:chave`, d: 2, q: 'De que livro é este versículo?', cit: t.replaceAll(o.n, '…'), r: o.n, o: mistura([o.n, ...outros.slice(0, 3).map(x => x.n)]), x: `O versículo está em ${nomeRef(o.chave)}.`, v: o.chave });
   const gs = [...new Set(LIVROS.map(x => x.g))].filter(g => g !== o.g);
   qs.push({ id: `g:${b}:grupo`, d: 1, q: `Em que parte da Bíblia fica ${o.n}?`, r: o.g, o: mistura([o.g, ...mistura(gs).slice(0, 3)]), x: `${o.n} faz parte do grupo “${o.g}”.`, v: o.chave });
   const e = mistura(o.estr)[0].match(/^(.*?\d[\d:–;.\- ]*)\s(.+)$/);
   if (e) qs.push({ id: `g:${b}:estr`, d: 3, q: `Qual destes assuntos aparece em ${o.n}, ${o.cap === 1 ? 'versículos' : /^\d+$/.test(e[1].trim()) ? 'capítulo' : 'capítulos'} ${e[1].trim()}?`, r: e[2], o: mistura([e[2], ...outros.map(x => x.estr.at(-1).replace(/^.*?\d[\d:–;.\- ]*\s/, '')).filter(x => x !== e[2]).slice(0, 3)]), x: `Veja a estrutura do livro na aba Estudar: ${o.estr.join('; ')}.`, v: o.chave });
-  const pal = [...new Set(t.match(/\p{L}{6,}/gu) || [])].sort((a, c) => c.length - a.length)[0];
-  if (pal) { const dis = mistura(['aliança', 'deserto', 'montanha', 'profeta', 'cidade', 'justiça', 'esperança', 'caminho', 'sabedoria']).filter(x => !t.toLowerCase().includes(x)).slice(0, 3); qs.push({ id: `g:${b}:lac`, d: 2, q: 'Que palavra completa o versículo-chave?', cit: t.replace(pal, '______'), r: pal, o: mistura([pal, ...dis]), x: `A palavra é “${pal}”.`, v: o.chave }); }
+  const z = lerRef(o.chave), bu = buraco(await texto(ATUAL, b), z.c - 1, z.a - 1); if (bu) qs.push({ id: `g:${b}:lac`, d: 2, q: 'Que palavra completa o versículo-chave?', ...bu, x: `A palavra é “${bu.r}”.`, v: o.chave });
   return mistura([...mistura(JOGOS.quiz.filter(q => q.b === b)).slice(0, 6).map(q => monta(q)), ...qs]);
 }
 const abre = (tipo, nome, ps, extra = {}) => { Q = { tipo, nome, ps, i: 0, certas: 0, pts: 0, seguidas: 0, resp: null, ...extra }; ir('jogar', true); };

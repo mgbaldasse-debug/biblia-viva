@@ -1,45 +1,45 @@
 // Jogo dos milagres: seis cenas dos evangelhos. Cada acerto muda a cena, até o milagre acontecer.
 // p: [pergunta, certa, errada, errada, explicação, referência]
 const MILAGRES = [
-  { id: 'cana', n: 'Água em vinho', r: 'JHN 2:1-11', modo: 'bt', faz: 'Cada acerto enche uma talha de água.', fim: 'As seis talhas ficaram cheias, e a água foi feita vinho.', vf: 'JHN 2:9', p: [
-    ['Em que cidade foi a festa de casamento?', 'Caná', 'Jericó', 'Belém', 'As bodas foram em Caná da Galileia.', 'JHN 2:1'],
+  { id: 'cana', n: 'Água em vinho', r: 'JHN 2:1-11', modo: 'bt', faz: 'Cada acerto enche uma talha de água.', fim: 'As seis talhas ficaram cheias, e a água virou vinho.', vf: 'JHN 2:9', p: [
+    ['Em que cidade foi a festa de casamento?', 'Caná', 'Jericó', 'Belém', 'O casamento foi em Caná da Galileia.', 'JHN 2:1'],
     ['O que faltou na festa?', 'O vinho', 'O pão', 'O azeite', 'Faltou o vinho.', 'JHN 2:3'],
-    ['Quem contou a Jesus que tinha faltado?', 'Sua mãe', 'Pedro', 'O noivo', 'A mãe de Jesus lhe disse: “Não têm vinho”.', 'JHN 2:3'],
+    ['Quem contou a Jesus que tinha faltado?', 'Sua mãe', 'Pedro', 'O noivo', 'A mãe de Jesus lhe disse: “Eles não têm mais vinho”.', 'JHN 2:3'],
     ['Quantas talhas de pedra havia ali?', 'Seis', 'Três', 'Doze', 'Eram seis talhas de pedra.', 'JHN 2:6'],
-    ['O que Jesus mandou colocar nas talhas?', 'Água', 'Uvas', 'Azeite', 'Jesus mandou encher as talhas de água, e os serventes encheram até cima.', 'JHN 2:7'],
-    ['Quem provou e não sabia de onde o vinho tinha vindo?', 'O mestre-sala', 'O servente', 'A mãe de Jesus', 'O mestre-sala provou e não sabia. Os serventes, que tinham tirado a água, sabiam.', 'JHN 2:9']] },
+    ['O que Jesus mandou colocar nas talhas?', 'Água', 'Uvas', 'Azeite', 'Jesus mandou encher as talhas de água, e os empregados encheram.', 'JHN 2:7'],
+    ['Quem provou e não sabia de onde o vinho tinha vindo?', 'O mestre de cerimônias', 'Um empregado', 'A mãe de Jesus', 'O mestre de cerimônias provou e não sabia, mas os empregados sabiam.', 'JHN 2:9']] },
   { id: 'pesca', n: 'A grande pesca', r: 'LUK 5:4-11', modo: 'nada', faz: 'Toque no peixe que leva a resposta certa.', fim: 'A rede veio tão cheia que encheu os dois barcos.', vf: 'LUK 5:7', p: [
-    ['O que eles pescaram trabalhando a noite toda?', 'Nada', 'Dez peixes', 'Um cesto', 'Simão contou que trabalharam a noite toda e nada apanharam.', 'LUK 5:5'],
-    ['O que Simão lançou por causa da palavra de Jesus?', 'A rede', 'O anzol', 'A âncora', 'Simão disse: “sobre tua palavra, lançarei a rede”.', 'LUK 5:5'],
-    ['O que acontecia com a rede cheia de peixes?', 'Rompia-se', 'Afundava', 'Sumia', 'Eram tantos peixes que a rede se rompia.', 'LUK 5:6'],
-    ['Quantos barcos ficaram cheios?', 'Dois', 'Um', 'Sete', 'Os companheiros vieram ajudar, e encheram ambos os barcos.', 'LUK 5:7'],
-    ['Jesus disse que Simão seria pescador de quê?', 'De homens', 'De pérolas', 'De baleias', 'Jesus disse: “de agora em diante serás pescador de homens”.', 'LUK 5:10']] },
-  { id: 'mar', n: 'O mar se acalma', r: 'MRK 4:36-41', modo: 'bt', faz: 'Cada acerto deixa o mar mais calmo.', fim: 'O vento se aquietou, e houve grande bonança.', vf: 'MRK 4:39', p: [
+    ['O que eles pescaram trabalhando a noite toda?', 'Nada', 'Dez peixes', 'Um cesto', 'Simão contou que trabalharam a noite toda e não pegaram nada.', 'LUK 5:5'],
+    ['O que Simão lançou na água porque Jesus mandou?', 'A rede', 'O anzol', 'A âncora', 'Simão disse: “se o Senhor diz assim, vamos lançar as redes novamente”.', 'LUK 5:5'],
+    ['O que acontecia com a rede cheia de peixes?', 'Rompia-se', 'Afundava', 'Sumia', 'As redes ficaram tão cheias que começaram a se romper.', 'LUK 5:6'],
+    ['Quantos barcos ficaram cheios?', 'Dois', 'Um', 'Sete', 'Os companheiros vieram ajudar, e os dois barcos ficaram cheios.', 'LUK 5:7'],
+    ['Jesus disse que Simão seria pescador de quê?', 'De homens', 'De pérolas', 'De baleias', 'Jesus disse: “De agora em diante você será pescador de homens!”', 'LUK 5:10']] },
+  { id: 'mar', n: 'O mar se acalma', r: 'MRK 4:36-41', modo: 'bt', faz: 'Cada acerto deixa o mar mais calmo.', fim: 'O vento se aquietou, e tudo ficou calmo.', vf: 'MRK 4:39', p: [
     ['Em que parte do barco Jesus estava?', 'Na popa', 'Na proa', 'No mastro', 'Ele estava na popa, a parte de trás do barco.', 'MRK 4:38'],
     ['O que Jesus fazia durante a tempestade?', 'Dormia', 'Pescava', 'Remava', 'Jesus dormia sobre uma almofada.', 'MRK 4:38'],
-    ['O que Jesus disse ao mar?', 'Cala-te, aquieta-te', 'Abre-te ao meio', 'Volta para trás', 'Ele repreendeu o vento e disse ao mar: “Cala-te, aquieta-te”.', 'MRK 4:39'],
-    ['O que Jesus perguntou depois aos discípulos?', 'Por que não tendes fé?', 'Onde está a rede?', 'Quem trouxe o pão?', 'Ele perguntou: “Por que sois tão tímidos? Por que não tendes fé?”', 'MRK 4:40'],
-    ['O que obedece a Jesus, segundo os discípulos?', 'O vento e o mar', 'O sol e a lua', 'Os peixes e as aves', 'Eles disseram: “até o vento e o mar lhe obedecem”.', 'MRK 4:41']] },
+    ['O que Jesus disse ao mar?', 'Cale-se! Aquiete-se!', 'Abra-se ao meio!', 'Volte para trás!', 'Ele repreendeu o vento e disse ao mar: “Cale-se! Aquiete-se!”', 'MRK 4:39'],
+    ['O que Jesus perguntou depois aos discípulos?', 'Vocês ainda não têm fé?', 'Onde está a rede?', 'Quem trouxe o pão?', 'Ele perguntou: “Por que vocês estão com tanto medo? Vocês ainda não têm fé?”', 'MRK 4:40'],
+    ['O que obedece a Jesus, segundo os discípulos?', 'Os ventos e as ondas', 'O sol e a lua', 'Os peixes e as aves', 'Eles disseram: “até os ventos e as ondas lhe obedecem”.', 'MRK 4:41']] },
   { id: 'paes', n: 'Pães e peixes', r: 'JHN 6:5-14', modo: 'cai', faz: 'Leve a cesta até a resposta certa. São 5 pães e 2 peixinhos.', fim: 'Todos comeram, e doze cestos ficaram cheios com o que sobrou.', vf: 'JHN 6:13', p: [
     ['Quem contou que um rapaz tinha comida?', 'André', 'Filipe', 'Tomé', 'Foi André, irmão de Simão Pedro.', 'JHN 6:8-9'],
     ['Quantos pães o rapaz tinha?', 'Cinco', 'Sete', 'Doze', 'O rapaz tinha cinco pães.', 'JHN 6:9'],
     ['De que eram feitos os pães?', 'Cevada', 'Trigo', 'Milho', 'Eram pães de cevada.', 'JHN 6:9'],
     ['Quantos peixinhos o rapaz tinha?', 'Dois', 'Três', 'Dez', 'O rapaz tinha dois peixinhos.', 'JHN 6:9'],
-    ['Quantos homens se assentaram?', 'Quase 5 mil', 'Quase 500', 'Quase 50', 'Os homens assentados eram quase cinco mil.', 'JHN 6:10'],
+    ['Quantos homens se sentaram ali?', 'Cerca de 5 mil', 'Cerca de 500', 'Cerca de 50', 'Só os homens eram cerca de cinco mil.', 'JHN 6:10'],
     ['O que Jesus fez antes de repartir os pães?', 'Deu graças', 'Contou todos', 'Foi embora', 'Jesus tomou os pães, deu graças e os repartiu.', 'JHN 6:11'],
     ['Quantos cestos encheram com as sobras?', 'Doze', 'Cinco', 'Um', 'Recolheram as sobras e encheram doze cestos.', 'JHN 6:13']] },
-  { id: 'cego', n: 'O cego vê', r: 'LUK 18:35-43', modo: 'bt', faz: 'Cada acerto clareia o que ele vê.', fim: 'Ele logo viu e seguia Jesus, glorificando a Deus.', vf: 'LUK 18:43', p: [
-    ['Perto de que cidade o cego estava?', 'Jericó', 'Nazaré', 'Roma', 'Ele estava sentado junto do caminho, perto de Jericó.', 'LUK 18:35'],
-    ['Como o cego chamou Jesus?', 'Filho de Davi', 'Filho de Noé', 'Filho de Levi', 'Ele clamou: “Jesus, Filho de Davi, tem misericórdia de mim”.', 'LUK 18:38'],
-    ['O que os que iam passando queriam que ele fizesse?', 'Que se calasse', 'Que cantasse', 'Que fosse pescar', 'Eles o repreendiam para que se calasse, mas ele clamava ainda mais.', 'LUK 18:39'],
-    ['O que ele pediu a Jesus?', 'Que eu veja', 'Uma casa', 'Dez moedas', 'Ele respondeu: “Senhor, que eu veja”.', 'LUK 18:41'],
-    ['O que Jesus disse que o salvou?', 'A tua fé', 'A tua força', 'A tua idade', 'Jesus disse: “Vê: a tua fé te salvou”.', 'LUK 18:42']] },
-  { id: 'lazaro', n: 'Lázaro, sai para fora', r: 'JHN 11:38-44', modo: 'bt', faz: 'Cada acerto move a pedra um pouco.', fim: 'Lázaro saiu, e Jesus mandou que o desligassem das faixas.', vf: 'JHN 11:44', p: [
-    ['O que Jesus mandou tirar do sepulcro?', 'A pedra', 'O telhado', 'A escada', 'O sepulcro era uma caverna com uma pedra posta sobre ela. Jesus disse: “Tirai a pedra”.', 'JHN 11:38-39'],
-    ['Que irmã de Lázaro falou com Jesus ali?', 'Marta', 'Raquel', 'Rute', 'Foi Marta, irmã do defunto.', 'JHN 11:39'],
-    ['Há quantos dias Lázaro tinha morrido?', 'Quatro', 'Dois', 'Dez', 'Marta disse que era já de quatro dias.', 'JHN 11:39'],
-    ['Para onde Jesus levantou os olhos ao orar?', 'Para o céu', 'Para o mar', 'Para a cidade', 'Ele levantou os olhos para o céu e disse: “Pai, graças te dou, por me haveres ouvido”.', 'JHN 11:41'],
-    ['O que Jesus clamou com grande voz?', 'Lázaro, sai para fora', 'Lázaro, descansa', 'Lázaro, espera', 'Ele clamou: “Lázaro, sai para fora”.', 'JHN 11:43']] },
+  { id: 'cego', n: 'O cego vê', r: 'LUK 18:35-43', modo: 'bt', faz: 'Cada acerto clareia o que ele vê.', fim: 'Ele começou a enxergar e seguia Jesus, louvando a Deus.', vf: 'LUK 18:43', p: [
+    ['Perto de que cidade o cego estava?', 'Jericó', 'Nazaré', 'Roma', 'Ele estava sentado à beira da estrada, perto de Jericó.', 'LUK 18:35'],
+    ['Como o cego chamou Jesus?', 'Filho de Davi', 'Filho de Noé', 'Filho de Levi', 'Ele clamava: “Jesus, Filho de Davi, tenha misericórdia de mim!”', 'LUK 18:38'],
+    ['O que as pessoas da frente queriam que ele fizesse?', 'Que ficasse quieto', 'Que cantasse', 'Que fosse pescar', 'Tentaram fazer o homem ficar quieto, mas ele gritava ainda mais alto.', 'LUK 18:39'],
+    ['O que ele pediu a Jesus?', 'Eu quero ver', 'Uma casa', 'Dez moedas', 'Ele respondeu: “Senhor, eu quero ver!”', 'LUK 18:41'],
+    ['O que Jesus disse que o curou?', 'Sua fé', 'Sua força', 'Sua idade', 'Jesus disse: “Sua fé o curou!”', 'LUK 18:42']] },
+  { id: 'lazaro', n: 'Lázaro, venha para fora!', r: 'JHN 11:38-44', modo: 'bt', faz: 'Cada acerto move a pedra um pouco.', fim: 'Lázaro saiu, e Jesus mandou desamarrar as faixas.', vf: 'JHN 11:44', p: [
+    ['O que Jesus mandou tirar da entrada do túmulo?', 'A pedra', 'O telhado', 'A escada', 'O túmulo era uma gruta fechada com uma pedra. Jesus disse: “Tirem a pedra”.', 'JHN 11:38-39'],
+    ['Que irmã de Lázaro falou com Jesus ali?', 'Marta', 'Raquel', 'Rute', 'Foi Marta, a irmã do morto.', 'JHN 11:39'],
+    ['Há quantos dias Lázaro tinha morrido?', 'Quatro', 'Dois', 'Dez', 'Marta disse que ele estava morto havia quatro dias.', 'JHN 11:39'],
+    ['Para onde Jesus levantou os olhos ao orar?', 'Para o céu', 'Para o mar', 'Para a cidade', 'Ele levantou os olhos para o céu e disse: “Pai, graças dou ao Senhor, porque me ouviu”.', 'JHN 11:41'],
+    ['O que Jesus gritou bem alto?', 'Lázaro, venha para fora!', 'Lázaro, descanse!', 'Lázaro, espere!', 'Jesus gritou: “Lázaro, venha para fora!”', 'JHN 11:43']] },
 ];
 const paoSVG = '<svg viewBox="0 0 120 80" aria-hidden="true"><ellipse cx="60" cy="44" rx="56" ry="33" fill="#b8662a"/><ellipse cx="60" cy="39" rx="54" ry="31" fill="#eda652"/><path d="M34 24q-6 12 0 24M60 18q-6 14 0 30M86 24q-6 12 0 24" stroke="#fbd79b" stroke-width="7" stroke-linecap="round" fill="none"/></svg>';
 const peixinho = (c, d) => `<svg viewBox="0 0 150 80" aria-hidden="true"><g class="nado"><path d="M112 40l34-28q-9 28 0 56z" fill="${d}"/><path d="M50 14Q74-6 92 12l-8 10z" fill="${d}"/><path d="M4 41Q34 2 82 14q26 8 38 26-14 20-38 28Q34 78 4 41z" fill="${c}"/><path d="M12 48q34 28 72 14 22-8 34-22-26 20-60 18-28-1-46-10z" fill="#0002"/><circle cx="26" cy="35" r="5.500" fill="#20101f"/><circle cx="28" cy="33" r="1.800" fill="#fff"/></g></svg>`;
@@ -105,7 +105,7 @@ function mlItens(m) {
 }
 async function mlCorpo() {
   const m = MILAGRES[Q.f], n = m.p.length;
-  if (Q.fim2) return `<div class="mlq"><h2>${h(m.fim)}</h2></div><div class="mlc">${miniMil(m, n)}${confete()}</div><section class="ex sim" role="status"><h3>+${Q.pts} pontos</h3><p>${Q.erros ? `Você acertou todas, com ${Q.erros} ${Q.erros === 1 ? 'tentativa a mais' : 'tentativas a mais'}.` : 'Você acertou todas de primeira.'}</p><blockquote>${h(await versos(m.vf))}</blockquote><div>${botRef(m.r)}</div><div class="row">${Q.f < 5 ? `<button class="b v" id="ml-p" data-a="mil:${Q.f + 1}">Próximo: ${h(MILAGRES[Q.f + 1].n)}</button>` : '<p><strong>Você completou os seis milagres.</strong></p>'}<button class="b s" data-a="mil:${Q.f}">Jogar de novo</button><button class="b s" data-a="sair">Outros jogos</button></div></section>`;
+  if (Q.fim2) return `<div class="mlq"><h2>${h(m.fim)}</h2></div><div class="mlc">${miniMil(m, n)}${confete()}</div><section class="ex sim" role="status"><h3>+${Q.pts} pontos</h3><p>${Q.erros ? `Você acertou todas, com ${Q.erros} ${Q.erros === 1 ? 'tentativa a mais' : 'tentativas a mais'}.` : 'Você acertou todas de primeira.'}</p><blockquote>${h((await versoJogo(m.vf))[0])}</blockquote><div>${botRef(m.r)}</div><div class="row">${Q.f < 5 ? `<button class="b v" id="ml-p" data-a="mil:${Q.f + 1}">Próximo: ${h(MILAGRES[Q.f + 1].n)}</button>` : '<p><strong>Você completou os seis milagres.</strong></p>'}<button class="b s" data-a="mil:${Q.f}">Jogar de novo</button><button class="b s" data-a="sair">Outros jogos</button></div></section>`;
   const p = m.p[Q.fila[0]], r = Q.resp, certa = r !== null && Q.o[r] === p[1];
   return `<div class="mlq"><p>${Q.ok + (certa ? 0 : 1)} de ${n}. ${h(m.faz)}</p><h2>${h(p[0])}</h2></div><div class="mlc m-${m.modo}${certa ? ' foi' : ''}" ${m.modo === 'cai' && r === null ? 'tabindex="0" role="group" aria-label="Mova a cesta com as setas do teclado"' : ''}>${miniMil(m, Q.ok)}${mlItens(m)}${r !== null && m.modo === 'cai' ? `<div class="cst${certa ? ' pula' : ''}" style="left:${Q.cx ?? 50}%">${cestaSVG(Q.ok)}</div>` : ''}${certa ? confete() : ''}</div>
 ${r === null ? m.modo === 'bt' ? `<div class="mlo">${Q.o.map((o, i) => `<button data-a="mlr:${i}">${h(o)}</button>`).join('')}</div>` : `<p class="mute mld">${m.modo === 'cai' ? 'Arraste o dedo ou o mouse na cena para mover a cesta. Também dá para tocar na resposta.' : 'Os peixes não param: toque no certo.'}</p>` : `<section class="ex ${certa ? 'sim' : 'nao'}" role="status"><h3>${certa ? `Isso mesmo: +${Q.ganho} pontos` : `A resposta certa é: ${h(p[1])}`}</h3>${certa ? '' : `<p>Você escolheu “${h(Q.o[r])}”. Esta pergunta volta no final.</p>`}<p>${h(p[4])}</p><div>${botRef(p[5])}</div><div><button class="b" id="ml-p" data-a="mlprox">${certa && Q.ok === n ? 'Ver o milagre' : 'Continuar'}</button></div></section>`}`;
