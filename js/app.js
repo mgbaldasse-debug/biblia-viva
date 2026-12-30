@@ -1,7 +1,7 @@
 // Telas do app. Cada aba é uma função que devolve HTML; os cliques passam por data-a.
 const I = {
   inicio: 'M3 11l9-8 9 8v10h-6v-6H9v6H3z', ler: 'M12 6Q8 3 3 4v15q5-1 9 2 4-3 9-2V4q-5-1-9 2zM12 6v15', estudar: 'M10 3a7 7 0 100 14 7 7 0 000-14zM15.500 15.500L21 21',
-  tempo: 'M3 12h18M6 8v8M12 5v14M18 8v8', apostolos: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21q0-7 7-7t7 7M16 4a4 4 0 010 7M18 14q4 1 4 7', jogar: 'M7 8h10q5 0 5 6t-4 5l-3-3H9l-3 3q-4 1-4-5t5-6zM8 11v4M6 13h4M16 12h.1M18 14h.1',
+  tempo: 'M3 12h18M6 8v8M12 5v14M18 8v8', mapa: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15', apostolos: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21q0-7 7-7t7 7M16 4a4 4 0 010 7M18 14q4 1 4 7', jogar: 'M7 8h10q5 0 5 6t-4 5l-3-3H9l-3 3q-4 1-4-5t5-6zM8 11v4M6 13h4M16 12h.1M18 14h.1',
   ranking: 'M8 21h8M12 17v4M6 4h12v5a6 6 0 01-12 0zM6 6H2q0 6 5 6M18 6h4q0 6-5 6', louvor: 'M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z', mural: 'M4 4h16v12H10l-6 5z',
   devocional: 'M3 18h18M6 18a6 6 0 0112 0M12 4v4M4 9l2 2M20 9l-2 2M8 22h8',
   chat: 'M3 5h13v9H9l-4 4v-4H3zM19 9h2v9h-2v3l-3-3h-5',
@@ -9,7 +9,7 @@ const I = {
   sol: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', lua: 'M20 14A8 8 0 0110 4a8 8 0 1010 10z', x: 'M5 5l14 14M19 5L5 19',
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
-const ABAS = [['inicio', 'Home'], ['devocional', 'Devocional'], ['ler', 'Ler'], ['estudar', 'Estudar'], ['tempo', 'Tempo'], ['apostolos', 'Apóstolos'], ['jogar', 'Jogar'], ['ranking', 'Ranking'], ['mural', 'Mural'], ['chat', 'Chat'], ['acessos', 'Acessos']];
+const ABAS = [['inicio', 'Home'], ['devocional', 'Devocional'], ['ler', 'Ler'], ['estudar', 'Estudar'], ['tempo', 'Tempo'], ['mapa', 'Mapa'], ['apostolos', 'Apóstolos'], ['jogar', 'Jogar'], ['ranking', 'Ranking'], ['mural', 'Mural'], ['chat', 'Chat'], ['acessos', 'Acessos']];
 const CORG = VIDRO;
 const TONS = ['#ff4b8b', '#8a5cf2', '#ff7d68', '#7080f5', '#c552dd', '#f7b765'];
 const U = { aba: 'inicio', sel: [], livro: null, filtro: '', tempo: 'personagens', apo: null, rk: 'sem', mu: 'todos', busca: '', nota: null, nv: 'minhas', sp: { estado: '', res: null }, campos: {} };
@@ -234,12 +234,12 @@ async function desenhar(topo) {
   let t; try { t = await TELAS[a](); } catch (e) { console.error(e); t = '<div class="vz st" style="justify-items:center"><p>Não consegui carregar esta parte. Verifique a internet.</p><button class="b" data-a="denovo">Tentar de novo</button></div>'; }
   if (n !== vez) return;
   campos(); const f = document.activeElement, fid = tela.contains(f) ? f.id : '', ss = f?.selectionStart;
-  tela.className = a === 'inicio' ? 'cheio' : ''; tela.innerHTML = t; $('.topo', tela)?.insertAdjacentHTML('beforeend', cena(a, { ranking: 'corrida', mural: 'varal', louvor: 'palco', chat: 'roda' }[a] || '')); if (COR_ABA[a]) { tela.style.setProperty('--f', COR_ABA[a][0]); tela.style.setProperty('--t', COR_ABA[a][1]); } if (a === 'estudar' && !U.livro) { esCentra(true); ES.ate = Math.max(ES.ate, Date.now() + 4500); } if (a === 'inicio') { mostraVidro(P.ondeL, true); if (BZ.r) luzBusca(); };
+  tela.className = a === 'inicio' ? 'cheio' : ''; tela.innerHTML = t; $('.topo', tela)?.insertAdjacentHTML('beforeend', cena(a, { ranking: 'corrida', mural: 'varal', louvor: 'palco', chat: 'roda', mapa: 'atlas' }[a] || '')); if (COR_ABA[a]) { tela.style.setProperty('--f', COR_ABA[a][0]); tela.style.setProperty('--t', COR_ABA[a][1]); } if (a === 'estudar' && !U.livro) { esCentra(true); ES.ate = Math.max(ES.ate, Date.now() + 4500); } if (a === 'inicio') { mostraVidro(P.ondeL, true); if (BZ.r) luzBusca(); };
   $$('input[id],textarea[id]', tela).forEach(e => { if (U.campos[e.id] && !['i-filtro', 'i-busca'].includes(e.id)) e.value = U.campos[e.id]; });
   if (fid && $('#' + fid)) { const e = $('#' + fid); e.focus({ preventScroll: true }); try { e.setSelectionRange(ss, ss); } catch { /* tipo sem seleção */ } }
   $('#dock').innerHTML = ABAS.map(([k, nn]) => `<a href="#${k}"${k === a ? ' aria-current="page"' : ''}>${ic(k)}${nn}</a>`).join('');
   if (outra || U.primeira === undefined) { U.primeira = 1; const at = $('#dock [aria-current]'); if (at) { const d = $('#dock'); d.scrollLeft = at.offsetLeft - d.clientWidth / 2 + at.offsetWidth / 2; } }
-  bordas(); recados(); chDepois(); $('#bt-eu').innerHTML = avatarSVG(eu().av, false) + `<span>${h(meuNome().split(' ')[0] || 'Meu perfil')}</span>`;
+  bordas(); recados(); chDepois(); mpLiga(); $('#bt-eu').innerHTML = avatarSVG(eu().av, false) + `<span>${h(meuNome().split(' ')[0] || 'Meu perfil')}</span>`;
   mostrarBarra(); if (topo || U.topo) { U.topo = 0; scrollTo(0, 0); }
 }
 const naaLigada = () => !!(versao(P.ver).fora || U.par && versao(U.par).fora);

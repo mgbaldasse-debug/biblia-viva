@@ -5,7 +5,7 @@ const vizinha = d => ABAS[ABAS.findIndex(x => x[0] === U.aba) + d];
 const TECLA = 'input,textarea,select,[contenteditable]';
 // quem rola de lado por conta própria (menu, prateleira, listas) fica com o gesto
 const temRolagem = e => { for (; e && e !== document.body; e = e.parentElement) if (e.scrollWidth > e.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(e).overflowX)) return true; return false; };
-const livre = e => !dlg.open && !e.closest(`${TECLA},dialog,.mlc,#dock,#bola,#tocador,#barra,.bz`) && !temRolagem(e);
+const livre = e => !dlg.open && !e.closest(`${TECLA},dialog,.mlc,.mpv,#dock,#bola,#tocador,#barra,.bz`) && !temRolagem(e);
 function solta(ms = 220) { tela.style.transition = ms && !parado() ? `transform ${ms}ms,opacity ${ms}ms` : ''; tela.style.transform = tela.style.opacity = ''; setTimeout(() => { tela.style.transition = ''; }, ms); }
 function muda(d, alvo) {
   if (alvo?.closest?.('.prat')) { solta(0); return A.es(d * 3); } // na prateleira, o gesto passa os livros
