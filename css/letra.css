@@ -1,0 +1,10 @@
+/* letra e espaço. Tamanhos: 13, 16, 20, 28 e o número grande. Espaços em múltiplos de 8. */
+body{letter-spacing:-.011em;font-optical-sizing:auto;font-feature-settings:"cv11","ss03"}h1,h2{font-weight:650;letter-spacing:-.042em}h3{letter-spacing:-.022em}.b{letter-spacing:-.015em}
+.marca{font-weight:650;letter-spacing:-.04em}nav.d a{letter-spacing:-.03em}
+/* Home: rótulo pequeno, valor em destaque, espaços iguais */
+.hx{gap:16px 40px;padding-block:24px 32px}.ht{gap:16px}.oi{gap:16px;margin-bottom:0}.hero .oi h1{font-weight:650;letter-spacing:-.042em;line-height:1.1}.hero .oi p{font-size:13px;margin-top:4px}.hero .oi .b.s{font-size:13px;min-height:44px;padding-inline:16px}
+.vdia{padding:24px;gap:16px}.vdia figcaption{font-size:13px}.vdia blockquote{font-weight:600;letter-spacing:-.03em;line-height:1.35}.vdia blockquote.lg{letter-spacing:-.02em;line-height:1.45}.vdia>b,.ac button{font-size:13px}.ac{gap:0 24px;padding-top:8px;margin-bottom:-12px}
+.tj{padding:16px;gap:0;align-content:start;display:flex;flex-direction:column}.tj span{font-size:13px;line-height:1.35}.tj b{font-size:20px;font-weight:650;letter-spacing:-.04em;margin-block:2px}.tj i{margin-top:auto;translate:0 -2px}.tj span:last-of-type{margin-bottom:16px}
+.num div{padding:16px 6px;gap:4px}.num dt{letter-spacing:-.02em}.num dd{font-weight:650;letter-spacing:-.04em;line-height:1.1}.hero .dica{font-size:13px;text-align:center}
+.mi{padding-block:40px 32px;gap:24px}
+@media(max-width:420px){.hero .oi h1{font-size:20px}.oi{gap:12px}}
