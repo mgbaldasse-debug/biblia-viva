@@ -34,8 +34,8 @@ ${listaGrupo()}
 ${colecao()}
 ${WEB ? acWeb() : cv ? `<section class="card acv2"><div><h2>Convidar uma pessoa</h2><ol><li>Abra <b>Compartilhar</b>, no alto desta página no Claude.</li><li>Escreva o e-mail da conta Claude da pessoa.</li><li>Escolha <b>Editor</b>. Só assim os dados dela ficam salvos.</li><li>Mande a mensagem de convite abaixo.</li></ol></div><div><p class="acm" id="ac-m">${h(CONVITE)}</p><button class="b v" data-a="convite">Copiar convite</button><p class="mute">Quem entra como Editor também consegue alterar o app. Convide só pessoas de confiança.</p></div></section>` : ''}`;
 }
-const convite = () => WEB ? `Oi! Entre na Bíblia Viva para ler, estudar e jogar com o nosso grupo. É só abrir o link e criar sua conta com e-mail ou Google: ${WEB.link()}` : CONVITE;
-const CONVITE = `Oi! Estou usando a Bíblia Viva para ler, estudar e jogar em grupo. Entre com a sua conta Claude pelo link: ${LINK_APP}`;
+const convite = () => WEB ? `Oi. Entre na Bíblia Viva para ler, estudar e jogar com o nosso grupo. É só abrir o link e criar sua conta com e-mail ou Google: ${WEB.link()}` : CONVITE;
+const CONVITE = `Oi. Estou usando a Bíblia Viva para ler, estudar e jogar em grupo. Entre com a sua conta Claude pelo link: ${LINK_APP}`;
 const novaObs = txt => { limpaNota(''); U.nota = { id: '', ref: '', txt, comp: false }; U.nv = 'minhas'; notas(); };
 // só na versão aberta: convite com link e código, e a conta da pessoa
 function acWeb() {

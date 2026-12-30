@@ -1,0 +1,33 @@
+/* Acabamento feito com a skill unslop, de Damir Sokolovsky (@heydamir), CC BY 4.0: github.com/heydamir/unslop
+   Direção. Mundo: o livro encadernado, papel, tinta vinho e fita dourada. Um acento (vinho) e um destaque (dourado).
+   A cor forte fica nas ilustrações; fundo, botões e cartões ficam quietos. Assinatura: a fita dourada de marcar página.
+   Mantido a pedido da dona do app: ilustrações, saudação, menu em pílula com letras maiúsculas e ícones que se mexem. */
+:root{--bg:light-dark(#faf6f1,#141011);--alt:light-dark(#fffdfa,#1d1718);--card:light-dark(#fffdfa,#211a1c);--soft:light-dark(#f1eae2,#2c2325);--ink:light-dark(#2a1319,#f3ebe6);--mute:light-dark(#6b565a,#b5a5a3);--line:light-dark(#2a131917,#f3ebe61a);--rosa:light-dark(#8c1c46,#b23a63);--rosa-t:light-dark(#8c1c46,#f0a3b8);--tinta:light-dark(#f4e6e6,#3a2229);--vinho:#2a0f18;--ouro:#f2c67a;--som:0 8px 24px light-dark(#2a13190f,#00000047);--calma:cubic-bezier(.22,1,.36,1)}
+/* cor: sem manchas, brilhos ou degradês de um tom para outro na moldura */
+body{background:var(--bg)}.hero{background:light-dark(#f4ebe2,#1b1315)!important}
+.vdia{background:light-dark(#6d1737,#4a1529)!important;border:0}.ros svg{filter:none}
+#bola{background:var(--rosa);border:0;box-shadow:0 8px 24px #2a131933}.bolha{background:var(--ouro)!important;box-shadow:none!important}
+.pg i,.tj i::before,.rk .bp::before{background:var(--ouro)}.fim .n,.vd blockquote{background:none;color:var(--ink);-webkit-text-fill-color:currentColor}.fx{background:#6d1737}.fx .fim .n,.fx .n{color:#fff}
+.bc,.bc:focus-within,nav.d,header.t{box-shadow:none}.bc{border:1px solid var(--line)}.bc:focus-within{outline:2px solid var(--rosa);outline-offset:2px}header.t{background:var(--bg);border-bottom-color:var(--line);-webkit-backdrop-filter:none;backdrop-filter:none}
+#bt-chat.tem{background:var(--rosa)!important;animation-iteration-count:3}#bt-chat.tem svg{animation-iteration-count:3}
+.pd3>div>b{background:#6b4a8e;box-shadow:none;border-radius:12px 12px 4px 4px}.pd3 .l1>b{background:#f2c67a;color:#2a0f18}.pd3 .l3>b{background:#b04a5e}.pd3 .cr{animation:none}
+.acn div{background:var(--soft)}
+/* letra: três pesos, número alinhado, texto pequeno sem aperto */
+body,nav.d a,.num dt,.vdia blockquote.lg,.b{letter-spacing:0}h1,h2{font-weight:600;letter-spacing:-.028em}h3,.marca{font-weight:600;letter-spacing:-.012em}.hero .oi h1,.tj b,.num dd{font-weight:600;letter-spacing:-.02em}.vdia blockquote{font-weight:500;letter-spacing:-.012em}.num dd,.acn dd,.rk li>span,.pd3 b{font-variant-numeric:tabular-nums}
+/* cantos: por tamanho, com o de dentro menor que o de fora */
+.b,.tmp a,.hero .b.s{border-radius:12px}.tmp{border-radius:16px;padding:4px;gap:4px}.ref{border-radius:8px;padding:4px 8px}.card,.pd,.vz,.mu article,.acn div,.pe article,.op button,.nts article{border-radius:16px}.bc{border-radius:16px;padding:6px 6px 6px 16px}.bc .b.s{border-radius:10px;background:var(--rosa)!important}
+#entrada .ngv,.ngo{border-radius:12px}
+.card,.pd,.vz,.pe article{box-shadow:none}
+/* fita de marcar página: só onde a leitura parou e no versículo do dia */
+.vdia .arte{display:none}.vdia::after,.tj[data-a="ir:ler"]::after{content:"";position:absolute;top:0;right:24px;width:16px;height:40px;background:var(--ouro);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}.tj[data-a="ir:ler"]::after{right:16px;width:12px;height:28px}
+.tj:hover{transform:none}.tj,.b{transition:background-color .16s var(--calma),transform .16s var(--calma)}.b:active,.tj:active{transform:scale(.98)}
+/* ritmo: grupo junto, seções separadas */
+.acn div:first-child:nth-last-child(5){grid-column:1/-1}
+.acst{flex-wrap:nowrap}.acst span{flex:1}.dv>header{background:color-mix(in oklab,var(--c) 62%,#2a0f18)}.dv .row .b{padding-inline:16px}
+.chips{border-radius:16px;padding:4px}.chips>*{border-radius:12px}nav.d{--fd:light-dark(#fffdfa,#211a1c)}
+.topo>p{text-wrap:pretty}@media(max-width:899px){body[data-aba=devocional] .topo>p,.topo:has(.dvc)>p{text-wrap:balance}}
+/* Ranking: a subida vai até a borda da tela e o título cresce */
+body[data-aba=ranking] main:has(.topo){padding-top:0}body[data-aba=ranking] .topo h1{font-size:40px;letter-spacing:-.05em;line-height:1}
+@media(max-width:899px){body[data-aba=ranking] .topo{margin-inline:-20px;border-radius:0 0 28px 28px}}
+@media(min-width:900px){body[data-aba=ranking] .topo h1{font-size:56px}body[data-aba=ranking] .topo{border-radius:0 0 32px 32px}}
+@media(min-width:1241px){nav.d a{font-size:13px;padding-inline:6px;letter-spacing:0}.eu span{display:none}}

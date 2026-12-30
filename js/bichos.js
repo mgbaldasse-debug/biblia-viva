@@ -54,7 +54,7 @@ const Bichos = (() => {
     const ts = Date.now(); if (!chave || !podeGrupo() || !G.pronto || onLista().length < 2) return aoTocar(b, id);
     try { await garante('amens', G.uid); const ids = { ...(G.amens[G.uid]?.ids || {}), _on: ts, _p: chave, _pt: ts }; G.amens = { ...G.amens, [G.uid]: { ids } }; gravar('amens/' + G.uid, { ids }); } catch { return aoTocar(b, id); }
     await new Promise(f => setTimeout(f, 1000)); const v = rivais(chave)[0];
-    if (v && (v[0] < ts || v[0] === ts && v[1] < G.uid)) return avisar(`Quase! ${quem(v[1]).nick.split(' ')[0]} tocou primeiro e pegou ${b.nome.toLowerCase()}.`);
+    if (v && (v[0] < ts || v[0] === ts && v[1] < G.uid)) return avisar(`Quase. ${quem(v[1]).nick.split(' ')[0]} tocou primeiro e pegou ${b.nome.toLowerCase()}.`);
     aoTocar(b, id, true);
   }
   // outra pessoa pegou: some daqui na hora
