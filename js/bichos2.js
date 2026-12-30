@@ -25,11 +25,3 @@ Object.values(BICHOS2).forEach(b => { b.turma = 2; });
 const bichoDe = id => BICHOS[id] || BICHOS2[id];
 const turma1 = () => ['gato', ...Object.keys(BICHOS)];
 const abriuTurma2 = () => turma1().every(k => P.bic[k]);
-// os raros vêm no máximo uma vez por hora
-const RARO = { pode: id => Date.now() - (guarda.ler('bv-raros', {})[id] || 0) >= 36e5, veio: id => guarda.por('bv-raros', { ...guarda.ler('bv-raros', {}), [id]: Date.now() }) };
-// quem ainda falta na coleção tem mais chance de aparecer
-function sorteiaBicho(ultimo) {
-  const ids = [...Object.keys(BICHOS), ...(abriuTurma2() ? Object.keys(BICHOS2) : [])], raros = ids.filter(k => bichoDe(k).raro && RARO.pode(k));
-  if (raros.length && Math.random() < .12) return raros[Math.floor(Math.random() * raros.length)];
-  const op = ids.filter(k => !bichoDe(k).raro && k !== ultimo).flatMap(k => P.bic[k] ? [k] : [k, k, k]); return op[Math.floor(Math.random() * op.length)];
-}

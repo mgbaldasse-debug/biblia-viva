@@ -158,7 +158,7 @@ async function tirarItem(c, u, id) {
   G[c] = { ...G[c], [u]: { itens } }; return gravar(`${c}/${u}`, { itens });
 }
 const contaAmem = id => Object.values(G.amens).filter(d => d?.ids?.[id]).length;
-async function trocaAmem(id) { try { await garante('amens', G.uid); } catch { return false; } const ids = { ...(G.amens[G.uid]?.ids || {}) }; ids[id] ? delete ids[id] : ids[id] = 1; G.amens = { ...G.amens, [G.uid]: { ids } }; return gravar('amens/' + G.uid, { ids }); }
+async function trocaAmem(id, v = 1) { try { await garante('amens', G.uid); } catch { return false; } const ids = { ...(G.amens[G.uid]?.ids || {}) }; ids[id] === v ? delete ids[id] : ids[id] = v; G.amens = { ...G.amens, [G.uid]: { ids } }; return gravar('amens/' + G.uid, { ids }); }
 
 // anotações: a privada fica só na área da pessoa; a compartilhada ganha uma cópia no grupo
 async function salvarNota(n) {
