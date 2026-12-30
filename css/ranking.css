@@ -1,0 +1,7 @@
+/* Ranking: a subida vai até a borda da tela, o título cresce e o pódio tem cores lisas */
+body[data-aba=ranking] main:has(.topo){padding-top:0}body[data-aba=ranking] .topo h1{font-size:40px;letter-spacing:-.05em;line-height:1;font-weight:600}
+body[data-aba=ranking] .pd3>div>b{background:#6b4a8e;box-shadow:none;border-radius:12px 12px 4px 4px}body[data-aba=ranking] .pd3 .l1>b{background:#f2c67a;color:#2a0f18}body[data-aba=ranking] .pd3 .l3>b{background:#b04a5e}body[data-aba=ranking] .pd3 .cr{animation:none}body[data-aba=ranking] .rk .bp::before{background:#f2c67a}
+@media(max-width:899px){body[data-aba=ranking] .topo{margin-inline:-20px;border-radius:0 0 28px 28px}}
+@media(min-width:900px){body[data-aba=ranking] .topo h1{font-size:56px}body[data-aba=ranking] .topo{border-radius:0 0 32px 32px}}
+/* computador: o último nome do menu não encosta no ícone do chat */
+@media(min-width:1241px){nav.d a{font-size:13px;padding-inline:6px;letter-spacing:0}.eu span{display:none}}
