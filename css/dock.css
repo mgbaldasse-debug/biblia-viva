@@ -1,0 +1,38 @@
+/* menu das abas: pílula solta da borda, no celular */
+.bolha{display:none}
+@media(max-width:899px){
+nav.d{--fd:light-dark(#fff7f4,#2f0a1e);inset:auto 0 calc(14px + env(safe-area-inset-bottom));margin-inline:auto;width:max-content;max-width:calc(100vw - 32px);height:68px;padding:6px;border-radius:99px;background:var(--fd);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid light-dark(#7d14501f,#fbd28b40);box-shadow:0 2px 4px light-dark(#7d14501a,#0006),0 16px 36px light-dark(#7d145047,#000000b3);align-items:stretch;overscroll-behavior-x:contain}
+nav.d a{flex:none;min-width:62px;padding:0 13px;gap:4px;align-content:center;border-radius:99px;font-size:12px;line-height:1;z-index:1;-webkit-tap-highlight-color:transparent;transition:color .25s}nav.d a[aria-current]{background:none}nav.d .ic{width:24px;height:24px;overflow:visible;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}nav.d a:active .ic{transform:scale(.82)}
+.bolha{display:block;position:absolute;left:0;top:6px;bottom:6px;border-radius:99px;background:linear-gradient(160deg,#ffe0a3,#f9c873);box-shadow:0 4px 12px #c9872f59}nav.d.pronto .bolha{transition:transform .5s cubic-bezier(.3,1.35,.45,1),width .4s cubic-bezier(.3,1.2,.5,1)}
+nav.d::before,nav.d::after{content:"";position:sticky;z-index:2;flex:none;width:34px;margin-block:-6px;pointer-events:none;transition:opacity .2s}nav.d::before{left:-6px;margin-right:-34px;background:linear-gradient(90deg,var(--fd) 15%,#0000)}nav.d::after{right:-6px;margin-left:-34px;background:linear-gradient(270deg,var(--fd) 15%,#0000)}nav.d.ini::before,nav.d.fim::after{opacity:0}
+.nb{top:4px;right:6px}
+}
+/* movimento de cada ícone */
+nav.d .ic path{transform-box:fill-box;transform-origin:50% 50%}
+.toca .k-casa{animation:dkPula .6s}.ic .k-porta{transform-origin:0 50%!important}.toca .k-porta{animation:dkPorta .85s}
+.toca .k-sobe{animation:dkSobe .8s cubic-bezier(.2,.9,.3,1)}.ic .k-raio{transform-origin:50% 160%!important}.toca .k-raio{animation:dkRaio .9s}
+.ic .k-pagE{transform-origin:100% 50%!important}.ic .k-pagD{transform-origin:0 50%!important}.toca .k-pagE{animation:dkPag .8s}.toca .k-pagD{animation:dkPag .8s .12s}
+.toca .k-lupa{animation:dkLupa .9s ease-in-out}
+.toca .k-t1,.toca .k-t2,.toca .k-t3{animation:dkBarra .5s}.toca .k-t2{animation-delay:.12s}.toca .k-t3{animation-delay:.24s}
+.toca .k-a1{animation:dkPula .5s}.toca .k-a2{animation:dkPula .5s .18s}
+.toca .d-jogar{animation:dkGira .7s}.toca .k-cruz{animation:dkCresce .45s}.toca .k-bot{animation:dkCresce .45s .25s}
+.ic .k-taca{transform-origin:50% 100%!important}.toca .k-taca{animation:dkTaca .85s}.toca .k-um{animation:dkTaca .85s,dkBrilha .85s}
+.ic .k-bil{transform-origin:0 100%!important}.toca .k-bil{animation:dkBil .7s}.ic .k-l1,.ic .k-l2{transform-origin:0 50%!important}.toca .k-l1{animation:dkLinha .5s .15s both}.toca .k-l2{animation:dkLinha .5s .35s both}
+.ic .k-c1{transform-origin:15% 100%!important}.ic .k-c2{transform-origin:85% 100%!important}.toca .k-c1{animation:dkFala .5s}.toca .k-c2{animation:dkFala .5s .25s both}
+.ic .k-portao{transform-origin:50% 0!important}.toca .k-portao{animation:dkPortao .9s}
+@keyframes dkPula{0%,100%{transform:none}35%{transform:translateY(-5px) scale(.96,1.06)}70%{transform:translateY(0) scale(1.08,.9)}}
+@keyframes dkPorta{0%,100%{transform:none}40%,60%{transform:scaleX(.25) skewY(12deg)}}
+@keyframes dkSobe{0%{transform:translateY(7px);opacity:0}60%{transform:translateY(-1.500px);opacity:1}100%{transform:none}}
+@keyframes dkRaio{0%,35%{transform:scale(.4);opacity:0}70%{transform:scale(1.18);opacity:1}100%{transform:none}}
+@keyframes dkPag{0%,100%{transform:none}45%{transform:scaleX(.2) skewY(-10deg)}}
+@keyframes dkLupa{0%,100%{transform:none}25%{transform:translate(-3px,-2px) rotate(-12deg)}50%{transform:translate(1px,-4px) scale(1.12)}75%{transform:translate(3px,1px) rotate(10deg)}}
+@keyframes dkBarra{0%,100%{transform:none}45%{transform:scaleY(1.7)}}
+@keyframes dkGira{0%,100%{rotate:0deg}25%{rotate:-16deg}60%{rotate:13deg}}
+@keyframes dkCresce{0%,100%{transform:none}50%{transform:scale(1.55)}}
+@keyframes dkTaca{0%,100%{transform:none}25%{transform:translateY(-4px) rotate(-10deg)}55%{transform:translateY(-4px) rotate(10deg)}80%{transform:scale(1.06,.92)}}
+@keyframes dkBrilha{50%{stroke-width:4}}
+@keyframes dkBil{0%,100%{transform:none}30%{transform:rotate(-12deg)}65%{transform:rotate(7deg)}}
+@keyframes dkLinha{0%{transform:scaleX(0)}100%{transform:none}}
+@keyframes dkFala{0%{transform:scale(.3)}65%{transform:scale(1.15)}100%{transform:none}}
+@keyframes dkPortao{0%,100%{transform:none}40%,60%{transform:scaleY(.25)}}
+@media(prefers-reduced-motion:reduce){.toca .ic,.toca .ic path{animation:none!important}nav.d.pronto .bolha,nav.d .ic{transition:none}}

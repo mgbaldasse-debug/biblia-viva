@@ -240,8 +240,7 @@ async function desenhar(topo) {
   tela.className = a === 'inicio' ? 'cheio' : ''; tela.innerHTML = t; $('.topo', tela)?.insertAdjacentHTML('beforeend', cena(a, { ranking: 'corrida', mural: 'varal', louvor: 'palco', chat: 'roda', mapa: 'atlas' }[a] || '')); if (COR_ABA[a]) { tela.style.setProperty('--f', COR_ABA[a][0]); tela.style.setProperty('--t', COR_ABA[a][1]); } if (a === 'estudar' && !U.livro) { esCentra(true); ES.ate = Math.max(ES.ate, Date.now() + 4500); } if (a === 'inicio') { mostraVidro(P.ondeL, true); if (BZ.r) luzBusca(); };
   $$('input[id],textarea[id]', tela).forEach(e => { if (U.campos[e.id] && !['i-filtro', 'i-busca'].includes(e.id)) e.value = U.campos[e.id]; });
   if (fid && $('#' + fid)) { const e = $('#' + fid); e.focus({ preventScroll: true }); try { e.setSelectionRange(ss, ss); } catch { /* tipo sem seleção */ } }
-  $('#dock').innerHTML = ABAS.map(([k, nn]) => `<a href="#${k}"${k === dona(a) ? ' aria-current="page"' : ''}>${ic(k)}${nn}</a>`).join('');
-  if (outra || U.primeira === undefined) { U.primeira = 1; const at = $('#dock [aria-current]'); if (at) { const d = $('#dock'); d.scrollLeft = at.offsetLeft - d.clientWidth / 2 + at.offsetWidth / 2; } }
+  U.primeira = 1; doca(a);
   bordas(); recados(); chDepois(); mpLiga(); $('#bt-eu').innerHTML = avatarSVG(eu().av, false) + `<span>${h(meuNome().split(' ')[0] || 'Meu perfil')}</span>`;
   mostrarBarra(); if (topo || U.topo) { U.topo = 0; scrollTo(0, 0); }
 }
