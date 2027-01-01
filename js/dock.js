@@ -2,6 +2,7 @@
 const DK = {
   inicio: [['M3 11l9-8 9 8v10H3z', 'k-casa'], ['M9 21v-6h6v6', 'k-porta']],
   devocional: [['M6 18a6 6 0 0112 0', 'k-sobe'], ['M12 4v4M4 9l2 2M20 9l-2 2', 'k-raio'], ['M3 18h18M8 22h8']],
+  plano: [['M4 5h16v16H4zM4 10h16'], ['M8 3v4M16 3v4', 'k-sobe'], ['M8.500 15l2.500 2.500 4.500-4.500', 'k-cruz']],
   ler: [['M12 6v15'], ['M12 6Q8 3 3 4v15q5-1 9 2', 'k-pagE'], ['M12 6q4-3 9-2v15q-5-1-9 2', 'k-pagD']],
   estudar: [['M10 3a7 7 0 100 14 7 7 0 000-14zM15.500 15.500L21 21', 'k-lupa']],
   tempo: [['M3 12h18'], ['M6 8v8', 'k-t1'], ['M12 5v14', 'k-t2'], ['M18 8v8', 'k-t3']],

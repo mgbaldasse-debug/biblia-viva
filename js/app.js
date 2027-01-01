@@ -3,13 +3,14 @@ const I = {
   inicio: 'M3 11l9-8 9 8v10h-6v-6H9v6H3z', ler: 'M12 6Q8 3 3 4v15q5-1 9 2 4-3 9-2V4q-5-1-9 2zM12 6v15', estudar: 'M10 3a7 7 0 100 14 7 7 0 000-14zM15.500 15.500L21 21',
   tempo: 'M3 12h18M6 8v8M12 5v14M18 8v8', mapa: 'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15', apostolos: 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21q0-7 7-7t7 7M16 4a4 4 0 010 7M18 14q4 1 4 7', jogar: 'M7 8h10q5 0 5 6t-4 5l-3-3H9l-3 3q-4 1-4-5t5-6zM8 11v4M6 13h4M16 12h.1M18 14h.1',
   ranking: 'M8 21h8M12 17v4M6 4h12v5a6 6 0 01-12 0zM6 6H2q0 6 5 6M18 6h4q0 6-5 6', louvor: 'M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z', mural: 'M4 4h16v12H10l-6 5z',
+  plano: 'M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M8.500 15l2.500 2.500 4.500-4.500',
   devocional: 'M3 18h18M6 18a6 6 0 0112 0M12 4v4M4 9l2 2M20 9l-2 2M8 22h8',
   chat: 'M3 5h13v9H9l-4 4v-4H3zM19 9h2v9h-2v3l-3-3h-5',
   acessos: 'M3 21V8h4v3h3V8h4v3h3V8h4v13zM9.500 21v-4a2.500 2.500 0 015 0v4',
   sol: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2', lua: 'M20 14A8 8 0 0110 4a8 8 0 1010 10z', x: 'M5 5l14 14M19 5L5 19',
 };
 const ic = n => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`;
-const ABAS = [['inicio', 'Home'], ['devocional', 'Devocional'], ['ler', 'Ler'], ['estudar', 'Estudar'], ['tempo', 'Tempo'], ['apostolos', 'Apóstolos'], ['jogar', 'Jogar'], ['ranking', 'Ranking'], ['mural', 'Mural'], ['chat', 'Chat'], ['acessos', 'Acessos']];
+const ABAS = [['inicio', 'Home'], ['devocional', 'Devocional'], ['plano', 'Plano'], ['ler', 'Ler'], ['estudar', 'Estudar'], ['tempo', 'Tempo'], ['apostolos', 'Apóstolos'], ['jogar', 'Jogar'], ['ranking', 'Ranking'], ['mural', 'Mural'], ['chat', 'Chat'], ['acessos', 'Acessos']];
 // o mapa mora dentro da aba Tempo
 const dona = a => a === 'mapa' ? 'tempo' : a;
 const tempoMapa = a => `<div class="tmp" role="group" aria-label="Tempo">${[['tempo', 'Linha do tempo'], ['mapa', 'Mapa']].map(x => `<a href="#${x[0]}"${x[0] === a ? ' aria-current="page"' : ''}>${ic(x[0])}${x[1]}</a>`).join('')}</div>`;
@@ -28,7 +29,7 @@ function ir(aba, topo) { if (location.hash.slice(1) !== aba) { U.topo = 1; locat
 addEventListener('hashchange', () => desenhar(true));
 
 const TELAS = {
-  acessos: () => telaAcessos(), devocional: () => telaDevocional(),
+  acessos: () => telaAcessos(), devocional: () => telaDevocional(), plano: () => telaPlano(),
   async inicio() {
     const r = versoDia(), t = await versos(r), jogou = P.dia === diaK(), l = porCod[P.ondeL], lidos = Object.keys(P.lidos).length, nv = Object.values(P.niveis).filter(n => n >= 7).length, ontem = new Date(); ontem.setDate(ontem.getDate() - 1);
     const seq = [diaK(), diaK(ontem)].includes(P.seqD) ? P.seq : 0, hoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -102,7 +103,7 @@ ${mlEntrada()}<h2 style="margin-bottom:12px">Outros jogos</h2><div class="g3 jg"
 ${podio(ls, nome)}
 ${ls.length ? `<ol class="rk">${ls.map((x, i) => `<li class="${x.u === meu ? 'eu2' : ''}" style="--p:${x.v / ls[0].v * 100}%"><span>${i + 1}º</span>${avatarSVG(x.p.av || 'noe')}<div>${nome(x)}<small>${titulo(+x.p.xp || 0)[1]}, nível ${+x.p.nivel || 0} da jornada${x.p.seq > 1 ? `, ${+x.p.seq} dias seguidos` : ''}</small><i class="bp"></i></div><span>${x.v}</span></li>`).join('')}</ol>` : `<div class="vz st" style="justify-items:center"><p>Ninguém pontuou ${k === 'dia' ? 'hoje' : k === 'sem' ? 'nesta semana' : 'ainda'}. A primeira posição está livre.</p><button class="b v" data-a="jogo:dia">Fazer o desafio de hoje</button></div>`}
 ${comparacao()}
-<section class="card st" style="margin-top:24px"><h2>Como os pontos funcionam</h2><p>Cada pergunta nova vale de 10 a 50 pontos, conforme o nível, com bônus por acertos seguidos. As perguntas do topo de Jogar valem o mesmo, sem o bônus. Repetir uma pergunta já acertada vale 2. O devocional vale 10, e escrever sua resposta soma mais 10. O desafio de hoje vale 20 por acerto e só pode ser feito uma vez. O ranking da semana recomeça na segunda-feira.</p><p class="mute">Títulos: ${TITULOS.map(t => `${t[1]} (${t[0].toLocaleString("pt-BR")})`).join(', ')}.</p></section>`;
+<section class="card st" style="margin-top:24px"><h2>Como os pontos funcionam</h2><p>Cada pergunta nova vale de 10 a 50 pontos, conforme o nível, com bônus por acertos seguidos. As perguntas do topo de Jogar valem o mesmo, sem o bônus. Repetir uma pergunta já acertada vale 2. O devocional vale 10, e escrever sua resposta soma mais 10. Cada dia concluído no plano de leitura vale 10. O desafio de hoje vale 20 por acerto e só pode ser feito uma vez. O ranking da semana recomeça na segunda-feira.</p><p class="mute">Títulos: ${TITULOS.map(t => `${t[1]} (${t[0].toLocaleString("pt-BR")})`).join(', ')}.</p></section>`;
   },
 
   async louvor() {
@@ -238,7 +239,7 @@ async function desenhar(topo) {
   let t; try { t = await TELAS[a](); } catch (e) { console.error(e); t = '<div class="vz st" style="justify-items:center"><p>Não consegui carregar esta parte. Verifique a internet.</p><button class="b" data-a="denovo">Tentar de novo</button></div>'; }
   if (n !== vez) return;
   campos(); const f = document.activeElement, fid = tela.contains(f) ? f.id : '', ss = f?.selectionStart;
-  tela.className = a === 'inicio' ? 'cheio' : ''; tela.innerHTML = t; $('.topo', tela)?.insertAdjacentHTML('beforeend', cena(a, { ranking: 'corrida', mural: 'varal', louvor: 'palco', chat: 'roda', mapa: 'atlas' }[a] || '')); if (COR_ABA[a]) { tela.style.setProperty('--f', COR_ABA[a][0]); tela.style.setProperty('--t', COR_ABA[a][1]); } if (a === 'estudar' && !U.livro) { esCentra(true); ES.ate = Math.max(ES.ate, Date.now() + 4500); } if (a === 'inicio') { mostraVidro(P.ondeL, true); if (BZ.r) luzBusca(); };
+  tela.className = a === 'inicio' ? 'cheio' : ''; tela.innerHTML = t; $('.topo', tela)?.insertAdjacentHTML('beforeend', cena(a, { ranking: 'corrida', mural: 'varal', louvor: 'palco', chat: 'roda', mapa: 'atlas', plano: 'lampadas' }[a] || '')); if (COR_ABA[a]) { tela.style.setProperty('--f', COR_ABA[a][0]); tela.style.setProperty('--t', COR_ABA[a][1]); } if (a === 'estudar' && !U.livro) { esCentra(true); ES.ate = Math.max(ES.ate, Date.now() + 4500); } if (a === 'inicio') { mostraVidro(P.ondeL, true); if (BZ.r) luzBusca(); };
   $$('input[id],textarea[id]', tela).forEach(e => { if (U.campos[e.id] && !['i-filtro', 'i-busca'].includes(e.id)) e.value = U.campos[e.id]; });
   if (fid && $('#' + fid)) { const e = $('#' + fid); e.focus({ preventScroll: true }); try { e.setSelectionRange(ss, ss); } catch { /* tipo sem seleção */ } }
   U.primeira = 1; doca(a);
@@ -322,7 +323,7 @@ async function poeLouvor(m) { if (!podeGrupo()) return avisar(estadoGrupo()); aw
 const TOM_AP = ['#0f6b7a', '#c2255f', '#6a4bc0', '#c65a2e', '#a4508b'];
 const A = {
   compara: u => { if (u !== euId()) U.cmp = u; const c = $('#cmp'); if (c) { c.outerHTML = comparacao(); $('#cmp').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); } },
-  ...REP, ...ACE, ...GRP, ...LEV, ...DVA, ...MLA,
+  ...REP, ...ACE, ...GRP, ...LEV, ...DVA, ...PLA, ...MLA,
   plvai: d => plVai(+d, 1), plsug: () => { const e = $('#i-mus') || $('#i-procura') || $('.sp1'); e.scrollIntoView({ block: 'center' }); e.focus?.({ preventScroll: true }); },
   es: d => esVai(ES.i + +d, 1), esvai: i => esVai(+i, 1), esabre: () => A.livro(esLivro().c), espara: () => { ES.para = !ES.para; const b = $('#es-p'); b.setAttribute('aria-label', ES.para ? 'Continuar' : 'Pausar'); $('path', b).setAttribute('d', ES.para ? 'M8 5l11 7-11 7z' : 'M8 5v14M16 5v14'); if (!ES.para) { b.blur(); ES.ate = Date.now() + 1200; } },
   escreve: t => { U.mt = t; desenhar().then(() => { const f = $('[data-f=mural]'); f?.scrollIntoView({ behavior: 'smooth', block: 'center' }); (f && $('#i-mref,#i-mmus,#i-mtxt', f))?.focus({ preventScroll: true }); }); },
@@ -446,19 +447,19 @@ $('#bt-eu').onclick = () => A.perfil();
 
 G.mudou = c => {
   if (c === 'louvor') return LIVROS.length ? chChegou() : undefined;
-  if (c === 'amens') { onChegou(); if (!LIVROS.length) return; onPinta(); if (!onVotos()) return; if (U.aba === 'chat') return chPinta(); }
+  if (c === 'amens') { onChegou(); if (!LIVROS.length) return; onPinta(); { const e = $('#pl-g'); if (e) e.innerHTML = plGrupo(); } if (!onVotos()) return; if (U.aba === 'chat') return chPinta(); }
   if (c === 'acesso' && G.pronto && !document.hidden) { ON.t = Date.now(); onBate(); }
   if (c === 'pontos' && LIVROS.length) { onPinta(); if (U.aba === 'chat') return chPinta(); }
   if (LIVROS.length && c !== 'notas' && c !== 'louvor') recados(c);
   if (c === 'notas' && dlg.open && painel === 'nota') { const f = document.activeElement?.id; campos(); if (!f) notas(); }
-  const usa = { acesso: 1, progresso: ['inicio', 'devocional', 'ler', 'ranking', 'acessos'], pontos: ['ranking', 'mural', 'inicio', 'acessos', 'devocional'], mural: ['mural', 'inicio'], amens: ['mural', 'inicio'], notas: ['ler', 'acessos'] }[c];
+  const usa = { acesso: 1, progresso: ['inicio', 'devocional', 'plano', 'ler', 'ranking', 'acessos'], pontos: ['ranking', 'mural', 'inicio', 'acessos', 'devocional'], mural: ['mural', 'inicio'], amens: ['mural', 'inicio'], notas: ['ler', 'acessos'] }[c];
   if (LIVROS.length && (usa === 1 || usa?.includes(U.aba)) && !(U.aba === 'ler' && U.sel.length)) usa === 1 ? desenhar() : redesenha();
 };
 async function iniciar(est) {
   if (est?.campos) { U.campos = est.campos; Q = est.Q || null; Object.assign(U, est.u || {}); }
   pintaModo(); $('#gato').innerHTML = GATO; $('#gato').hidden = !P.bichos;
   $('#gato').onclick = () => pegaBicho(GATINHO, 'gato');
-  try { let j; [LIVROS, JOGOS, PESSOAS] = await Promise.all(['data/livros.json', 'data/jogos.json', 'data/pessoas.json'].map(pega)); LIVROS.forEach(l => porCod[l.c] = l); if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r)); }
+  try { let j; [LIVROS, JOGOS, PESSOAS, PLANO] = await Promise.all(['data/livros.json', 'data/jogos.json', 'data/pessoas.json', 'data/plano.json'].map(pega)); LIVROS.forEach(l => porCod[l.c] = l); if (document.readyState === 'loading') await new Promise(r => document.addEventListener('DOMContentLoaded', r)); }
   catch { tela.innerHTML = '<div class="vz st" style="justify-items:center"><p>Não consegui abrir a Bíblia. Verifique a internet.</p></div>'; tela.firstChild.insertAdjacentHTML('beforeend', '<button class="b" id="re">Tentar de novo</button>'); $('#re').onclick = () => iniciar(); return; }
   await desenhar(); Bichos.iniciar($('#palco'), pegaBicho); Bichos.ligar(P.bichos);
   if (est?.nota) { U.nota = est.nota; notas(); }

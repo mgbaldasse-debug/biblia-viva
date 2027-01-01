@@ -45,7 +45,7 @@ const diaK = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).
 const semK = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return diaK(d); };
 
 // progresso pessoal
-const VAZIO = { xp: 0, sem: '', semXp: 0, dia: '', diaPts: 0, seqD: '', seq: 0, niveis: {}, ok: {}, err: {}, lidos: {}, marca: {}, tent: {}, feito: {}, dev: {}, bic: {}, mod: 0, nick: '', av: '', ver: 'arc', ondeL: 'JHN', ondeC: 1, fs: 20, bichos: true };
+const VAZIO = { xp: 0, sem: '', semXp: 0, dia: '', diaPts: 0, seqD: '', seq: 0, niveis: {}, ok: {}, err: {}, lidos: {}, marca: {}, tent: {}, feito: {}, dev: {}, pl: {}, bic: {}, mod: 0, nick: '', av: '', ver: 'arc', ondeL: 'JHN', ondeC: 1, fs: 20, bichos: true };
 // quem já usava o app passa uma vez para a Almeida; depois vale a escolha da pessoa
 const comAlmeida = p => p.alm ? p : { ...p, ver: PADRAO, alm: 1 };
 let P = comAlmeida({ ...structuredClone(VAZIO), ...guarda.ler('bv-prog', {}) });
@@ -76,11 +76,12 @@ function gravar(caminho, dados) {
 function juntar(a, b) {
   const [n, v] = (a.mod || 0) >= (b.mod || 0) ? [a, b] : [b, a], r = { ...structuredClone(VAZIO), ...structuredClone(n) }, maior = (x = {}, y = {}) => { const o = { ...x }; for (const k in y) o[k] = Math.max(o[k] || 0, y[k] || 0); return o; };
   r.xp = Math.max(n.xp || 0, v.xp || 0); r.lidos = { ...v.lidos, ...n.lidos }; r.ok = { ...v.ok, ...n.ok }; r.niveis = maior(n.niveis, v.niveis); r.tent = maior(n.tent, v.tent); r.bic = maior(n.bic, v.bic);
+  r.pl = { ...v.pl }; for (const k in n.pl || {}) if (!r.pl[k] || (n.pl[k][1] || 0) >= (r.pl[k][1] || 0)) r.pl[k] = n.pl[k]; // no plano, vale a última marca de cada dia
   r.dev = { ...v.dev, ...n.dev }; r.feito = { ...n.feito }; for (const k in v.feito || {}) if (!r.feito[k] || v.feito[k] < r.feito[k]) r.feito[k] = v.feito[k];
   for (const [d, x] of [['sem', 'semXp'], ['dia', 'diaPts'], ['seqD', 'seq']]) { if ((v[d] || '') > (n[d] || '')) { r[d] = v[d]; r[x] = v[x]; } else if (v[d] === n[d]) r[x] = Math.max(n[x] || 0, v[x] || 0); }
   r.nick ||= v.nick || ''; r.av ||= v.av || ''; return r;
 }
-const pesoP = p => [p.xp || 0, ...['lidos', 'ok', 'feito', 'dev'].map(k => Object.keys(p[k] || {}).length), ...['niveis', 'tent', 'bic'].map(k => Object.values(p[k] || {}).reduce((a, b) => a + b, 0))].join();
+const pesoP = p => [p.xp || 0, Object.values(p.pl || {}).reduce((a, b) => a + (b[1] || 0), 0), ...['lidos', 'ok', 'feito', 'dev'].map(k => Object.keys(p[k] || {}).length), ...['niveis', 'tent', 'bic'].map(k => Object.values(p[k] || {}).reduce((a, b) => a + b, 0))].join();
 // o mesmo progresso aberto em outro aparelho chega aqui na hora
 function chegouProgresso(s) {
   if (s.metadata?.fromCache) return; const primeira = !G.carregado; G.carregado = true;
